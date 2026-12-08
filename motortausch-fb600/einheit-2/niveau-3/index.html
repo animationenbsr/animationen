@@ -46,7 +46,7 @@ svg.anim{width:100%;background:#fff;border-radius:10px;display:block}
 .legende{font-size:14px;color:#444;margin:4px 0}.sym{font-size:18px;font-weight:bold}
 .klwerte p{font-size:20px;margin:6px 0}.balken{height:18px;background:#eee;border-radius:9px;overflow:hidden}.balken div{height:100%;background:#ff8c00;transition:width .3s}
 .schritte{display:flex;flex-wrap:wrap;gap:4px}.schritte .btn{flex:1 1 140px;font-size:14px}.btn.sel2{background:var(--g);color:#fff}
-.motor svg.ma{width:100%;height:auto;max-height:210px}.motor svg.mb{width:100%;height:auto;max-height:170px;border-top:1px dashed #bbb;margin-top:4px}.anschluss{font-size:15px;margin:4px 0 8px}
+.mtxt{display:none}.motor svg.ma{width:100%;height:auto;max-height:210px}.motor svg.mb{width:100%;height:auto;max-height:170px;border-top:1px dashed #bbb;margin-top:4px}.anschluss{font-size:15px;margin:4px 0 8px}
 select{font-size:16px;min-height:36px}
 .motoren{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .motor h3{margin:4px 0;color:var(--g)}.motor svg{width:100%;height:150px}
@@ -115,28 +115,23 @@ details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:36p
 
 <section id="aa4">
  <h2>Arbeitsauftrag 4: Animation Käfigläufer</h2>
- <p>Geh die sechs Schritte der Reihe nach durch. Danach kannst du im freien Modus die Belastung ändern.</p>
- <div class="schritte" id="klSchritte"></div>
- <div class="card txt" id="klTxt"></div>
+ <p>Wähle einen Lastfall. Beobachte die Drehzahl des Läufers, den Schlupf und die Kompassnadel im Läufer.</p>
+ <div class="schritte" id="klFall"></div>
  <div class="grid2 kl">
-  <div class="card"><b>Querschnitt: Ständer und Läufer</b><svg id="klQ" class="anim" viewBox="0 0 500 520"></svg>
-   <p class="legende"><span class="sym">⊙ ⊗</span> Stromrichtung im Stab &nbsp; <span style="color:#ff8c00;font-weight:bold">➜</span> Kraft auf den Stab</p></div>
-  <div class="card"><b>Werte</b><div class="klwerte"><p id="w1"></p><p id="w2"></p><p id="w3"></p>
-   <p>Strom im Läufer</p><div class="balken"><div id="bI"></div></div><p>Drehmoment</p><div class="balken"><div id="bM"></div></div><p id="w4"></p></div></div>
+  <div class="card"><b>Querschnitt: Ständer und Käfigläufer</b><svg id="klQ" class="anim" viewBox="0 0 500 500"></svg>
+   <p class="legende"><span style="color:#d62828;font-weight:bold">N</span> <span style="color:#2a9d4b;font-weight:bold">S</span> Pole des Drehfelds im Ständer &nbsp; <span class="sym">⊙ ⊗</span> Strom im Stab &nbsp; Kompassnadel = Magnetfeld des Läufers</p></div>
+  <div class="card"><b>Werte</b><div class="klwerte"><p id="w1"></p><p id="w2"></p><p id="w3"></p><p>Strom im Läufer</p><div class="balken"><div id="bI"></div></div><p id="w4"></p></div></div>
  </div>
- <div class="card"><b>Was treibt an, was wird angetrieben?</b><svg id="klS" class="anim" viewBox="0 0 760 450"></svg></div>
- <div class="ctrl">
-  <button class="btn" id="klPlay">❚❚ Pause</button>
-  <label>Belastung (Kisten) <input type="range" id="klLast" min="0" max="4" step="1" value="4"></label>
-  <label><input type="checkbox" id="klSync"> Läufer gleich schnell wie Drehfeld</label>
-  <label><input type="checkbox" id="klBeschr"> Beschriftung</label>
- </div>
- <p class="hint">Darstellung: Die Drehung ist stark verlangsamt. Der Unterschied zwischen Drehfeld und Läufer ist zur Verdeutlichung vergrößert. Die Werte rechts sind die echten Werte.</p>
+ <div class="card txt" id="klTxt"></div>
+ <div class="card"><b>Wie bekommt der Läufer ein Magnetfeld?</b>
+  <p>Das Drehfeld dreht schneller als der Läufer. Es bewegt sich an den Stäben vorbei. Dadurch wird in den Stäben eine Spannung induziert. Über die Kurzschlussringe fließt ein Strom. Die Stäbe mit Strom erzeugen ein eigenes Magnetfeld. Das Drehfeld zieht dieses Feld mit, und der Läufer dreht sich.</p></div>
+ <div class="ctrl"><button class="btn" id="klPlay">❚❚ Pause</button><label><input type="checkbox" id="klBeschr"> Beschriftung</label></div>
+ <p class="hint">Darstellung: Die Drehung ist stark verlangsamt, der Drehzahlunterschied ist vergrößert. Die Werte rechts sind Beispielwerte für unseren Motor. Die Drehzahl bei Nennlast stammt vom Leistungsschild.</p>
 </section>
 
 <section id="aa5">
  <h2>Arbeitsauftrag 5: Motorarten erkunden</h2>
- <p>Seht euch auf jeder Karte die Animation und das Anschlussbild an. Lest den Text. Tragt Stromart, Funktionsprinzip und Eigenschaften in die Motorübersicht ein.</p>
+ <p>Seht euch auf jeder Karte die Animation und das Anschlussbild an. Lest den Text. Tragt Stromart und Funktionsprinzip in die Motorübersicht ein. Die Eigenschaften sucht ihr im Tabellenbuch.</p>
  <div class="motoren" id="motoren"></div>
 </section>
 
@@ -292,115 +287,62 @@ function polring(g,c,r1,r2,n){const segs=[];for(let i=0;i<n;i++){segs.push([el(g
  document.addEventListener("keydown",e=>{if(e.code==="Space"&&document.getElementById("aa2").classList.contains("on")){e.preventDefault();play();}});draw();})();
 
 /* ---------- Arbeitsauftrag 4: Käfigläufer ---------- */
-(function(){
- const Q=document.getElementById("klQ"),S=document.getElementById("klS"),C=[250,280],N=16,lab=[];
- const SCHRITTE=[
-  ["Ständer am Netz","Der Ständer ist über den Klemmenkasten an <b>L1, L2 und L3</b> angeschlossen. Er erzeugt das <b>Drehfeld</b>. Das Drehfeld ist der <b>antreibende</b> Teil. Der Motor wird gerade eingeschaltet: Der Läufer steht noch."],
-  ["Feld bewegt sich","Das Drehfeld <b>bewegt sich an den Läuferstäben vorbei</b>. Beobachte den markierten Stab: Mal ist er unter dem Nordpol, mal unter dem Südpol. Für den Stab ändert sich das Magnetfeld ständig."],
-  ["Spannung induziert","Ändert sich das Magnetfeld an einem Leiter, wird im Leiter eine <b>Spannung induziert</b>. Das kennst du vom Generator. Unter dem Nordpol zeigt die Spannung in die eine Richtung (⊙), unter dem Südpol in die andere (⊗)."],
-  ["Strom fließt","Die Stäbe sind an beiden Enden durch die <b>Kurzschlussringe</b> verbunden. Der Stromkreis ist geschlossen. Darum fließt im Läufer ein <b>Strom</b>: hin durch die Stäbe unter dem Nordpol, zurück durch die Stäbe unter dem Südpol. Der Läufer braucht <b>keinen Anschluss nach außen</b>."],
-  ["Kraft auf die Stäbe","Die Stäbe führen Strom und liegen im Magnetfeld. Darum wirkt auf sie eine <b>Kraft</b> (Motorprinzip). Alle Kräfte zeigen in Drehrichtung des Feldes. Zusammen ergeben sie ein <b>Drehmoment</b>."],
-  ["Läufer dreht","Der Läufer <b>dreht sich in Richtung des Drehfelds</b>. Er treibt über Welle, Riementrieb und Getriebe das Förderband an. Er bleibt aber etwas langsamer als das Feld (<b>Schlupf</b>). Nur so bewegt sich das Feld weiter an den Stäben vorbei. Mehr Kisten auf dem Band: Der Läufer wird etwas langsamer, im Läufer fließt mehr Strom, das Drehmoment steigt."],
-  ["Freier Modus","Ändere die Belastung und beobachte Drehzahl, Schlupf, Strom und Drehmoment. Setze auch den Haken „Läufer gleich schnell wie Drehfeld“."]];
- let schritt=0;const sb=document.getElementById("klSchritte");
- SCHRITTE.forEach(([t],i)=>{const b=document.createElement("button");b.className="btn alt";b.textContent=(i<6?(i+1)+" ":"")+t;b.onclick=()=>setz(i);sb.appendChild(b);});
- // Querschnitt
- el(Q,"rect",{x:208,y:6,width:84,height:34,rx:4,fill:"#9aa3ab",stroke:"#555"});
- LN.forEach((l,k)=>{const x=222+k*28;el(Q,"line",{x1:x,y1:40,x2:x,y2:55,stroke:PH[k],"stroke-width":4,class:"netz"});const t=el(Q,"text",{x,y:30,"text-anchor":"middle","font-size":13,"font-weight":"bold",fill:"#fff"});t.textContent=l;});
- el(Q,"circle",{cx:C[0],cy:C[1],r:225,fill:"#c9ced3",stroke:"#555","stroke-width":3});
- const ring=polring(Q,C,160,178,72);
- el(Q,"circle",{cx:C[0],cy:C[1],r:160,fill:"#fff",stroke:"#555","stroke-width":2});
- const pN=el(Q,"text",{"text-anchor":"middle","font-size":32,"font-weight":"bold",fill:NC,stroke:"#fff","stroke-width":5,"paint-order":"stroke"});pN.textContent="N";
- const pS=el(Q,"text",{"text-anchor":"middle","font-size":32,"font-weight":"bold",fill:SC,stroke:"#fff","stroke-width":5,"paint-order":"stroke"});pS.textContent="S";
- const rot=el(Q,"g",{});el(rot,"circle",{cx:0,cy:0,r:150,fill:"#d9dee4",stroke:"#555","stroke-width":3});el(rot,"circle",{cx:0,cy:0,r:24,fill:"#e8e8e8",stroke:"#555","stroke-width":2});
- el(rot,"line",{x1:0,y1:-24,x2:0,y2:-100,stroke:"#555","stroke-width":4});
- const stabQ=[];for(let j=0;j<N;j++){const g=el(Q,"g",{});const f=leiter(g,0,0,11,"#555");const mk=el(g,"circle",{r:16,fill:"none",stroke:"#1E5B34","stroke-width":4});mk.style.display="none";
-  const pf=el(Q,"g",{});el(pf,"line",{x1:14,y1:0,x2:44,y2:0,stroke:"#ff8c00","stroke-width":6,"stroke-linecap":"round"});el(pf,"polygon",{points:"42,-9 60,0 42,9",fill:"#ff8c00"});
-  stabQ.push({g,f,mk,pf});}
- const L=(svg,x,y,t,s=16,a="middle")=>{const e=el(svg,"text",{x,y,"font-size":s,"text-anchor":a,"font-style":"italic"});e.textContent=t;lab.push(e);return e;};
- L(Q,250,512,"Käfigläufer mit 16 Stäben");L(Q,120,30,"Netz 400 V");
- const relPfeil=el(Q,"path",{d:"",fill:"none",stroke:"#1E5B34","stroke-width":4,"marker-end":""});
- // Seitenansicht und Antrieb
- const cy=190,xa=110,xb=300,RR=56;
- el(S,"rect",{x:70,y:cy-125,width:265,height:250,rx:12,fill:"#eef0f2",stroke:"#666","stroke-width":2});
- el(S,"rect",{x:170,y:cy-150,width:70,height:25,fill:"#9aa3ab",stroke:"#555"});
- LN.forEach((l,k)=>{const x=184+k*21;el(S,"line",{x1:x,y1:cy-150,x2:x,y2:cy-170,stroke:PH[k],"stroke-width":4});const t=el(S,"text",{x,y:cy-174,"text-anchor":"middle","font-size":13,"font-weight":"bold",fill:PH[k]});t.textContent=l;});
- [[-1],[1]].forEach(([s])=>{const y=s<0?cy-RR-62:cy+RR+12;el(S,"rect",{x:xa,y,width:xb-xa,height:50,fill:"#b4bcc4",stroke:"#555"});
-  el(S,"rect",{x:xa-16,y:y+8,width:16,height:34,fill:"#d9822b",stroke:"#8a4b12"});el(S,"rect",{x:xb,y:y+8,width:16,height:34,fill:"#d9822b",stroke:"#8a4b12"});});
- el(S,"line",{x1:40,y1:cy,x2:390,y2:cy,stroke:"#c0392b","stroke-width":10});
- el(S,"rect",{x:xa,y:cy-RR,width:xb-xa,height:2*RR,fill:"#dfe4ea",stroke:"none"});
- const ringe=[xa,xb].map(x=>el(S,"ellipse",{cx:x,cy,rx:12,ry:RR,fill:"none",stroke:"#7a8794","stroke-width":8}));
- const stabS=[];for(let j=0;j<N;j++)stabS.push(el(S,"line",{x1:xa,x2:xb,stroke:"#7a8794","stroke-width":6,"stroke-linecap":"round"}));
- const sp=el(S,"g",{});el(sp,"circle",{r:26,fill:"#f1c40f",stroke:"#7a5d00","stroke-width":3});el(sp,"line",{x1:0,y1:-26,x2:0,y2:26,stroke:"#7a5d00","stroke-width":3});el(sp,"line",{x1:-26,y1:0,x2:26,y2:0,stroke:"#7a5d00","stroke-width":3});
- const gp=el(S,"g",{});el(gp,"circle",{r:48,fill:"#f1c40f",stroke:"#7a5d00","stroke-width":3});el(gp,"line",{x1:0,y1:-48,x2:0,y2:48,stroke:"#7a5d00","stroke-width":3});el(gp,"line",{x1:-48,y1:0,x2:48,y2:0,stroke:"#7a5d00","stroke-width":3});
- el(S,"line",{x1:395,y1:cy-26,x2:490,y2:cy-48,stroke:"#333","stroke-width":4});el(S,"line",{x1:395,y1:cy+26,x2:490,y2:cy+48,stroke:"#333","stroke-width":4});
- el(S,"rect",{x:575,y:cy-40,width:90,height:80,rx:6,fill:"#f1c40f",stroke:"#7a5d00","stroke-width":2});
- el(S,"line",{x1:490,y1:cy,x2:575,y2:cy,stroke:"#ff8c00","stroke-width":6,"stroke-dasharray":"8 6"});
- el(S,"line",{x1:665,y1:cy,x2:700,y2:cy,stroke:"#2e6db4","stroke-width":8});el(S,"line",{x1:700,y1:cy,x2:700,y2:370,stroke:"#2e6db4","stroke-width":8});
- el(S,"rect",{x:688,y:270,width:24,height:30,fill:"#2e6db4",stroke:"#1b3f6b"});
- const band=el(S,"path",{d:"M380 346 L700 346 A24 24 0 0 1 700 394 L380 394 A24 24 0 0 1 380 346",fill:"none",stroke:"#1b3f6b","stroke-width":5});
- const tr=[380,700].map(x=>{const g=el(S,"g",{});el(g,"circle",{r:22,fill:"#2e6db4",stroke:"#1b3f6b","stroke-width":2});el(g,"line",{x1:-22,y1:0,x2:22,y2:0,stroke:"#fff","stroke-width":3});g.dataset.x=x;return g;});
- const kisten=[];for(let i=0;i<4;i++){const g=el(S,"g",{});el(g,"rect",{x:-22,y:-34,width:44,height:32,fill:"#fff",stroke:"#2e6db4","stroke-width":3});
-  for(let j=0;j<3;j++)el(g,"rect",{x:-17+j*12,y:-46,width:8,height:14,rx:3,fill:"#fff",stroke:"#888"});kisten.push(g);}
- L(S,205,cy-RR-32,"Ständer",15);L(S,205,cy+148,"Käfigläufer: Stäbe und Kurzschlussringe",15);L(S,40,cy-12,"Welle",14,"start");
- L(S,395,cy+60,"Riemenscheibe",14);L(S,620,cy+5,"Getriebe",15);L(S,680,290,"Kupplung",14,"end");L(S,540,435,"Förderband mit Milchkisten (Last)",15);
- const an=el(S,"text",{x:420,y:24,"text-anchor":"start","font-size":15,"font-weight":"bold",fill:"#c0392b"});an.textContent="antreibend: Drehfeld im Ständer";
- const ab=el(S,"text",{x:420,y:50,"text-anchor":"start","font-size":15,"font-weight":"bold",fill:"#2e6db4"});ab.textContent="angetrieben: vom Läufer bis zum Band";
- const keinA=el(S,"text",{x:205,y:cy+5,"text-anchor":"middle","font-size":14,"font-weight":"bold",fill:"#1E5B34",stroke:"#fff","stroke-width":4,"paint-order":"stroke"});keinA.textContent="kein Anschluss nach außen";
-
- const beschr=document.getElementById("klBeschr");beschr.checked=NIVEAU<3;const zb=()=>lab.forEach(l=>l.style.display=beschr.checked?"":"none");beschr.onchange=zb;zb();
- const last=document.getElementById("klLast"),sync=document.getElementById("klSync");
- let af=0,ar=0,run=true,tl=null,band0=0;
- function steht(){return schritt<5;}
- function schlupf(){if(steht())return 1;if(sync.checked)return 0;return (5+75*(+last.value/4))/1500;}
- function setz(i){schritt=i;[...sb.children].forEach((b,j)=>b.classList.toggle("sel2",j===i));
-  document.getElementById("klTxt").innerHTML="<b>Schritt "+(i<6?(i+1)+": ":"")+SCHRITTE[i][0]+".</b> "+SCHRITTE[i][1];
-  document.querySelector("#aa4 .ctrl label:nth-of-type(1)").style.opacity=i>=5?1:.4;last.disabled=i<5;sync.disabled=i<6;if(i<6)sync.checked=false;draw();}
- function draw(){const s=schlupf(),phiN=af,phiS=af+180,st=steht();
-  ring(phiN);const a=pol(C,128,phiN),b=pol(C,128,phiS);
-  pN.setAttribute("x",pol(C,201,phiN)[0]);pN.setAttribute("y",pol(C,201,phiN)[1]+11);pS.setAttribute("x",pol(C,201,phiS)[0]);pS.setAttribute("y",pol(C,201,phiS)[1]+11);
+function asyncBild(svg,C,r,o={}){            // Ständer mit Drehfeld, Käfigläufer, Kompassnadel für das Läuferfeld
+ const n=o.n||16,lab=[];
+ el(svg,"circle",{cx:C[0],cy:C[1],r,fill:"#c9ced3",stroke:"#555","stroke-width":Math.max(2,r/80)});
+ const ring=polring(svg,C,0.71*r,0.79*r,72);
+ el(svg,"circle",{cx:C[0],cy:C[1],r:0.71*r,fill:"#fff",stroke:"#555","stroke-width":2});
+ const fs=Math.max(14,r*0.14);
+ const pN=el(svg,"text",{"text-anchor":"middle","font-size":fs,"font-weight":"bold",fill:NC,stroke:"#fff","stroke-width":4,"paint-order":"stroke"});pN.textContent="N";
+ const pS=el(svg,"text",{"text-anchor":"middle","font-size":fs,"font-weight":"bold",fill:SC,stroke:"#fff","stroke-width":4,"paint-order":"stroke"});pS.textContent="S";
+ const rot=el(svg,"g",{});el(rot,"circle",{cx:0,cy:0,r:0.66*r,fill:"#d9dee4",stroke:"#555","stroke-width":2});
+ const stab=[];for(let j=0;j<n;j++){const a=j*360/n,p=pol([0,0],0.57*r,a);const g=el(rot,"g",{transform:`translate(${p[0]} ${p[1]})`});stab.push([leiter(g,0,0,Math.max(4,0.055*r),"#555"),a]);}
+ const nadel=el(svg,"g",{});el(nadel,"polygon",{points:`0,${-0.44*r} ${0.07*r},0 ${-0.07*r},0`,fill:NC,stroke:"#333","stroke-width":1.5});
+ el(nadel,"polygon",{points:`0,${0.44*r} ${0.07*r},0 ${-0.07*r},0`,fill:SC,stroke:"#333","stroke-width":1.5});el(nadel,"circle",{r:0.04*r,fill:"#333"});
+ const kein=el(svg,"text",{x:C[0],y:C[1]+6,"text-anchor":"middle","font-size":fs*0.8,"font-weight":"bold",fill:"#c0392b"});kein.textContent=o.keinText||"kein Läuferfeld";
+ return {lab,upd(phiN,ar,rel,lag){ring(phiN);const a=pol(C,0.9*r,phiN),b=pol(C,0.9*r,phiN+180);
+  pN.setAttribute("x",a[0]);pN.setAttribute("y",a[1]+fs*0.35);pS.setAttribute("x",b[0]);pS.setAttribute("y",b[1]+fs*0.35);
   rot.setAttribute("transform",`translate(${C[0]} ${C[1]}) rotate(${ar})`);
-  const rel=st?1:Math.min(1,s*16),zeigU=schritt>=2,zeigI=schritt>=3,zeigF=schritt>=4;
-  stabQ.forEach((o,j)=>{const ang=ar+j*360/N,p=pol(C,130,ang),bb=Math.cos(rad(ang-phiN)),e=bb*rel;
-   o.g.setAttribute("transform",`translate(${p[0]} ${p[1]})`);o.f(zeigU?-e:0);o.mk.style.display=(schritt===1&&j===0)?"":"none";
-   const fk=zeigF?bb*bb*rel:0;o.pf.setAttribute("transform",`translate(${p[0]} ${p[1]}) rotate(${ang}) scale(${0.2+0.8*fk})`);o.pf.style.display=fk>0.08?"":"none";
-   const sy=cy-RR*Math.cos(rad(ang)),vorn=Math.sin(rad(ang))>0,ln=stabS[j];
-   ln.setAttribute("y1",sy);ln.setAttribute("y2",sy);ln.setAttribute("opacity",vorn?1:0.25);
-   ln.setAttribute("stroke",zeigI&&Math.abs(e)>0.1?`rgba(255,140,0,${0.3+0.7*Math.abs(e)})`:"#7a8794");});
-  ringe.forEach(r=>{r.setAttribute("stroke",zeigI?"#ff8c00":"#7a8794");r.setAttribute("stroke-width",schritt===3?12:8);});
-  keinA.style.display=(schritt===3||schritt===6)?"":"none";
-  sp.setAttribute("transform",`translate(395 ${cy}) rotate(${ar})`);gp.setAttribute("transform",`translate(490 ${cy}) rotate(${ar*26/48})`);
-  tr.forEach(g=>g.setAttribute("transform",`translate(${g.dataset.x} 370) rotate(${ar*26/48/4})`));
-  const nk=+last.value,bw=((ar*26/48/4)*Math.PI/180*22)%300;
-  kisten.forEach((g,i)=>{g.style.display=i<nk?"":"none";const x=385+((i*75+bw)%300+300)%300;g.setAttribute("transform",`translate(${x} 344)`);g.style.opacity=(x<390||x>682)?0:1;});
-  const nl=st?0:Math.round(1500*(1-s)),$=i=>document.getElementById(i);
-  $("w1").innerHTML="Drehfeld: <b>1500 min⁻¹</b>";$("w2").innerHTML="Läufer: <b>"+nl+" min⁻¹</b>";$("w3").innerHTML="Schlupf: <b>"+(s*100).toFixed(1).replace(".",",")+" %</b>";
-  const iw=st?(schritt>=3?100:0):Math.round(s/0.0533*55);$("bI").style.width=iw+"%";$("bM").style.width=(st?(schritt>=4?90:0):Math.round(s/0.0533*55))+"%";
-  $("w4").innerHTML=st?(schritt>=3?"Einschalten: Der Läufer steht. Der Unterschied ist am größten, darum ist der Strom sehr groß.":"Der Läufer steht noch."):
-   (s===0?'<span style="color:#c0392b"><b>Kein Drehzahlunterschied:</b> keine Induktion, kein Strom, kein Drehmoment! Der Läufer würde langsamer.</span>':
-   (nk===4?"Volle Last (Nennlast): 1420 min⁻¹ wie auf dem Leistungsschild.":nk===0?"Leerlauf: fast 1500 min⁻¹, nur wenig Strom.":"Teillast: mittlerer Schlupf, mittlerer Strom."));}
- function tick(t){if(!document.getElementById("aa4").classList.contains("on")||!run){tl=null;requestAnimationFrame(tick);return;}if(tl===null)tl=t;const dt=Math.min(.05,(t-tl)/1000);tl=t;
-  const s=schlupf();af+=dt*45;if(!steht())ar+=dt*45*(1-Math.min(1,s*4));draw();requestAnimationFrame(tick);}
- document.getElementById("klPlay").onclick=e=>{run=!run;e.target.textContent=run?"❚❚ Pause":"▶ Start";};
- last.oninput=draw;sync.onchange=draw;setz(0);requestAnimationFrame(tick);})();
+  stab.forEach(([f,a0])=>f(-Math.cos(rad(ar+a0-phiN))*rel));
+  nadel.setAttribute("transform",`translate(${C[0]} ${C[1]}) rotate(${phiN+180-lag}) scale(${rel<0.02?0:0.5+0.5*Math.min(1,rel)})`);
+  nadel.style.opacity=rel<0.02?0:0.35+0.65*Math.min(1,rel);kein.style.display=rel<0.02?"":"none";}};}
+(function(){
+ const Q=document.getElementById("klQ"),C=[250,255];
+ const B=asyncBild(Q,C,225);const lab=[];
+ const L=(x,y,t)=>{const e=el(Q,"text",{x,y,"font-size":15,"text-anchor":"middle","font-style":"italic",fill:"#333",stroke:"#fff","stroke-width":3,"paint-order":"stroke"});e.textContent=t;lab.push(e);};
+ L(250,20,"Ständer mit Drehfeld (antreibend)");L(250,496,"Käfigläufer (angetrieben)");
+ const FAELLE=[["keine Last",1495,"Ohne Last braucht der Läufer fast kein Drehmoment. Er dreht <b>fast so schnell wie das Drehfeld</b>. Der Schlupf ist sehr klein, im Läufer fließt nur wenig Strom. Das Läuferfeld (Kompassnadel) ist schwach."],
+  ["niedrige Last",1465,"Mit etwas Last wird der Läufer <b>etwas langsamer</b>. Der Unterschied zum Drehfeld wird größer. Darum wird mehr Spannung induziert, es fließt mehr Strom. Das Läuferfeld wird stärker und das Drehmoment steigt."],
+  ["Nennlast",1420,"Bei Nennlast dreht der Läufer mit <b>1420 min⁻¹</b> (Leistungsschild). Der Schlupf ist am größten, im Läufer fließt viel Strom. Das starke Läuferfeld liefert das Drehmoment, das das Förderband braucht."],
+  ["Gedankenexperiment: kein Schlupf",1500,"<b>Gedankenexperiment:</b> Dreht der Läufer genau so schnell wie das Drehfeld, bewegt sich das Feld nicht mehr an den Stäben vorbei. Dann wird <b>keine Spannung induziert</b>, es fließt kein Strom, der Läufer hat <b>kein Magnetfeld</b> und kein Drehmoment. Er würde sofort langsamer. <b>Darum ist Schlupf nötig.</b>"]];
+ let fall=2;const fb=document.getElementById("klFall");
+ FAELLE.forEach(([t],i)=>{const b=document.createElement("button");b.className="btn alt";b.textContent=t;b.onclick=()=>{fall=i;setz();};fb.appendChild(b);});
+ const beschr=document.getElementById("klBeschr");beschr.checked=NIVEAU<3;const zb=()=>lab.forEach(l=>l.style.display=beschr.checked?"":"none");beschr.onchange=zb;zb();
+ const $=i=>document.getElementById(i);
+ function setz(){[...fb.children].forEach((b,j)=>b.classList.toggle("sel2",j===fall));const [t,n,txt]=FAELLE[fall],s=(1500-n)/1500;
+  $("w1").innerHTML="Drehfeld: <b>1500 min⁻¹</b>";$("w2").innerHTML="Läufer: <b>"+(fall===0||fall===1?"ca. ":"")+n+" min⁻¹</b>";
+  $("w3").innerHTML="Schlupf: <b>"+(fall===0||fall===1?"ca. ":"")+(s*100).toFixed(1).replace(".",",")+" %</b>";
+  $("bI").style.width=Math.round(s/0.0533*100)+"%";$("w4").innerHTML=fall===3?'<span style="color:#c0392b"><b>Kein Drehzahlunterschied, kein Strom!</b></span>':"";
+  $("klTxt").innerHTML=txt;}
+ let af=0,ar=0,run=true,tl=null;
+ function tick(t){requestAnimationFrame(tick);if(!$("aa4").classList.contains("on")||!run){tl=null;return;}if(tl===null)tl=t;const dt=Math.min(.05,(t-tl)/1000);tl=t;
+  const s=(1500-FAELLE[fall][1])/1500;af+=dt*45;ar+=dt*45*(1-s*5);B.upd(af,ar,Math.min(1,s/0.0533),fall===3?0:8+s*450);}
+ $("klPlay").onclick=e=>{run=!run;e.target.textContent=run?"❚❚ Pause":"▶ Start";};
+ setz();B.upd(0,0,1,30);requestAnimationFrame(tick);})();
 
 /* ---------- Arbeitsauftrag 5: Motorarten ---------- */
 const MOT=[
  ["Gleichstrommotor","dc","Der Motor braucht **Gleichstrom**, zum Beispiel 12 V oder 24 V aus einer Batterie.",
-  "Im Ständer sitzen Magnete. Der Läufer hat Wicklungen. Ein **Kommutator mit Bürsten polt den Strom im Läufer immer wieder um**. So dreht sich der Läufer weiter.",
-  "Die **Drehzahl lässt sich gut über die Spannung steuern**. Die **Bürsten verschleißen** und müssen gewartet werden.",
+  "Im Ständer sitzen Magnete. Der Läufer ist ein Elektromagnet. Sein Nordpol wird vom Südpol des Ständers angezogen. Kurz bevor er ihn erreicht, **polt der Kommutator mit den Bürsten den Strom im Läufer um**. Jetzt wird der Pol abgestoßen und der Läufer dreht weiter.",
   "Zwei Leitungen: Plus und Minus an die Bürsten."],
  ["Wechselstrommotor (Kondensatormotor)","kond","Der Motor läuft am **Wechselstromnetz mit 230 V**.",
-  "Eine Wicklung allein erzeugt nur ein pendelndes Feld. Eine **Hilfswicklung mit Kondensator** verschiebt den Strom. So **entsteht ein Drehfeld**, und der Läufer dreht sich.",
-  "Er ist einfach und günstig, hat aber **nur eine kleine Leistung** und ein **kleines Anzugsmoment**.",
+  "Eine Wicklung allein erzeugt nur ein pendelndes Feld. Eine **Hilfswicklung mit Kondensator** verschiebt den Strom. So **entsteht ein Drehfeld**. Der Läufer ist ein **Käfigläufer** wie beim Drehstrommotor. Er dreht mit Schlupf.",
   "L und N (dazu PE). Die Hilfswicklung ist mit dem Kondensator in Reihe geschaltet."],
  ["Drehstrom-Asynchronmotor","ds","Der Motor läuft am **Drehstromnetz mit 400 V** (L1, L2, L3).",
-  "Drei Wicklungen im Ständer erzeugen ein **Drehfeld**. Es **induziert einen Strom im Käfigläufer**. Der Läufer dreht etwas langsamer als das Feld.",
-  "Er ist **robust, wartungsarm und günstig**, weil er keine Bürsten hat. Seine **Drehzahl bleibt fast konstant**, auch wenn die Last schwankt.",
+  "Drei Wicklungen im Ständer erzeugen ein **Drehfeld**. Es **induziert einen Strom im Käfigläufer**. Der Läufer bekommt ein eigenes Magnetfeld und dreht etwas langsamer als das Drehfeld (**Schlupf**).",
   "L1, L2, L3 an U1, V1, W1 (dazu PE). Am 400-V-Netz in Stern: Die Brücken verbinden U2, V2 und W2. Das zeigt das Leistungsschild mit 230/400 V Δ/Y."],
  ["Schrittmotor","schritt","Der Motor bekommt **Stromimpulse von einer Steuerung**. Ohne Steuerung läuft er nicht.",
-  "**Jeder Impuls dreht den Läufer um einen festen Winkel**, zum Beispiel 1,8°. Die Steuerung zählt die Impulse.",
-  "Er **positioniert genau, ohne Messsystem**. Sein **Drehmoment ist klein**. Bei Überlast verliert er Schritte und die Position stimmt nicht mehr.",
+  "Die Steuerung schaltet die Wicklungen A und B nacheinander ein. **Jeder Impuls dreht den Läufer um einen kleinen, festen Winkel**, hier 7,5°. Die Steuerung zählt die Impulse und kennt so die Position.",
   "Vier Leitungen A+, A−, B+, B− vom Treiber. Der Treiber bekommt Takt und Richtung von der Steuerung."]];
 const ANSCHLUSS={
  dc:`<rect x="20" y="40" width="70" height="50" fill="none" stroke="#333" stroke-width="3"/><line x1="40" y1="52" x2="40" y2="78" stroke="#333" stroke-width="5"/><line x1="52" y1="58" x2="52" y2="72" stroke="#333" stroke-width="3"/><line x1="64" y1="52" x2="64" y2="78" stroke="#333" stroke-width="5"/><line x1="76" y1="58" x2="76" y2="72" stroke="#333" stroke-width="3"/><text x="55" y="30" text-anchor="middle" font-size="15">Batterie 24 V</text><text x="12" y="70" font-size="18" font-weight="bold" fill="#d62828">+</text><text x="94" y="70" font-size="18" font-weight="bold" fill="#2e6db4">−</text>
@@ -409,7 +351,7 @@ const ANSCHLUSS={
   <line x1="80" y1="18" x2="80" y2="55" stroke="#333" stroke-width="3"/><rect x="65" y="55" width="30" height="55" fill="#d9822b" stroke="#333" stroke-width="2"/><line x1="80" y1="110" x2="80" y2="148" stroke="#333" stroke-width="3"/><text x="102" y="88" font-size="14">Haupt-</text><text x="102" y="104" font-size="14">wicklung</text>
   <line x1="210" y1="18" x2="210" y2="38" stroke="#333" stroke-width="3"/><line x1="196" y1="38" x2="224" y2="38" stroke="#333" stroke-width="4"/><line x1="196" y1="48" x2="224" y2="48" stroke="#333" stroke-width="4"/><line x1="210" y1="48" x2="210" y2="70" stroke="#333" stroke-width="3"/><text x="232" y="48" font-size="14">C</text>
   <rect x="195" y="70" width="30" height="45" fill="#9b59b6" stroke="#333" stroke-width="2"/><line x1="210" y1="115" x2="210" y2="148" stroke="#333" stroke-width="3"/><text x="232" y="98" font-size="14">Hilfs-</text><text x="232" y="114" font-size="14">wicklung</text>`,
- ds:`${["L1","L2","L3"].map((l,k)=>`<text x="${50+k*70}" y="16" text-anchor="middle" font-size="15" font-weight="bold" fill="${["#8B4513","#222","#7a7a7a"][k]}">${l}</text><line x1="${50+k*70}" y1="22" x2="${50+k*70}" y2="${112}" stroke="${["#8B4513","#222","#7a7a7a"][k]}" stroke-width="3"/>`).join("")}
+ ds:`${["L1","L2","L3"].map((l,k)=>`<text x="${50+k*70}" y="16" text-anchor="middle" font-size="15" font-weight="bold" fill="${PH[k]}">${l}</text><line x1="${50+k*70}" y1="22" x2="${50+k*70}" y2="112" stroke="${PH[k]}" stroke-width="3"/>`).join("")}
   <rect x="20" y="40" width="200" height="110" rx="8" fill="#eef0f2" stroke="#555" stroke-width="2"/>
   ${["W2","U2","V2"].map((t,k)=>`<circle cx="${50+k*70}" cy="70" r="13" fill="#fff" stroke="#333" stroke-width="2"/><text x="${50+k*70}" y="52" text-anchor="middle" font-size="12">${t}</text>`).join("")}
   ${["U1","V1","W1"].map((t,k)=>`<circle cx="${50+k*70}" cy="120" r="13" fill="#fff" stroke="#333" stroke-width="2"/><text x="${50+k*70}" y="146" text-anchor="middle" font-size="12">${t}</text>`).join("")}
@@ -417,52 +359,50 @@ const ANSCHLUSS={
  schritt:`<rect x="10" y="20" width="70" height="40" rx="5" fill="#eef0f2" stroke="#555" stroke-width="2"/><text x="45" y="45" text-anchor="middle" font-size="14">SPS</text>
   <path d="M80 32 H110 M80 48 H110" stroke="#333" stroke-width="2"/><text x="95" y="26" text-anchor="middle" font-size="11">Takt</text><text x="95" y="62" text-anchor="middle" font-size="11">Richtung</text>
   <rect x="110" y="15" width="80" height="55" rx="5" fill="#f1c40f" stroke="#7a5d00" stroke-width="2"/><text x="150" y="47" text-anchor="middle" font-size="14">Treiber</text>
-  ${["A+","A−","B+","B−"].map((t,k)=>`<path d="M${122+k*18} 70 V${100+k*0} H${230} " fill="none" stroke="${k<2?"#d9822b":"#9b59b6"}" stroke-width="2.5" transform="translate(0 ${k*8})"/><text x="${122+k*18}" y="90" font-size="10" text-anchor="middle">${t}</text>`).join("")}
+  ${["A+","A−","B+","B−"].map((t,k)=>`<path d="M${122+k*18} 70 V100 H230" fill="none" stroke="${k<2?"#d9822b":"#9b59b6"}" stroke-width="2.5" transform="translate(0 ${k*8})"/><text x="${122+k*18}" y="90" font-size="10" text-anchor="middle">${t}</text>`).join("")}
   <circle cx="262" cy="118" r="30" fill="#fff" stroke="#333" stroke-width="3"/><text x="262" y="124" text-anchor="middle" font-size="18" font-weight="bold">M</text>
   <path id="takt" d="" stroke="#1E5B34" stroke-width="3" fill="none"/>`};
-function polSek(c,r1,r2,a,b,f){return `<path d="${sektor(c,r1,r2,a,b)}" fill="${f}" stroke="#555"/>`;}
-document.getElementById("motoren").innerHTML=MOT.map(([n,k,a,b,c,an])=>`<div class="card motor"><h3>${n}</h3><svg class="ma" id="ma_${k}" viewBox="0 0 300 218"></svg><svg class="mb" viewBox="0 0 300 165">${ANSCHLUSS[k]}</svg><p class="anschluss"><b>Anschluss:</b> ${an}</p><dl><dt>Stromart</dt><dd>${mark(a)}</dd><dt>So funktioniert er</dt><dd>${mark(b)}</dd><dt>Eigenschaften</dt><dd>${mark(c)}</dd></dl></div>`).join("");
+document.getElementById("motoren").innerHTML=MOT.map(([n,k,a,b,an])=>`<div class="card motor"><h3>${n}</h3><svg class="ma" id="ma_${k}" viewBox="0 0 300 218"></svg><p class="mtxt" id="mt_${k}"></p><svg class="mb" viewBox="0 0 300 165">${ANSCHLUSS[k]}</svg><p class="anschluss"><b>Anschluss:</b> ${an}</p><dl><dt>Stromart</dt><dd>${mark(a)}</dd><dt>So funktioniert er</dt><dd>${mark(b)}</dd></dl></div>`).join("");
 (function(){
  const MC=[150,100];
- // Gleichstrom
+ // Gleichstrom: Läufer als Elektromagnet, Kommutator polt um
  const d=document.getElementById("ma_dc");
- d.innerHTML=`<path d="${sektor(MC,70,90,-140,-40)}" fill="${NC}" stroke="#555"/><path d="${sektor(MC,70,90,40,140)}" fill="${SC}" stroke="#555"/>
+ d.innerHTML=`<path d="${sektor(MC,72,92,-140,-40)}" fill="${NC}" stroke="#555"/><path d="${sektor(MC,72,92,40,140)}" fill="${SC}" stroke="#555"/>
   <text x="66" y="106" font-size="20" font-weight="bold" fill="#fff">N</text><text x="220" y="106" font-size="20" font-weight="bold" fill="#fff">S</text>`;
- const dr=el(d,"g",{});el(dr,"circle",{r:50,fill:"#d9dee4",stroke:"#555","stroke-width":2});el(dr,"line",{x1:0,y1:-40,x2:0,y2:40,stroke:"#d9822b","stroke-width":3,"stroke-dasharray":"5 4"});el(dr,"circle",{cx:0,cy:-40,r:9,fill:"#d9822b",stroke:"#333"});el(dr,"circle",{cx:0,cy:40,r:9,fill:"#d9822b",stroke:"#333"});
- const ko=el(d,"g",{});el(ko,"path",{d:"M-16 0 A16 16 0 0 1 16 0 Z",fill:"#b87333",stroke:"#333"});el(ko,"path",{d:"M16 0 A16 16 0 0 1 -16 0 Z",fill:"#d8a46b",stroke:"#333"});
- el(d,"rect",{x:110,y:93,width:22,height:14,fill:"#333"});el(d,"rect",{x:168,y:93,width:22,height:14,fill:"#333"});
- el(d,"text",{x:150,y:214,"font-size":12,"text-anchor":"middle"}).textContent="Kommutator mit Bürsten polt um";
- const sm1=el(d,"text",{"text-anchor":"middle","font-size":13,"font-weight":"bold"}),sm2=el(d,"text",{"text-anchor":"middle","font-size":13,"font-weight":"bold"});
- // Kondensator
- const k=document.getElementById("ma_kond");el(k,"circle",{cx:150,cy:100,r:95,fill:"#c9ced3",stroke:"#555","stroke-width":2});
- const kr=polring(k,MC,62,74,36);el(k,"circle",{cx:150,cy:100,r:62,fill:"#fff",stroke:"#555"});
- [[0,"#d9822b"],[180,"#d9822b"],[90,"#9b59b6"],[270,"#9b59b6"]].forEach(([a,f])=>{const p=pol(MC,84,a);el(k,"circle",{cx:p[0],cy:p[1],r:9,fill:f,stroke:"#333"});});
- const kl=el(k,"g",{});el(kl,"circle",{r:52,fill:"#d9dee4",stroke:"#555"});el(kl,"line",{x1:0,y1:0,x2:0,y2:-46,stroke:"#555","stroke-width":4});
- el(k,"text",{x:4,y:16,"font-size":12,fill:"#d9822b","font-weight":"bold"}).textContent="Haupt";el(k,"text",{x:4,y:214,"font-size":12,fill:"#9b59b6","font-weight":"bold"}).textContent="Hilfs";
- // Drehstrom
- const s=document.getElementById("ma_ds");el(s,"circle",{cx:150,cy:100,r:95,fill:"#c9ced3",stroke:"#555","stroke-width":2});
- const sr=polring(s,MC,62,74,36);el(s,"circle",{cx:150,cy:100,r:62,fill:"#fff",stroke:"#555"});
- [0,120,240].forEach((a,i)=>[0,180].forEach(o=>{const p=pol(MC,84,a+o);el(s,"circle",{cx:p[0],cy:p[1],r:9,fill:"#fff",stroke:PH[i],"stroke-width":4});}));
- const sl=el(s,"g",{});el(sl,"circle",{r:52,fill:"#d9dee4",stroke:"#555"});el(sl,"line",{x1:0,y1:0,x2:0,y2:-46,stroke:"#555","stroke-width":4});
- for(let j=0;j<10;j++){const p=pol([0,0],42,j*36);el(sl,"circle",{cx:p[0],cy:p[1],r:5,fill:"#b8c4cc",stroke:"#333"});}
- // Schritt
- const t=document.getElementById("ma_schritt");el(t,"circle",{cx:150,cy:100,r:95,fill:"#c9ced3",stroke:"#555","stroke-width":2});el(t,"circle",{cx:150,cy:100,r:58,fill:"#fff",stroke:"#555"});
- const pole=[0,90,180,270].map((a,i)=>{const g=el(t,"path",{d:sektor(MC,58,92,a-22,a+22),fill:"#ddd",stroke:"#555"});const p=pol(MC,76,a);const tx=el(t,"text",{x:p[0],y:p[1]+5,"text-anchor":"middle","font-size":13,"font-weight":"bold"});tx.textContent=["A","B","A","B"][i];return [g,tx];});
- const tl=el(t,"g",{});el(tl,"rect",{x:-12,y:-50,width:24,height:50,fill:NC,stroke:"#333"});el(tl,"rect",{x:-12,y:0,width:24,height:50,fill:SC,stroke:"#333"});
+ const dr=el(d,"g",{});el(dr,"circle",{r:62,fill:"#eef0f2",stroke:"#999"});
+ const e1=el(dr,"rect",{x:-14,y:-58,width:28,height:58,stroke:"#333","stroke-width":2}),e2=el(dr,"rect",{x:-14,y:0,width:28,height:58,stroke:"#333","stroke-width":2});
+ const t1=el(dr,"text",{x:0,y:-34,"text-anchor":"middle","font-size":16,"font-weight":"bold",fill:"#fff"}),t2=el(dr,"text",{x:0,y:44,"text-anchor":"middle","font-size":16,"font-weight":"bold",fill:"#fff"});
+ const ko=el(d,"g",{});const k1=el(ko,"path",{d:"M-14 0 A14 14 0 0 1 14 0 Z",stroke:"#333"}),k2=el(ko,"path",{d:"M14 0 A14 14 0 0 1 -14 0 Z",stroke:"#333"});
+ el(d,"rect",{x:116,y:94,width:18,height:12,fill:"#d62828"});el(d,"rect",{x:166,y:94,width:18,height:12,fill:"#2e6db4"});
+ el(d,"text",{x:110,y:90,"font-size":14,"font-weight":"bold",fill:"#d62828"}).textContent="+";el(d,"text",{x:184,y:90,"font-size":14,"font-weight":"bold",fill:"#2e6db4"}).textContent="−";
+ const um=el(d,"text",{x:150,y:212,"text-anchor":"middle","font-size":16,"font-weight":"bold",fill:"#c0392b"});
+ // Kondensator und Drehstrom: wie Käfigläufer
+ const k=document.getElementById("ma_kond"),KB=asyncBild(k,MC,95,{n:10,keinText:""});
+ [[0,"#d9822b","Haupt"],[180,"#d9822b",""],[90,"#9b59b6","Hilfs"],[270,"#9b59b6",""]].forEach(([a,f,t])=>{const p=pol(MC,84,a);el(k,"rect",{x:p[0]-7,y:p[1]-7,width:14,height:14,fill:f,stroke:"#333"});});
+ el(k,"text",{x:4,y:16,"font-size":12,fill:"#d9822b","font-weight":"bold"}).textContent="Hauptwicklung";el(k,"text",{x:296,y:16,"text-anchor":"end","font-size":12,fill:"#9b59b6","font-weight":"bold"}).textContent="Hilfswicklung";
+ const s=document.getElementById("ma_ds"),SB=asyncBild(s,MC,95,{n:10,keinText:""});
+ [0,120,240].forEach((a,i)=>[0,180].forEach(o=>{const p=pol(MC,84,a+o);el(s,"rect",{x:p[0]-7,y:p[1]-7,width:14,height:14,fill:"#fff",stroke:PH[i],"stroke-width":3});}));
+ el(s,"text",{x:150,y:214,"text-anchor":"middle","font-size":12}).textContent="Kompassnadel = Magnetfeld des Läufers";
+ el(k,"text",{x:150,y:214,"text-anchor":"middle","font-size":12}).textContent="Käfigläufer wie beim Drehstrommotor";
+ // Schrittmotor: 7,5° je Impuls
+ const t=document.getElementById("ma_schritt");el(t,"circle",{cx:150,cy:100,r:95,fill:"#c9ced3",stroke:"#555","stroke-width":2});el(t,"circle",{cx:150,cy:100,r:60,fill:"#fff",stroke:"#555"});
+ const pole=[0,90,180,270].map((a,i)=>{const g=el(t,"path",{d:sektor(MC,62,92,a-20,a+20),fill:"#ddd",stroke:"#555"});const p=pol(MC,80,a);el(t,"text",{x:p[0],y:p[1]+5,"text-anchor":"middle","font-size":13,"font-weight":"bold"}).textContent=["A","B","A","B"][i];return g;});
+ const tl=el(t,"g",{});let zp="";for(let i=0;i<48;i++){const a1=i*7.5-2,a2=i*7.5+2,p1=pol([0,0],52,a1),p2=pol([0,0],58,a1),p3=pol([0,0],58,a2),p4=pol([0,0],52,a2);if(i%2===0)zp+=`M${p1}L${p2}L${p3}L${p4}`;}
+ el(tl,"circle",{r:52,fill:"#d9dee4",stroke:"#555"});el(tl,"path",{d:zp,fill:"#9aa3ab",stroke:"#555"});el(tl,"line",{x1:0,y1:0,x2:0,y2:-48,stroke:"#ff8c00","stroke-width":5,"stroke-linecap":"round"});el(tl,"circle",{r:5,fill:"#333"});
  const tz=el(t,"text",{x:150,y:214,"text-anchor":"middle","font-size":13});
- let t0=null;
- function frame(ts){requestAnimationFrame(frame);if(!document.getElementById("aa5").classList.contains("on"))return;if(t0===null)t0=ts;const T=(ts-t0)/1000;
-  // DC
-  const ad=(T*70)%360;dr.setAttribute("transform",`translate(150 100) rotate(${ad})`);ko.setAttribute("transform",`translate(150 100) rotate(${ad})`);
-  const p1=pol(MC,40,ad),p2=pol(MC,40,ad+180),links=Math.sin(rad(ad))<0;
-  sm1.setAttribute("x",p1[0]);sm1.setAttribute("y",p1[1]+5);sm1.textContent=links?"⊙":"⊗";sm2.setAttribute("x",p2[0]);sm2.setAttribute("y",p2[1]+5);sm2.textContent=links?"⊗":"⊙";
-  // Kondensator: Haupt cos, Hilfs um 90° versetzt
-  const w=T*1.6,ih=Math.cos(w),ia=Math.sin(w);const phB=Math.atan2(ia,ih)*180/Math.PI;kr(phB+180);kl.setAttribute("transform",`translate(150 100) rotate(${phB*0.93})`);
-  // Drehstrom
-  const ph=T*90;sr(ph+180);sl.setAttribute("transform",`translate(150 100) rotate(${ph*0.95})`);
-  // Schritt: alle 0,7 s ein Schritt (vereinfacht 90°)
-  const n=Math.floor(T/0.7),ak=n%4;pole.forEach(([g],i)=>g.setAttribute("fill",i===ak?"#ff8c00":i===(ak+2)%4?"#ffd199":"#ddd"));
-  tl.setAttribute("transform",`translate(150 100) rotate(${ak*90})`);tz.textContent="Impuls "+(n%100)+": Läufer springt weiter";
+ const MT={dc:"",kond:"",ds:"",schritt:""};
+ let t0=null,ad=0,last=null;
+ function frame(ts){requestAnimationFrame(frame);if(!document.getElementById("aa5").classList.contains("on")){last=null;return;}if(t0===null)t0=ts;if(last===null)last=ts;const dt=Math.min(.05,(ts-last)/1000);last=ts;const T=(ts-t0)/1000;
+  // Gleichstrom: Ende 1 ist Nordpol in der oberen Hälfte, Umpolen bei 90° und 270°
+  ad=(ad+dt*55)%360;dr.setAttribute("transform",`translate(150 100) rotate(${ad})`);ko.setAttribute("transform",`translate(150 100) rotate(${ad})`);
+  const n1=Math.cos(rad(ad))>0;e1.setAttribute("fill",n1?NC:SC);e2.setAttribute("fill",n1?SC:NC);t1.textContent=n1?"N":"S";t2.textContent=n1?"S":"N";
+  k1.setAttribute("fill",n1?"#d62828":"#2e6db4");k2.setAttribute("fill",n1?"#2e6db4":"#d62828");
+  const nahe=Math.min(Math.abs(ad-90),Math.abs(ad-270))<10;um.textContent=nahe?"Umpolen!":"";um.setAttribute("font-size",nahe?20:16);
+  // Kondensator: Haupt cos, Hilfs 90° versetzt; Drehstrom
+  const w=T*90,sK=0.06,sD=0.04;KB.upd(w,w*(1-sK*4),0.8,25);SB.upd(w,w*(1-sD*4),0.8,25);
+  // Schritt
+  const n=Math.floor(T/0.45),ak=n%4;pole.forEach((g,i)=>g.setAttribute("fill",i===ak?"#ff8c00":i===(ak+2)%4?"#ffd199":"#ddd"));
+  tl.setAttribute("transform",`translate(150 100) rotate(${(n*7.5)%360})`);tz.textContent="Impuls "+n+": Läufer bei "+((n*7.5)%360).toFixed(1).replace(".",",")+"°";
   const tk=document.getElementById("takt");if(tk){let dd="M10 140";for(let i=0;i<5;i++){const x=10+i*18;dd+=` H${x+6} V${i===n%5?124:132} H${x+12} V140 H${x+18}`;}tk.setAttribute("d",dd);}}
  requestAnimationFrame(frame);})();
 
@@ -477,7 +417,7 @@ document.querySelectorAll(".zone,.pool").forEach(z=>{const put=()=>{if(sel){z.ap
  z.onclick=put;z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();put();};});
 document.getElementById("pruefen").onclick=()=>{let r=0;document.querySelectorAll(".zone .karte").forEach(k=>{const ok=k.dataset.z===k.parentElement.dataset.z;k.classList.toggle("ok",ok);k.classList.toggle("falsch",!ok);if(ok)r++;});
  const rest=pool.querySelectorAll(".karte").length;let t=r+" von "+KARTEN.length+" richtig."+(rest?" "+rest+" Karten liegen noch oben.":"");
- if(r===KARTEN.length)t="Alles richtig! Trage je Motorart ein Beispiel in die Motorübersicht ein.";else if(NIVEAU<3)t+=" Rot markierte Karten passen nicht. Lies die Eigenschaften in Arbeitsauftrag 5 noch einmal.";
+ if(r===KARTEN.length)t="Alles richtig! Trage je Motorart ein Beispiel in die Motorübersicht ein.";else if(NIVEAU<3)t+=" Rot markierte Karten passen nicht. Lies die Eigenschaften in deiner Motorübersicht noch einmal.";
  document.getElementById("zuoErg").textContent=t;};
 document.getElementById("mischen").onclick=neu;neu();
 
@@ -486,8 +426,8 @@ const HILFEN=[
  ["Arbeitsauftrag 1",["Tippe in der Anwendung alle acht Punkte an. Jeder Punkt gehört zu einem Kasten in Bild 2.","Folge der Linie vom Kasten zum Bauteil. Vergleiche die Farbe: Kupfer ist orange, Aluminium hellgrau, das Gehäuse dunkelgrau.","Beginne außen: Klemmenkasten oben, Lüfterrad rechts, Welle in der Mitte. Dann die Teile innen."]],
  ["Arbeitsauftrag 2",["Starte die Animation langsam. Zähle die farbigen Wicklungen und achte auf die Namen L1, L2, L3.","Drücke „Nächster Schritt“. Welche Wicklung hat jetzt den größten Strom? Wo liegt der Nordpol des Ständers? Wohin zeigt der Magnet?","Die Lücken: Anzahl der Wicklungen, Winkel zwischen ihnen, woran sie angeschlossen sind, wann die Ströme ihr Maximum haben, was das Magnetfeld tut."]],
  ["Arbeitsauftrag 3",["Suche im Tabellenbuch beim Thema Elektromotoren oder Drehstrommotor nach „Drehfelddrehzahl“ oder „synchrone Drehzahl“.","Achtung: p ist die Zahl der Polpaare. 4 Pole sind 2 Polpaare.","n_s = f : p. Rechne 50 1/s : 2. Das Ergebnis in 1/s mal 60 ergibt die Drehzahl pro Minute."]],
- ["Arbeitsauftrag 4",["Was muss zuerst passieren, damit im Läufer etwas geschieht? Das Feld muss sich an den Stäben vorbei bewegen.","Die Kette lautet: Bewegung des Feldes, Spannung, Strom, Kraft, Drehung.","Geh in der Anwendung die Schritte 1 bis 5 durch. Die Reihenfolge der Schritte ist die Reihenfolge der Sätze."]],
- ["Arbeitsauftrag 5",["Lies jede Karte in Ruhe. Zu jeder Spalte der Motorübersicht gibt es einen Abschnitt auf der Karte.","Schreibe nur Stichworte, zum Beispiel „Drehstrom 400 V“.","Eigenschaften: Schreibe je einen Vorteil und einen Nachteil auf."]],
+ ["Arbeitsauftrag 4",["Was muss zuerst passieren, damit im Läufer etwas geschieht? Das Feld muss sich an den Stäben vorbei bewegen.","Die Kette lautet: Bewegung des Feldes, Spannung, Strom, Kraft, Drehung.","Lies in der Anwendung den Kasten „Wie bekommt der Läufer ein Magnetfeld?“. Dort steht die Reihenfolge."]],
+ ["Arbeitsauftrag 5",["Lies jede Karte in Ruhe. Stromart und Funktionsprinzip stehen auf der Karte. Die Eigenschaften stehen im Tabellenbuch.","Schreibe nur Stichworte, zum Beispiel „Drehstrom 400 V“.","Suche im Tabellenbuch im Kapitel Elektromotoren. Schreibe je Motor einen Vorteil und einen Nachteil auf."]],
  ["Arbeitsauftrag 8",["Vergleiche jede Zeile aus Arbeitsauftrag 7 mit den Eigenschaften in deiner Motorübersicht.","Ein Motor passt nur, wenn er alle wichtigen Anforderungen erfüllt. Was braucht das Band nicht?","Der Förderer braucht keinen genauen Halt an einer Position. Welcher Motor ist genau dafür gebaut?"]],
  ["Arbeitsauftrag 9",["Schreibe so, dass der Produktionsleiter dich ohne Fachwissen versteht.","Aufbau: Empfehlung, zwei Gründe, warum kein Schrittmotor.","Satzanfänge: „Wir empfehlen …“, „Er ist …, weil …“, „Ein Schrittmotor passt nicht, weil …“"]]];
 const hl=document.getElementById("hilfeliste");
