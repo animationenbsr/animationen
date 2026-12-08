@@ -1,2 +1,5 @@
-# animationen
-Animationen für den Unterricht (Kfz, Metall, Physik)
+# Animationen für den Unterricht
+
+Selbst gezeichnete Lernanimationen (Kfz, Metall, Physik) für den Unterricht. Jede Animation liegt in einem eigenen Ordner und läuft direkt im Browser.
+
+- [Kraftstoffpumpenrelais: So schaltet ein Relais](kraftstoffpumpenrelais/)
