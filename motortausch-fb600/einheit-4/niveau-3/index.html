@@ -180,7 +180,7 @@ function zeichne(){
  const lue=el('g',{id:'lue'});for(let i=0;i<4;i++)el('rect',{x:244,y:cy-60+i*0,width:10,height:120,fill:'#78909c',stroke:'#37474f'},lue);
  // Last
  el('rect',{x:785,y:cy-45,width:190,height:90,rx:10,fill:'#e3f2fd',stroke:'#0d47a1','stroke-width':2});
- const lt=el('text',{x:880,y:cy+6,'text-anchor':'middle','font-size':18,'font-weight':'bold',fill:'#0d47a1'});lt.textContent=m.last;
+ const lt=el('text',{x:905,y:cy+6,'text-anchor':'middle','font-size':18,'font-weight':'bold',fill:'#0d47a1'});lt.textContent=m.last;
  const rot=el('g',{id:'rot'});el('circle',{cx:820,cy:cy,r:22,fill:'none',stroke:'#0d47a1','stroke-width':3},rot);el('line',{x1:820,y1:cy-22,x2:820,y2:cy+22,stroke:'#0d47a1','stroke-width':3},rot);
  // Beschriftungen mit Hinweislinien
  if(besch){const L=[['Klemmkasten',242,72,150,105],['Ständerwicklung',550,118,640,100],['Blechpaket',480,84,520,70],['Läufer (Stäbe)',362,185,215,240],['Lager',565,146,640,135],['Lüfter',249,232,180,300],['Welle',700,cy+9,700,215]];
