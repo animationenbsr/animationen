@@ -3,3 +3,4 @@
 Selbst gezeichnete Lernanimationen (Kfz, Metall, Physik) für den Unterricht. Jede Animation liegt in einem eigenen Ordner und läuft direkt im Browser.
 
 - [Kraftstoffpumpenrelais prüfen](kraftstoffpumpenrelais/), [nur Animation](kraftstoffpumpenrelais/animation/)
+- [Motortausch am Förderband FB600, Einheit 1: Antriebsstrang](motortausch-fb600/einheit-1/)
