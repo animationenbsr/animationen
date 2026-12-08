@@ -2,4 +2,4 @@
 
 Selbst gezeichnete Lernanimationen (Kfz, Metall, Physik) für den Unterricht. Jede Animation liegt in einem eigenen Ordner und läuft direkt im Browser.
 
-- [Kraftstoffpumpenrelais: So schaltet ein Relais](kraftstoffpumpenrelais/)
+- [Kraftstoffpumpenrelais prüfen](kraftstoffpumpenrelais/), [nur Animation](kraftstoffpumpenrelais/animation/)
