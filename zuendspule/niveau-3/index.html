@@ -134,7 +134,7 @@ function zaehle(ok){fsPunkte(ok?1:0,1,"","")}
 const PRUEF=[
  {k:"kerze",t:"Zündkerzen",ic:"🔌",bild:()=>bild("kerzen","Ausgebaute Zündkerzen Zylinder 1 bis 4",620),txt:"Die Zündkerzen sind ausgebaut. Vergleiche Zylinder 2 mit den anderen.",tp:"Sind alle Kerzen ähnlich hell? Sind die Elektroden heil?",fehler:false,e:"Alle Kerzen sehen gleich aus: hell bis rehbraun, Elektroden heil. Die Zündkerze ist nicht die Ursache."},
  {k:"komp",t:"Kompression",ic:"⏲️",bild:()=>SVG.komp(),txt:"Der Kompressionsdruck wurde an allen vier Zylindern gemessen.",tp:"Fällt Zylinder 2 gegenüber den anderen ab?",fehler:false,e:"Alle Zylinder haben den gleichen Druck. Die Motormechanik ist in Ordnung."},
- {k:"kraft",t:"Kraftstoffdruck",ic:"⛽",bild:()=>bild("mano","Manometer für den Kraftstoffdruck",300),txt:"Der Kraftstoffdruck wurde gemessen. Er entspricht der Vorgabe.",tp:"Der Kraftstoffdruck gilt für alle Zylinder gleich. Der Fehlerspeicher nennt aber nur Zylinder 2.",fehler:false,e:"Der Druck ist in Ordnung. Ein Fehler hier würde außerdem alle Zylinder treffen, nicht nur Zylinder 2."},
+ {k:"kraft",t:"Kraftstoffdruck",ic:"⛽",bild:()=>bild("mano","Manometer für den Kraftstoffdruck",300),txt:"Der Kraftstoffdruck wurde gemessen. Lies das Manometer ab. <b>Vorgabe: 2,8 bis 3,2 bar.</b>",tp:"Liegt der Wert zwischen 2,8 und 3,2 bar? Außerdem gilt der Kraftstoffdruck für alle Zylinder gleich.",fehler:false,e:"Das Manometer zeigt 3 bar. Das liegt in der Vorgabe von 2,8 bis 3,2 bar. Ein Fehler hier würde außerdem alle Zylinder treffen, nicht nur Zylinder 2."},
  {k:"funke",t:"Zündfunke",ic:"⚡",bild:()=>SVG.funke(),txt:"Mit einem isolierten Funkenprüfer wurde an jedem Zylinder der Funke geprüft.",tp:"An welchem Zylinder fehlt der Funke?",fehler:true,e:"An Zylinder 2 fehlt der Funke. Hier liegt der Fehler: im Zündkreis von Zylinder 2."}];
 const PRUEF3={k:"luft",t:"Ansaugluft",ic:"💨",bild:()=>SVG.luft,txt:"Die Ansaugschläuche wurden geprüft.",tp:"",fehler:false,e:"Keine Falschluft. Außerdem würde Falschluft meist mehrere Zylinder treffen."};
 const STAT=[
@@ -298,7 +298,7 @@ function animBau(){
   $("bi").setAttribute("width",(I*220).toFixed(1));$("bu").setAttribute("width",(Math.min(1,U)*220).toFixed(1));
   requestAnimationFrame(step)}
  requestAnimationFrame(step)}
-/* ===== Schritt 3, Teil „Simulation“: Messen am Zündkreis ===== */
+/* ===== Schritt 3, Teil „Simulation“: Messen im Stromlaufplan ===== */
 /* Alle Werte sind Beispielwerte der Simulation, keine Herstellerangaben. */
 const FAELLE={
  kaya:{name:"Auftrag Frau Kaya",code:"P0302",T45:{v:12.4,m3:0.2,m1:0.2,st:0.3},T44:{v:12.4,m3:0.2,m1:0.2,st:0.3},loes:"spule"},
@@ -306,49 +306,135 @@ const FAELLE={
  u2:{name:"Übungsfall B",code:"P0302",T45:{v:12.4,m3:18,m1:0.2,st:0.3},T44:{v:12.4,m3:0.2,m1:0.2,st:0.3},loes:"masse"},
  u3:{name:"Übungsfall C",code:"P0302",T45:{v:0,m3:0.2,m1:0.2,st:0.3},T44:{v:12.4,m3:0.2,m1:0.2,st:0.3},loes:"plus"}};
 const DIAG=[["plus","Versorgungsleitung zu Pin 4 unterbrochen"],["masse","Masseverbindung an Pin 3 schlecht (Übergangswiderstand)"],["steuer","Steuerleitung von Pin 2 zum Steuergerät unterbrochen"],["spule","Zündspule selbst defekt (Nachweis durch Quertausch)"],["sb14","Sicherung SB14 defekt"]];
-const MESS=[["v","1 Versorgung: Pin 4 gegen Masse"],["m3","2 Masse: Pin 3 gegen Masse"],["m1","3 Masse: Pin 1 gegen Masse"],["st","4 Steuerleitung: Pin 2 bis Steuergerät"]];
+const MESS=[["v","Versorgung: Pin 4 gegen Masse"],["m3","Masse: Pin 3 gegen Masse"],["m1","Masse: Pin 1 gegen Masse"],["st","Steuerleitung: Pin 2 bis Steuergerät"]];
+const SP={T44:{x:150,b:"B53",f2:"li/gn",z:1},T45:{x:400,b:"B52",f2:"li/bl",z:2}};
 let SIM={fall:"kaya",prot:{}};
 function simBau(){
- const b=document.getElementById("sim");
- b.innerHTML=`<div class="card"><h3>Messen am Zündkreis</h3>
- <div class="ctrl"><b>Fall:</b><select id="sfall" style="font-size:16px;padding:8px;border-radius:8px">${Object.entries(FAELLE).filter(([k])=>N>1||k!=="u3"||true).map(([k,f])=>`<option value="${k}">${f.name}</option>`).join("")}</select>
-  <span class="diag" id="scode" style="margin:0;padding:6px 10px;font-size:14px"></span></div>
- <div class="ctrl"><b>Zündspule:</b><label><input type="radio" name="ssp" value="T45" checked> T45 (Zylinder 2)</label><label><input type="radio" name="ssp" value="T44"> T44 (Zylinder 1, Vergleich)</label></div>
- <div class="ctrl"><b>Messung:</b><select id="smess" style="font-size:16px;padding:8px;border-radius:8px">${MESS.map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></div>
- <div class="ctrl"><label><input type="checkbox" id="szuend"> Zündung ein</label><label><input type="checkbox" id="sst" checked> Stecker Zündspule ab</label><label><input type="checkbox" id="sstg"> Stecker Steuergerät A11 ab</label>
-  <b>Multimeter:</b><label><input type="radio" name="smod" value="V" checked> V (Gleichspannung)</label><label><input type="radio" name="smod" value="O"> Ω</label></div>
- <div class="ctrl"><div class="mm" id="sanz">---</div><button id="sbtn">Messen</button><button class="sec" id="sprot">Wert ins Protokoll</button></div>
+ const b=document.getElementById("sim"),ns="http://www.w3.org/2000/svg";
+ const FC={rt:"#d42020",gn:"#1f9a2e",li:"#8a3fc7",bl:"#2257d6",br:"#8b4a1c"};
+ const dr=(d,f)=>{const [a,c]=f.split("/");return `<path d="${d}" fill="none" stroke="${FC[a]}" stroke-width="5"/>`+(c?`<path d="${d}" fill="none" stroke="${FC[c]}" stroke-width="5" stroke-dasharray="8 8"/>`:"")};
+ const tx=(x,y,t,o="")=>`<text x="${x}" y="${y}" font-size="13" ${o}>${t}</text>`;
+ let plan="";
+ // Klemme 30 / SB14 / Bus rt/gn
+ plan+=`<rect x="520" y="20" width="100" height="62" rx="8" fill="#d7dcf7" stroke="#555"/><rect x="566" y="30" width="14" height="28" fill="#f2d21c" stroke="#111"/>${tx(526,48,"SB14")}${tx(526,64,"20 A")}${tx(612,38,"P03","text-anchor='end' font-weight='bold'")}`;
+ plan+=dr("M573 58 V110 H204","rt/gn");
+ // A11
+ plan+=`<rect x="20" y="20" width="440" height="50" rx="8" fill="#d7dcf7" stroke="#555"/>${tx(30,40,"A11 Motorsteuergerät","font-weight='bold'")}`;
+ // Masseschienen
+ plan+=dr("M168 150 H600 V440","br")+tx(606,300,"br")+dr("M346 170 H40 V440","br/gn")+tx(46,300,"br/gn");
+ plan+=`<line x1="20" y1="440" x2="630" y2="440" stroke="#111" stroke-width="4"/>${tx(44,462,"G05e","font-weight='bold'")}${tx(600,462,"G03","font-weight='bold' text-anchor='middle'")}${tx(320,462,"Masse (31)","text-anchor='middle'")}`;
+ for(const [n,s] of Object.entries(SP)){const x=s.x;
+  plan+=dr(`M${x-18} 70 V185`,s.f2)+tx(x-12,98,s.f2);
+  plan+=dr(`M${x+54} 110 V185`,"rt/gn")+`<circle cx="${x+54}" cy="110" r="5"/>`;
+  plan+=dr(`M${x+18} 150 V185`,"br")+`<circle cx="${x+18}" cy="150" r="5"/>`;
+  plan+=dr(`M${x-54} 170 V185`,"br/gn")+`<circle cx="${x-54}" cy="170" r="5"/>`;
+  plan+=`<rect x="${x-22}" y="62" width="44" height="18" fill="#111" class="stgA"/><text x="${x}" y="76" font-size="12" fill="#fff" font-weight="bold" text-anchor="middle">${s.b}</text>`;
+  plan+=`<rect x="${x-72}" y="182" width="144" height="18" rx="4" fill="#555"/>${tx(x+76,196,"Stecker","font-size='11'")}`;
+  plan+=`<g class="spule" data-s="${n}"><rect x="${x-75}" y="208" width="150" height="70" rx="12" fill="#d7dcf7" stroke="#555" stroke-width="2"/>${[1,2,3,4].map(p=>`<rect x="${x-54+(p-1)*36-9}" y="202" width="18" height="12" fill="#888"/>`).join("")}
+   <text x="${x}" y="250" font-size="18" font-weight="bold" text-anchor="middle">${n}</text><text x="${x}" y="268" font-size="12" text-anchor="middle">Zündspule Zyl. ${s.z}</text></g>`;
+  [1,2,3,4].forEach(p=>{plan+=`<g class="mp" data-p="${n}p${p}"><circle cx="${x-54+(p-1)*36}" cy="191" r="11" fill="#fff" stroke="#111" stroke-width="2"/><text x="${x-54+(p-1)*36}" y="196" font-size="13" font-weight="bold" text-anchor="middle">${p}</text></g>`});
+ }
+ plan+=`<g class="mp" data-p="B53"><circle cx="132" cy="56" r="9" fill="#fff" stroke="#111" stroke-width="2"/></g><g class="mp" data-p="B52"><circle cx="382" cy="56" r="9" fill="#fff" stroke="#111" stroke-width="2"/></g>`;
+ plan+=`<g class="mp" data-p="M"><circle cx="320" cy="440" r="13" fill="#fff" stroke="#111" stroke-width="2"/><text x="320" y="445" font-size="13" font-weight="bold" text-anchor="middle">⏚</text></g>`;
+ plan+=`<text id="stgab" x="240" y="16" font-size="12" fill="#c53030" font-weight="bold" text-anchor="middle" opacity="0">Stecker am Steuergerät abgezogen</text>`;
+ // Multimeter
+ const mm=`<g id="mm"><rect x="690" y="30" width="290" height="480" rx="26" fill="#f2c12e" stroke="#7a5d00" stroke-width="3"/><rect x="710" y="50" width="250" height="90" rx="10" fill="#c9d6c2" stroke="#333" stroke-width="2"/>
+  <text id="mmanz" x="945" y="115" font-size="46" font-family="Courier New,monospace" text-anchor="end" font-weight="bold">----</text><text id="mmein" x="720" y="72" font-size="16" font-weight="bold"></text>
+  <circle cx="835" cy="270" r="62" fill="#333" stroke="#111" stroke-width="3"/><line id="mmzeiger" x1="835" y1="270" x2="835" y2="214" stroke="#f2c12e" stroke-width="8" stroke-linecap="round"/>
+  ${[["OFF",-90],["V⎓",-35],["V~",10],["Ω",55],["A",100]].map(([t,w])=>{const r=Math.PI*(w-90)/180;return `<g class="mmw" data-m="${t}" style="cursor:pointer"><circle cx="${835+92*Math.cos(r)}" cy="${270+92*Math.sin(r)}" r="22" fill="#fff" stroke="#333" stroke-width="2"/><text x="${835+92*Math.cos(r)}" y="${276+92*Math.sin(r)}" font-size="16" font-weight="bold" text-anchor="middle">${t}</text></g>`}).join("")}
+  ${[["A",740],["COM",835],["VΩ",930]].map(([t,x])=>`<g class="mmb" data-b="${t}" style="cursor:pointer"><circle cx="${x}" cy="440" r="20" fill="#222" stroke="${t==="COM"?"#111":"#c53030"}" stroke-width="4"/><text x="${x}" y="488" font-size="15" font-weight="bold" text-anchor="middle">${t}</text></g>`).join("")}</g>`;
+ b.innerHTML=`<div class="card"><h3>Messen im Stromlaufplan</h3>
+ <div class="ctrl"><b>Fall:</b><select id="sfall" style="font-size:16px;padding:8px;border-radius:8px">${Object.entries(FAELLE).map(([k,f])=>`<option value="${k}">${f.name}</option>`).join("")}</select><span class="diag" id="scode" style="margin:0;padding:6px 10px;font-size:14px"></span></div>
+ <div class="auftrag" id="sauf"></div>
+ <div id="swahl" class="ctrl"></div>
+ <svg id="ssvg" viewBox="0 0 1000 520" style="width:100%;background:#fff;border:1px solid #ccc;border-radius:10px;display:block">${plan}${mm}<g id="leit"></g></svg>
+ <div class="ctrl" id="sschalt"><label><input type="checkbox" id="szuend"> Zündung ein</label><label><input type="checkbox" id="sst"> Stecker Zündspule ab</label><label><input type="checkbox" id="sstg"> Stecker Steuergerät A11 ab</label></div>
+ <div class="ctrl" id="sn3"></div>
+ <div class="ctrl"><button id="sprot">Wert ins Protokoll</button><button class="sec" id="sneu">Messspitzen abnehmen</button></div>
  <div id="swarn"></div>
  <table class="t" id="stab"></table>
  <p class="note">Alle Werte sind Beispielwerte der Simulation. Herstellersollwerte liegen nicht vor. Vergleiche T45 mit T44.</p>
  <div id="sdiag"></div></div>`;
- const $=id=>document.getElementById(id),val=n=>document.querySelector(`input[name="${n}"]:checked`).value;
+ const $=id=>document.getElementById(id),svg=$("ssvg");
+ const S={mod:"OFF",rot:null,sw:null,bR:"VΩ",bS:"COM",werk:"rot"};
+ if(N===3){S.bR=null;S.bS=null}
+ const AUF={1:"Tippe oben auf eine Messung. Das Messgerät und die Messspitzen werden automatisch richtig gesetzt. Lies den Wert ab und übernimm ihn ins Protokoll. Miss jede Messung an T45 und an T44.",
+  2:"Tippe oben auf eine Messung. Die Messspitzen werden gesetzt. Stelle das Messgerät (Drehschalter) selbst ein und wähle Zündung und Stecker richtig.",
+  3:"Stecke die Messleitungen in die richtigen Buchsen, stelle den Drehschalter ein und setze die rote und die schwarze Messspitze selbst im Stromlaufplan. Wähle Zündung und Stecker richtig."}[N];
+ $("sauf").innerHTML=AUF;
+ function pos(p){if(p==="M")return[320,440];if(p==="B53")return[132,56];if(p==="B52")return[382,56];const s=SP[p.slice(0,3)],n=+p.slice(4);return[s.x-54+(n-1)*36,191]}
+ function messung(){if(!S.rot||!S.sw)return null;const a=S.rot,c=S.sw,set=[a,c].sort().join("|");
+  for(const n of ["T44","T45"]){const B=SP[n].b;
+   if(set===[n+"p4","M"].sort().join("|"))return{sp:n,m:"v",pol:a===n+"p4"?1:-1};
+   if(set===[n+"p3","M"].sort().join("|"))return{sp:n,m:"m3"};
+   if(set===[n+"p1","M"].sort().join("|"))return{sp:n,m:"m1"};
+   if(set===[n+"p2",B].sort().join("|"))return{sp:n,m:"st"}}
+  return{fremd:true}}
+ function fmt(x,m){if(x===Infinity)return"OL";return (x<0?"-":"")+Math.abs(x).toFixed(1).replace(".",",")+(m==="V"?" V":" Ω")}
  let akt=null;
- function fmt(x,m){if(x===Infinity)return"OL";return m==="V"?x.toFixed(1).replace(".",",")+" V":x.toFixed(1).replace(".",",")+" Ω"}
+ function warn(t){$("swarn").innerHTML=t?`<div class="warn">${t}</div>`:""}
+ function zeichne(){
+  // Drehschalter
+  const W={OFF:-90,"V⎓":-35,"V~":10,"Ω":55,"A":100}[S.mod],r=Math.PI*(W-90)/180;
+  $("mmzeiger").setAttribute("x2",835+56*Math.cos(r));$("mmzeiger").setAttribute("y2",270+56*Math.sin(r));
+  svg.querySelectorAll(".mmw circle").forEach(c=>c.setAttribute("fill",c.parentNode.dataset.m===S.mod?"#8EC795":"#fff"));
+  svg.querySelectorAll(".mp circle").forEach(c=>{const p=c.parentNode.dataset.p;c.setAttribute("fill",p===S.rot?"#f8b4b4":p===S.sw?"#bbb":"#fff")});
+  const st=$("sst").checked;svg.querySelectorAll(".spule").forEach(g=>g.setAttribute("transform",st?"translate(0,34)":""));
+  $("stgab").setAttribute("opacity",$("sstg").checked?1:0);svg.querySelectorAll(".stgA").forEach(r=>r.setAttribute("fill",$("sstg").checked?"#c53030":"#111"));
+  // Leitungen
+  const bx={A:740,COM:835,"VΩ":930};let l="";
+  [["rot",S.bR,"#d42020"],["sw",S.bS,"#111"]].forEach(([k,bu,f],i)=>{const sp=S[k];const [x1,y1]=bu?[bx[bu],440]:[720+i*40,530];
+   if(!bu&&!sp)return;const [x2,y2]=sp?pos(sp):[650+i*20,500];
+   l+=`<path d="M${x1} ${y1} C ${x1} ${y1+60}, ${x2+40} ${y2+90}, ${x2} ${y2+14}" fill="none" stroke="${f}" stroke-width="5" opacity=".85"/>`;
+   if(sp)l+=`<polygon points="${x2-6},${y2+30} ${x2+6},${y2+30} ${x2},${y2+8}" fill="${f}" stroke="#fff"/>`});
+  $("leit").innerHTML=l;
+  // Anzeige
+  akt=null;warn("");const f=FAELLE[SIM.fall],z=$("szuend").checked,stg=$("sstg").checked,mod=S.mod;
+  let anz="----",ein={"V⎓":"V⎓",Ω:"Ω",A:"A","V~":"V~",OFF:""}[mod];$("mmein").textContent=ein;
+  if(mod==="OFF"){$("mmanz").textContent="";return}
+  const ms=messung();
+  if(N===3&&(S.bS!=="COM"||(S.bR!=="VΩ"&&S.bR!==null))){if(S.bR&&S.bS){$("mmanz").textContent=S.bR==="A"&&mod!=="A"?"0,0":"---";warn("Prüfe die Buchsen: Schwarz gehört in COM, Rot für Spannung und Widerstand in VΩ.");return}}
+  if(N===3&&(!S.bR||!S.bS)){$("mmanz").textContent="----";warn("Stecke zuerst beide Messleitungen in die Buchsen.");return}
+  if(!ms){$("mmanz").textContent=mod==="Ω"?"OL":"0,0";return}
+  if(ms.fremd){$("mmanz").textContent=mod==="Ω"?"OL":"0,0";warn("Diese beiden Messpunkte gehören zu keiner Messung im Prüfplan.");return}
+  if(mod==="A"){$("mmanz").textContent="0,00";warn("Mit A misst du Strom. Für Spannung und Widerstand stellst du anders ein.");return}
+  if(mod==="V~"){$("mmanz").textContent="0,0";warn(N<3?"V~ ist Wechselspannung. Das Bordnetz hat Gleichspannung: V⎓.":"Messart prüfen.");return}
+  const w=f[ms.sp][ms.m];
+  if(ms.m==="v"){
+   if(mod!=="V⎓"){$("mmanz").textContent="OL";warn(N<3?"Spannung misst du mit V⎓.":"Messart prüfen.");return}
+   if(!z){$("mmanz").textContent="0,0";warn(N<3?"Zündung aus: Die Versorgung kommt erst bei Zündung ein (über das Hauptrelais K04).":"");return}
+   const v=w*ms.pol;$("mmanz").textContent=fmt(v,"V").replace(" V","");if(ms.pol<0){warn("Minuszeichen: Die Messspitzen sind vertauscht. Rot gehört an Pin 4.");return}
+   akt={k:ms.sp+ms.m,t:fmt(w,"V")};return}
+  if(mod!=="Ω"){$("mmanz").textContent="0,0";warn(N<3?"Für einen Widerstand stellst du das Messgerät auf Ω.":"Messart prüfen.");return}
+  if(z){$("mmanz").textContent="Err";warn("<b>Stopp!</b> Widerstand nie unter Spannung messen. Zündung aus!");return}
+  if(!$("sst").checked){$("mmanz").textContent="?";warn("Stecker der Zündspule abziehen. Sonst misst du über die Spule mit.");return}
+  if(ms.m==="st"&&!stg){$("mmanz").textContent="?";warn("Für die Steuerleitung auch den Stecker am Steuergerät A11 abziehen.");return}
+  $("mmanz").textContent=fmt(w,"O").replace(" Ω","");akt={k:ms.sp+ms.m,t:fmt(w,"O")}}
  function tab(){const f=FAELLE[SIM.fall],p=SIM.prot[SIM.fall]||{};
   $("stab").innerHTML=`<tr><th>Messung</th><th>Istwert T45</th><th>Istwert T44</th>${N<3?"<th>Vergleichswert</th>":""}</tr>`+MESS.map(([k,t])=>`<tr><td>${t}</td><td>${p["T45"+k]||""}</td><td>${p["T44"+k]||""}</td>${N<3?`<td>${k==="v"?"über 10,5 V, wie T44":"nahe 0 Ω, wie T44"}</td>`:""}</tr>`).join("");
   $("scode").textContent="Fehlerspeicher: "+f.code}
- function warn(t){$("swarn").innerHTML=t?`<div class="warn">${t}</div>`:""}
- $("sbtn").onclick=()=>{const f=FAELLE[SIM.fall],sp=val("ssp"),m=$("smess").value,mod=val("smod"),z=$("szuend").checked,st=$("sst").checked,stg=$("sstg").checked;akt=null;warn("");
-  const w=f[sp][m];
-  if(m==="v"){
-   if(mod!=="V"){$("sanz").textContent="Err";warn("Spannung misst du im Bereich V.");return}
-   if(!z){$("sanz").textContent="0,0 V";warn(N<3?"Zündung aus: Die Versorgung kommt erst bei Zündung ein (über das Hauptrelais K04).":"");return}
-   $("sanz").textContent=fmt(w,"V");akt=fmt(w,"V")}
-  else{
-   if(mod!=="O"){$("sanz").textContent="0,0 V";warn(N<3?"Für einen Widerstand stellst du das Multimeter auf Ω.":"Messbereich prüfen.");return}
-   if(z){$("sanz").textContent="Err";warn("<b>Stopp!</b> Widerstand nie unter Spannung messen. Zündung aus!");return}
-   if(!st){$("sanz").textContent="?";warn("Stecker der Zündspule abziehen. Sonst misst du über die Spule mit.");return}
-   if(m==="st"&&!stg){$("sanz").textContent="?";warn("Für die Steuerleitung auch den Stecker am Steuergerät A11 abziehen (Pin "+(sp==="T45"?"B52":"B53")+").");return}
-   $("sanz").textContent=fmt(w,"O");akt=fmt(w,"O")}};
- $("sprot").onclick=()=>{if(!akt){warn("Erst gültig messen.");return}const p=SIM.prot[SIM.fall]=SIM.prot[SIM.fall]||{};p[val("ssp")+$("smess").value]=akt;tab();
+ // Auswahl der Messung (Niveau 1 und 2)
+ if(N<3){$("swahl").innerHTML=["T45","T44"].map(n=>`<div style="width:100%"><b>${n}:</b> `+MESS.map(([k,t])=>`<button class="sec mw" data-s="${n}" data-m="${k}" style="font-size:14px">${{v:"Versorgung Pin 4",m3:"Masse Pin 3",m1:"Masse Pin 1",st:"Steuerleitung Pin 2"}[k]}</button>`).join("")+`</div>`).join("");
+  $("swahl").querySelectorAll(".mw").forEach(bt=>bt.onclick=()=>{const n=bt.dataset.s,m=bt.dataset.m,B=SP[n].b;
+   $("swahl").querySelectorAll(".mw").forEach(x=>x.classList.toggle("on",x===bt));
+   S.rot={v:n+"p4",m3:n+"p3",m1:n+"p1",st:n+"p2"}[m];S.sw=m==="st"?B:"M";
+   if(N===1){S.mod=m==="v"?"V⎓":"Ω";$("szuend").checked=m==="v";$("sst").checked=m!=="v";$("sstg").checked=m==="st"}
+   zeichne();if(N===1)$("swarn").insertAdjacentHTML("beforeend",`<div class="tipp">💡 ${m==="v"?"Spannung: Messgerät auf V⎓, Zündung ein, Stecker bleibt drauf. Rot an Pin 4, Schwarz an Masse.":m==="st"?"Leitung prüfen: Ω, Zündung aus, beide Stecker ab. Messspitzen an beide Enden der Leitung.":"Masse prüfen: Ω, Zündung aus, Stecker ab. Rot an den Pin, Schwarz an Masse."}</div>`)})}
+ else{$("sn3").innerHTML=`<b>Messspitze setzen:</b><label><input type="radio" name="swerk" value="rot" checked> rot</label><label><input type="radio" name="swerk" value="sw"> schwarz</label><b>Leitung in Buchse:</b><label><input type="radio" name="sbuch" value="rot" checked> rote Leitung</label><label><input type="radio" name="sbuch" value="sw"> schwarze Leitung</label><span class="note">Tippe dann auf eine Buchse am Messgerät.</span>`;
+  document.querySelectorAll('input[name="swerk"]').forEach(r=>r.onchange=()=>S.werk=r.value)}
+ svg.querySelectorAll(".mp").forEach(g=>{g.style.cursor=N===3?"pointer":"default";g.onclick=()=>{if(N<3)return;S[S.werk]=g.dataset.p;if(S.rot===S.sw)S[S.werk==="rot"?"sw":"rot"]=null;zeichne()}});
+ svg.querySelectorAll(".mmw").forEach(g=>g.onclick=()=>{if(N===1)return;S.mod=g.dataset.m;zeichne()});
+ svg.querySelectorAll(".mmb").forEach(g=>g.onclick=()=>{if(N<3)return;const w=document.querySelector('input[name="sbuch"]:checked').value,bu=g.dataset.b;
+  if(w==="rot"){S.bR=bu;if(S.bS===bu)S.bS=null}else{S.bS=bu;if(S.bR===bu)S.bR=null}zeichne()});
+ ["szuend","sst","sstg"].forEach(i=>$(i).onchange=zeichne);
+ if(N===1){["szuend","sst","sstg"].forEach(i=>$(i).disabled=true);$("sschalt").insertAdjacentHTML("beforeend","<span class='note'>wird automatisch eingestellt</span>")}
+ $("sneu").onclick=()=>{S.rot=null;S.sw=null;$("swahl").querySelectorAll(".mw").forEach(x=>x.classList.remove("on"));zeichne()};
+ $("sprot").onclick=()=>{if(!akt){warn("Erst gültig messen. Das Messgerät muss einen Messwert aus dem Prüfplan zeigen.");return}const p=SIM.prot[SIM.fall]=SIM.prot[SIM.fall]||{};p[akt.k]=akt.t;tab();
   if(Object.keys(p).length>=8)diagBau()};
- $("sfall").onchange=()=>{SIM.fall=$("sfall").value;$("sanz").textContent="---";warn("");$("sdiag").innerHTML="";tab();if(Object.keys(SIM.prot[SIM.fall]||{}).length>=8)diagBau()};
- document.querySelectorAll('input[name="ssp"]').forEach(r=>r.onchange=()=>{$("smess").options[3].text="4 Steuerleitung: Pin 2 bis Steuergerät "+(val("ssp")==="T45"?"B52":"B53")});
+ $("sfall").onchange=()=>{SIM.fall=$("sfall").value;$("sdiag").innerHTML="";tab();zeichne();if(Object.keys(SIM.prot[SIM.fall]||{}).length>=8)diagBau()};
  function diagBau(){const f=FAELLE[SIM.fall],d=$("sdiag");d.innerHTML="";
   einfach(d,null,"Protokoll vollständig. Welche Fehlerursache liegt vor?",DIAG.map(([k,t])=>({t,ok:k===f.loes,e:k==="sb14"?"SB14 versorgt alle vier Spulen. Dann wäre auch T44 ohne Spannung.":""})),0,ok=>{if(ok&&SIM.fall==="kaya")d.appendChild(el(`<div class="auftrag">Trage deine Werte in Arbeitsauftrag 5 ein. Weiter mit Arbeitsauftrag 6.</div>`))})}
- if(N===1)$("sdiag").insertAdjacentHTML("beforebegin",`<div class="note">Tipp: Miss jede Messung an T45 und an T44. Nach 8 Werten im Protokoll kommt die Auswertung.</div>`);
- tab()}
+ tab();zeichne()}
 
 /* ===== Schritt 3, Teil „Zusatzaufgaben“: Oszilloskop ===== */
 function oszBau(){
@@ -371,7 +457,7 @@ function oszBau(){
   {t:"B: Während die Endstufe leitet.",ok:false,e:"Jetzt wird Energie im Magnetfeld gespeichert."},
   {t:"C: Das Signal fällt ab. Die Endstufe schaltet ab.",ok:true,e:"Der Strom wird unterbrochen, das Magnetfeld bricht zusammen. In der Sekundärwicklung entsteht die Hochspannung."}],0);
  if(N>1)einfach(document.getElementById("ozq"),null,"Was passiert, wenn die Zeit zwischen A und C sehr kurz ist?",[
-  {t:"Der Strom kann nicht ansteigen. Das Magnetfeld ist schwach, der Funke auch.",ok:true,e:"Probiere es in der Animation aus: früh abschalten."},
+  {t:"Der Strom kann nicht ansteigen. Das Magnetfeld ist schwach, der Funke auch.",ok:true,e:"Im Teil „Animation“ siehst du, wie der Strom erst langsam ansteigt."},
   {t:"Der Funke wird stärker.",ok:false},{t:"Es ändert sich nichts.",ok:false}],0);
  if(N===3)einfach(document.getElementById("ozq"),null,"Bei T45 sieht das Signal an Pin 2 genauso aus wie bei T44. Was folgt daraus?",[
   {t:"Steuergerät und Steuerleitung arbeiten. Der Fehler liegt in der Zündspule selbst.",ok:true},{t:"Das Steuergerät ist defekt.",ok:false},{t:"Die Sicherung SB14 ist defekt.",ok:false}],0)}
