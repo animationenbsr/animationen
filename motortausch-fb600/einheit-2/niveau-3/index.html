@@ -12,7 +12,7 @@ header{background:var(--g);color:#fff;padding:10px 14px;display:flex;align-items
 header h1{font-size:19px;margin:0;flex:1}
 .badge{background:#fff;color:var(--g);border-radius:20px;padding:4px 12px;font-weight:bold;white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--hg);position:sticky;top:0;z-index:5}
-nav button{flex:1 1 150px;min-height:44px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:10px;font-size:15px;font-weight:bold;padding:6px;cursor:pointer}
+nav button{flex:1 1 105px;min-height:44px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:10px;font-size:15px;font-weight:bold;padding:6px;cursor:pointer}
 nav button.on{background:var(--g);color:#fff}
 main{max-width:1100px;margin:0 auto;padding:12px}
 section{display:none}section.on{display:block}
@@ -73,6 +73,7 @@ details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:36p
  <button data-s="aa6">Arbeitsauftrag 6: Einsatzbeispiele zuordnen</button>
  <button data-s="hilfen">Hilfen</button>
  <button data-s="quiz">Zusatzaufgabe 1: Quiz Elektromotoren</button>
+ <button data-s="za2">Zusatzaufgabe 2: Motoren anschließen</button>
 </nav>
 <main>
 <section id="start" class="on"><div class="card">
@@ -80,7 +81,7 @@ details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:36p
  <p>Der Produktionsleiter der Oberland Molkerei fragt, ob das Förderband wieder einen Drehstrommotor braucht. Diese Anwendung gehört zum Arbeitsblatt „Funktion von Elektromotoren erklären“.</p>
  <p id="niveautext"></p>
  <ul><li><b>Arbeitsauftrag 1: Aufbau des Motors</b> (Kapitel 1)</li><li><b>Arbeitsauftrag 2: Animation Drehfeld</b> (Kapitel 1)</li><li><b>Arbeitsauftrag 4: Animation Käfigläufer</b> (Kapitel 1)</li>
- <li><b>Arbeitsauftrag 5: Motorarten erkunden</b> (Kapitel 2)</li><li><b>Arbeitsauftrag 6: Einsatzbeispiele zuordnen</b> (Kapitel 2)</li><li><b>Hilfen</b> zu den Arbeitsaufträgen</li><li><b>Zusatzaufgabe 1: Quiz Elektromotoren</b></li></ul>
+ <li><b>Arbeitsauftrag 5: Motorarten erkunden</b> (Kapitel 2)</li><li><b>Arbeitsauftrag 6: Einsatzbeispiele zuordnen</b> (Kapitel 2)</li><li><b>Hilfen</b> zu den Arbeitsaufträgen</li><li><b>Zusatzaufgabe 1: Quiz Elektromotoren</b></li><li><b>Zusatzaufgabe 2: Motoren anschließen</b></li></ul>
  <p class="hint">Du darfst dein Niveau jederzeit wechseln. Das Ergebnis ist für alle gleich.</p>
 </div></section>
 
@@ -146,6 +147,15 @@ details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:36p
  </div>
  <p><button class="btn" id="pruefen">Prüfen</button><button class="btn alt" id="mischen">Neu beginnen</button></p>
  <p id="zuoErg" style="font-weight:bold"></p>
+</section>
+
+<section id="za2">
+ <h2>Zusatzaufgabe 2: Motoren anschließen</h2>
+ <p>Schließe die Motoren richtig an. Tippe zuerst eine Klemme an und dann die zweite. So entsteht ein Draht oder eine Brücke. Die Aufgaben werden von Stufe zu Stufe schwieriger.</p>
+ <div class="schritte" id="zaStufen"></div>
+ <div class="card"><div id="zaAuftrag" class="txt"></div><svg id="zaS" class="anim" viewBox="0 0 700 440"></svg></div>
+ <p><button class="btn" id="zaPruef">Prüfen</button><button class="btn alt" id="zaUndo">Letzten Draht löschen</button><button class="btn alt" id="zaNeu">Alle Drähte löschen</button><button class="btn alt" id="zaTipp">Tipp</button></p>
+ <div class="card txt" id="zaErg"></div>
 </section>
 
 <section id="hilfen"><h2>Hilfen</h2><div id="hilfeliste"></div></section>
@@ -420,6 +430,70 @@ document.getElementById("pruefen").onclick=()=>{let r=0;document.querySelectorAl
  if(r===KARTEN.length)t="Alles richtig! Trage je Motorart ein Beispiel in die Motorübersicht ein.";else if(NIVEAU<3)t+=" Rot markierte Karten passen nicht. Lies die Eigenschaften in deiner Motorübersicht noch einmal.";
  document.getElementById("zuoErg").textContent=t;};
 document.getElementById("mischen").onclick=neu;neu();
+
+/* ---------- Zusatzaufgabe 2: Motoren anschließen ---------- */
+(function(){
+ const S=document.getElementById("zaS"),$=i=>document.getElementById(i);
+ const FARBE={"+":"#d62828","−":"#2e6db4",L:"#8B4513",L1:"#8B4513",L2:"#222",L3:"#7a7a7a",N:"#2e6db4",PE:"#2a9d4b"};
+ const perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+ const kb=(y0)=>({W2:[250,y0],U2:[350,y0],V2:[450,y0],U1:[250,y0+90],V1:[350,y0+90],W1:[450,y0+90],PEm:[560,y0+45]});
+ const STUFEN=[
+  {name:"1 Gleichstrommotor",auftrag:"<b>Stufe 1:</b> Ein Gleichstrommotor (24 V) soll an der Batterie laufen. Verbinde Plus und Minus mit den Anschlüssen A1 und A2 des Motors.",
+   kl:{"+":[150,60],"−":[300,60],A1:[250,300],A2:[400,300]},deko:"dc",
+   loes:[[["+","A1"],["−","A2"]],[["+","A2"],["−","A1"]]],
+   tipp:"Ein Gleichstrommotor hat nur zwei Anschlüsse. Jeder Pol der Batterie kommt an einen Anschluss.",
+   ok:"Richtig! Tauschst du Plus und Minus, dreht der Motor andersherum."},
+  {name:"2 Kondensatormotor",auftrag:"<b>Stufe 2:</b> Eine Umwälzpumpe mit Kondensatormotor soll am 230-V-Netz laufen. Hauptwicklung U1–U2, Hilfswicklung Z1–Z2. Die Hilfswicklung kommt mit dem Kondensator in Reihe. Beide Zweige liegen zwischen L und N. Vergiss den Schutzleiter nicht.",
+   kl:{L:[100,50],N:[200,50],PE:[300,50],C1:[560,150],C2:[640,150],U1:[200,330],U2:[300,330],Z1:[420,330],Z2:[520,330],PEm:[620,330]},deko:"kond",
+   loes:[[["L","U1","C1"],["N","U2","Z2"],["C2","Z1"],["PE","PEm"]],[["L","U1","C2"],["N","U2","Z2"],["C1","Z1"],["PE","PEm"]],
+         [["L","U1","Z2"],["N","U2","C1"],["C2","Z1"],["PE","PEm"]],[["L","U1","Z2"],["N","U2","C2"],["C1","Z1"],["PE","PEm"]]],
+   tipp:"Zweig 1: L, Hauptwicklung, N. Zweig 2: L, Kondensator, Hilfswicklung, N. Du brauchst 6 Drähte.",
+   ok:"Richtig! Der Kondensator verschiebt den Strom in der Hilfswicklung. So entsteht das Drehfeld."},
+  {name:"3 Drehstrommotor am FB600",auftrag:"<b>Stufe 3:</b> Unser neuer Motor für das FB600 kommt ans 400-V-Netz. Leistungsschild: <b>230/400 V Δ/Y</b>. Schließe L1, L2, L3 und PE an und setze die Brücken.",
+   kl:{L1:[100,40],L2:[200,40],L3:[300,40],PE:[400,40],...kb(200)},deko:"kb",
+   loes:perm(["U1","V1","W1"]).map(p=>[["L1",p[0]],["L2",p[1]],["L3",p[2]],["U2","V2","W2"],["PE","PEm"]]),
+   tipp:"Am 400-V-Netz gilt die größere Spannung auf dem Leistungsschild: 400 V gehört zu Y, also Stern. Im Stern sind U2, V2 und W2 miteinander verbunden.",
+   ok:"Richtig! Sternschaltung: Die Brücken verbinden U2, V2 und W2. Tauschst du zwei Außenleiter, dreht der Motor andersherum."},
+  {name:"4 Drehstrommotor Dreieck",auftrag:"<b>Stufe 4:</b> Ein größerer Motor in der Molkerei kommt ebenfalls ans 400-V-Netz. Leistungsschild: <b>400/690 V Δ/Y</b>. Entscheide selbst: Stern oder Dreieck? Schließe den Motor an und setze die Brücken.",
+   kl:{L1:[100,40],L2:[200,40],L3:[300,40],PE:[400,40],...kb(200)},deko:"kb",
+   loes:perm(["U1","V1","W1"]).map(p=>[["L1",p[0]],["L2",p[1]],["L3",p[2]],["U1","W2"],["V1","U2"],["W1","V2"],["PE","PEm"]]),
+   tipp:"400 V ist hier die kleinere Spannung auf dem Leistungsschild. Sie gehört zu Δ, also Dreieck. Im Dreieck gehen die Brücken senkrecht: U1 mit W2, V1 mit U2, W1 mit V2.",
+   ok:"Richtig! Dreieckschaltung mit drei senkrechten Brücken. Merke: Netzspannung gleich kleinere Spannung auf dem Leistungsschild, dann Dreieck. Gleich größere Spannung, dann Stern."}];
+ let st=0,draht=[],sel=null;const sb=$("zaStufen");
+ STUFEN.forEach((s,i)=>{const b=document.createElement("button");b.className="btn alt";b.textContent=s.name;b.onclick=()=>{st=i;draht=[];sel=null;zeichne();};sb.appendChild(b);});
+ function name(k){return k==="PEm"?"PE":k;}
+ function deko(g,s){
+  if(s.deko==="dc"){el(g,"rect",{x:110,y:20,width:230,height:60,rx:8,fill:"#eef0f2",stroke:"#555"});el(g,"text",{x:225,y:16,"text-anchor":"middle","font-size":15}).textContent="Batterie 24 V";
+   el(g,"circle",{cx:325,cy:300,r:70,fill:"#fff",stroke:"#333","stroke-width":3});el(g,"text",{x:325,y:296,"text-anchor":"middle","font-size":26,"font-weight":"bold"}).textContent="M";el(g,"text",{x:325,y:326,"text-anchor":"middle","font-size":24,"font-weight":"bold"}).textContent="=";}
+  if(s.deko==="kond"){el(g,"rect",{x:60,y:20,width:290,height:60,rx:8,fill:"#eef0f2",stroke:"#555"});el(g,"text",{x:205,y:16,"text-anchor":"middle","font-size":15}).textContent="Netz 230 V";
+   el(g,"rect",{x:530,y:110,width:140,height:80,rx:8,fill:"#fff",stroke:"#555"});el(g,"line",{x1:594,y1:130,x2:594,y2:170,stroke:"#333","stroke-width":4});el(g,"line",{x1:606,y1:130,x2:606,y2:170,stroke:"#333","stroke-width":4});
+   el(g,"text",{x:600,y:105,"text-anchor":"middle","font-size":15}).textContent="Kondensator";
+   el(g,"rect",{x:160,y:290,width:500,height:120,rx:10,fill:"#eef0f2",stroke:"#555","stroke-width":2});
+   el(g,"rect",{x:215,y:370,width:70,height:24,fill:"#d9822b",stroke:"#333"});el(g,"text",{x:250,y:425,"text-anchor":"middle","font-size":13}).textContent="Hauptwicklung";
+   el(g,"rect",{x:435,y:370,width:70,height:24,fill:"#9b59b6",stroke:"#333"});el(g,"text",{x:470,y:425,"text-anchor":"middle","font-size":13}).textContent="Hilfswicklung";
+   [[200,215],[300,285],[420,435],[520,505]].forEach(([x,x2])=>el(g,"line",{x1:x,y1:345,x2:x2,y2:382,stroke:"#555","stroke-width":2}));}
+  if(s.deko==="kb"){el(g,"rect",{x:60,y:10,width:390,height:60,rx:8,fill:"#eef0f2",stroke:"#555"});el(g,"text",{x:470,y:46,"font-size":15}).textContent="Netz 400 V";
+   el(g,"rect",{x:200,y:160,width:420,height:180,rx:10,fill:"#eef0f2",stroke:"#555","stroke-width":2});el(g,"text",{x:410,y:370,"text-anchor":"middle","font-size":15}).textContent="Klemmbrett des Motors";
+   const sch=st===2?"230/400 V Δ/Y":"400/690 V Δ/Y";el(g,"rect",{x:20,y:390,width:260,height:40,rx:6,fill:"#d5d9dd",stroke:"#555"});el(g,"text",{x:150,y:416,"text-anchor":"middle","font-size":17,"font-weight":"bold"}).textContent="Leistungsschild: "+sch;}}
+ function zeichne(){S.innerHTML="";[...sb.children].forEach((b,j)=>b.classList.toggle("sel2",j===st));const s=STUFEN[st];
+  $("zaAuftrag").innerHTML=s.auftrag;$("zaErg").innerHTML="";deko(S,s);
+  draht.forEach(([a,b])=>{const p=s.kl[a],q=s.kl[b],netz=FARBE[name(a)]||FARBE[name(b)],brucke=!netz;
+   const col=brucke?"#b08d57":netz;const w=el(S,"line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:col,"stroke-width":brucke?12:5,"stroke-linecap":"round"});
+   if(name(a)==="PE"&&name(b)==="PE")w.setAttribute("stroke-dasharray","14 8"),el(S,"line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"#f1c40f","stroke-width":5,"stroke-dasharray":"8 14","stroke-dashoffset":-14});});
+  Object.entries(s.kl).forEach(([k,[x,y]])=>{const g=el(S,"g",{style:"cursor:pointer"});
+   el(g,"circle",{cx:x,cy:y,r:17,fill:sel===k?"#ff8c00":"#fff",stroke:FARBE[name(k)]||"#333","stroke-width":4});
+   el(g,"text",{x,y:y+(y<120?-24:36),"text-anchor":"middle","font-size":16,"font-weight":"bold",fill:FARBE[name(k)]||"#222"}).textContent=name(k);
+   g.onclick=()=>{if(sel===null){sel=k;}else if(sel===k){sel=null;}else{const neu=[sel,k];if(!draht.some(([a,b])=>(a===sel&&b===k)||(a===k&&b===sel)))draht.push(neu);sel=null;}zeichne();};});}
+ function netze(gr=draht){const p={};const f=x=>{while(p[x]!==x){p[x]=p[p[x]];x=p[x];}return x;};
+  Object.keys(STUFEN[st].kl).forEach(k=>p[k]=k);gr.forEach(n=>n.slice(1).forEach(b=>p[f(n[0])]=f(b)));
+  const g={};Object.keys(p).forEach(k=>{const r=f(k);(g[r]=g[r]||[]).push(k);});return Object.values(g).filter(n=>n.length>1).map(n=>n.sort().join(",")).sort().join("|");}
+ $("zaPruef").onclick=()=>{const s=STUFEN[st],ist=netze();
+  const ok=s.loes.some(l=>netze(l)===ist);
+  $("zaErg").innerHTML=ok?"<b style='color:#2e7d32'>"+s.ok+"</b>"+(st<3?" Weiter mit der nächsten Stufe.":" Notiere die Regel im Arbeitsblatt."):
+   "<b style='color:#c62828'>Noch nicht richtig.</b> Prüfe jede Verbindung. "+(NIVEAU<3?"Mit „Tipp“ bekommst du einen Hinweis.":"");};
+ $("zaUndo").onclick=()=>{draht.pop();sel=null;zeichne();};$("zaNeu").onclick=()=>{draht=[];sel=null;zeichne();};
+ $("zaTipp").onclick=()=>{$("zaErg").innerHTML=NIVEAU===3?"Auf Niveau 3 gibt es keine Tipps. Nutze dein Tabellenbuch (Stern und Dreieck am Klemmbrett).":"<b>Tipp:</b> "+STUFEN[st].tipp;};
+ zeichne();})();
 
 /* ---------- Hilfen ---------- */
 const HILFEN=[
