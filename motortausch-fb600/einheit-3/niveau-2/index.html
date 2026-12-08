@@ -69,7 +69,7 @@ details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:36p
 <header><h1>Motortausch am Förderband FB600 · Ersatzmotor prüfen</h1><span class="badge" id="badge"></span></header>
 <nav>
  <button data-s="start" class="on">Start</button>
- <button data-s="aa1">Arbeitsauftrag 1: Leistungsschild lesen</button>
+ <button data-s="aa1">Arbeitsauftrag 1: Leistungsschild prüfen</button>
  <button data-s="aa4">Arbeitsauftrag 4: Simulation Kennlinie</button>
  <button data-s="aa6">Arbeitsauftrag 6: Animation Stern und Dreieck</button>
  <button data-s="aa7">Arbeitsauftrag 7: Motorschutz</button>
@@ -82,7 +82,7 @@ details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:36p
  <h2>Willkommen</h2>
  <p>Der alte Motor des Förderbands ist nicht mehr lieferbar. Der Händler bietet ein Nachfolgemodell an. Die Meisterin fragt: „Passt der neue Motor ohne Änderungen, oder müssen wir noch etwas anpassen?“ Diese Anwendung gehört zum Arbeitsblatt „Ersatzmotor prüfen“.</p>
  <p id="niveautext"></p>
- <ul><li><b>Arbeitsauftrag 1: Leistungsschild lesen</b> (Kapitel 1)</li>
+ <ul><li><b>Arbeitsauftrag 1: Leistungsschild prüfen</b> (Kapitel 1)</li>
  <li><b>Arbeitsauftrag 4: Simulation Kennlinie</b> (Kapitel 2, auch für Arbeitsauftrag 5)</li>
  <li><b>Arbeitsauftrag 6: Animation Stern und Dreieck</b> (Kapitel 3)</li>
  <li><b>Arbeitsauftrag 7: Motorschutz</b> (Kapitel 3)</li>
@@ -92,7 +92,7 @@ details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:36p
 </div></section>
 
 <section id="aa1">
- <h2>Arbeitsauftrag 1: Leistungsschild lesen</h2>
+ <h2>Arbeitsauftrag 1: Leistungsschild prüfen</h2>
  <p id="aa1txt"></p>
  <div class="schritte"><button class="btn sel2" id="lsNeu">Neuer Motor (2026)</button><button class="btn alt" id="lsAlt">Alter Motor (2009)</button></div>
  <div class="card"><svg id="ls" class="anim" viewBox="0 0 640 330"></svg>
@@ -191,7 +191,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.query
  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));stopAll.forEach(f=>f());if(startOn[b.dataset.s])startOn[b.dataset.s]();window.scrollTo(0,0);});
 
 /* Auftragstexte je Niveau */
-$("aa1txt").innerHTML=mark("Tippe auf die Felder des Leistungsschilds. Lies, was der Wert bedeutet. Wechsle zwischen neuem und altem Motor. Trage dann die Werte beider Motoren in die **Zeilen 1 bis 6** des Motorvergleichs im Arbeitsblatt ein.");
+$("aa1txt").innerHTML=mark("Bearbeite zuerst Arbeitsauftrag 1 a und b mit dem **Tabellenbuch**. Prüfe dann hier: Tippe auf jedes Feld und vergleiche die Erklärung mit deinen Notizen. Wechsle zwischen neuem und altem Motor. Korrigiere falsche Einträge in den **Zeilen 1 bis 6** des Motorvergleichs.");
 $("aa4txt").innerHTML=mark("Stelle ein Lastmoment ein und schalte den Motor ein. Beobachte die Kennlinie, die Drehzahl und den Strom. Schalte die Beschriftungen aus und wieder ein. Beschrifte dann **Bild 3** im Arbeitsblatt. Für Arbeitsauftrag 5 veränderst du das Lastmoment, während der Motor läuft.");
 $("aa6txt").innerHTML=mark("Schalte zwischen Stern und Dreieck um. Achte auf die **Spannung an einer Wicklung** und auf die Wärme der Wicklungen. Probiere auch den großen Motor aus. Ergänze dann den Text im Arbeitsblatt und zeichne die Brücken in Bild 4.");
 $("aa7txt").innerHTML=mark("Lies die drei Karten. Probiere dann den Motorschutzschalter mit verschiedenen Strömen aus. Beantworte danach die Fragen im Arbeitsblatt. Der **Einstellwert** steht auf dem Leistungsschild.");
@@ -446,7 +446,7 @@ $("aa7txt").innerHTML=mark("Lies die drei Karten. Probiere dann den Motorschutzs
 
 /* ---------- Hilfen ---------- */
 const HILFEN=[
- ["Arbeitsauftrag 1",["Tippe in der Anwendung jedes Feld an. Schalte „Unterschiede markieren“ ein. Dann siehst du, welche Werte sich ändern.","Beim Strom stehen zwei Werte. Für unser 400-V-Netz brauchst du den zweiten Wert (Stern).","Die Leistung ist bei beiden gleich: 0,37 kW. Unterschiede gibt es bei Drehzahl, Strom und beim Wirkungsgrad."]],
+ ["Arbeitsauftrag 1",["Suche im Tabellenbuch beim Thema Elektromotoren oder Drehstrommotor nach „Leistungsschild“.","Beim Strom stehen zwei Werte. Für unser 400-V-Netz brauchst du den zweiten Wert (Stern). Die kleinere Spannung verträgt eine Wicklung.","Auf dem Schild steht die Leistung an der Welle, nicht die aus dem Netz. Prüfe danach jedes Feld in der Anwendung."]],
  ["Arbeitsauftrag 2",["Suche im Tabellenbuch beim Thema Elektromotoren oder Drehstrom nach „Leistung“, „Wirkungsgrad“ und „Drehmoment“.","Formeln: P₁ = √3 · U · I · cos φ, η = P₂ : P₁, M = P₂ : (2 · π · n). Rechne n vorher in 1/s um: n : 60.","Erster Schritt alter Motor: P₁ = 1,732 · 400 V · 1,10 A · 0,73 = … W. Setze für den neuen Motor 1,00 A ein. P₂ ist immer 370 W."]],
  ["Arbeitsauftrag 3",["Vergleiche die Zeilen 7 bis 9: Wo hat der neue Motor bessere Werte?","Das Band läuft so viel schneller, wie der Motor schneller dreht. Teile die neue Drehzahl durch die alte.","Rechne 1420 : 1370. Das Ergebnis liegt knapp über 1. Ziehe 1 ab und rechne in Prozent um."]],
  ["Arbeitsauftrag 4",["Schalte den Motor mit kleiner Last ein. Der orange Punkt läuft auf der roten Kennlinie von links nach rechts.","Schalte „Beschriftungen“ ein. Vergleiche die Beschriftungen mit den leeren Feldern in Bild 3.","Links bei n = 0 liegt das Anlaufmoment. Der höchste Punkt ist das Kippmoment. Bei M = 0 liegt die Drehfelddrehzahl."]],
