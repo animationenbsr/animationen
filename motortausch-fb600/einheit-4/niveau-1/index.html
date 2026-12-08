@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ersatzmotorenliste · Niveau 1</title>
+<style>
+:root{--g:#1E5B34;--hg:#E8F0EA;--txt:#222;--or:#ff8c00;--rot:#c62828;--blau:#1565c0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--txt);background:#f6f7f6;font-size:17px;line-height:1.4}
+header{background:var(--g);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1}
+.badge{background:#fff;color:var(--g);border-radius:20px;padding:4px 12px;font-weight:bold;white-space:nowrap;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--hg);position:sticky;top:0;z-index:5}
+nav button{flex:1 1 120px;min-height:44px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:10px;font-size:15px;font-weight:bold;padding:6px;cursor:pointer}
+nav button.on{background:var(--g);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:12px}
+section{display:none}section.on{display:block}
+h2{color:var(--g);font-size:21px;margin:6px 0 10px}
+h3{color:var(--g);margin:6px 0}
+.card{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn{min-height:44px;min-width:44px;border:none;border-radius:10px;background:var(--g);color:#fff;font-size:16px;font-weight:bold;padding:8px 14px;cursor:pointer;margin:3px}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn.sel{background:var(--or);color:#fff}
+.hint{color:#555;font-style:italic;font-size:15px}
+svg.anim{width:100%;height:auto;background:#fff;border-radius:10px;display:block}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.ctrl label{display:flex;align-items:center;gap:6px;margin-left:6px}
+.ctrl input[type=checkbox]{width:24px;height:24px}
+.txt{font-size:18px;min-height:84px}.txt b{color:var(--g)}
+.mark{background:#fff3c4;padding:0 3px;border-radius:3px}
+.werte{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.werte div{background:var(--hg);border-radius:8px;padding:6px 10px;font-size:16px}.werte b{font-size:20px;display:block}
+table.k{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+table.k th,table.k td{border:1px solid #bbb;padding:4px;text-align:left;vertical-align:middle}
+table.k th{background:var(--hg);color:var(--g)}
+table.k input,table.k select{width:100%;min-height:40px;font-size:16px;padding:4px;border:2px solid #999;border-radius:6px}
+table.k input.ok,table.k select.ok{border-color:#2e7d32;background:#e8f5e9}
+table.k input.falsch,table.k select.falsch{border-color:var(--rot);background:#ffebee}
+.scroll{overflow-x:auto}
+.fb{font-size:14px;color:var(--rot);display:block}
+.tipp{display:none;border-left:5px solid var(--or);background:#fff8ef;padding:8px 10px;margin:6px 0;border-radius:6px}
+.tipp.zeigen{display:block}
+details.aa{background:#fff;border-radius:10px;margin:8px 0;padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:40px;display:flex;align-items:center}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:5px 0;padding:8px 12px;border:2px solid #999;border-radius:10px;background:#fff;font-size:16px;cursor:pointer}
+.opt.ok{border-color:#2e7d32;background:#e8f5e9}.opt.falsch{border-color:var(--rot);background:#ffebee}
+.erg{font-weight:bold;font-size:18px;margin-top:8px}
+video{width:100%;border-radius:10px;background:#000}
+.mobil{display:none}
+table.k{table-layout:fixed}table.k th:nth-child(1){width:42px}table.k th:nth-child(2){width:30%}
+@media (max-width:600px){nav{position:static}.svgwrap{overflow-x:auto}.svgwrap svg{min-width:760px}.mobil{display:block}table.k{font-size:13px}table.k th:nth-child(2){width:28%}.txt{font-size:16px}header h1{font-size:17px}}
+</style>
+</head>
+<body>
+<header><h1>Einheit 4: Ersatzmotoren für weitere Antriebe</h1><a class="badge" href="../">Niveau 1 ★</a></header>
+<nav>
+<button data-s="start" class="on">Start</button>
+<button data-s="aa2">Arbeitsauftrag 2: Animation Leistungsfluss</button>
+<button data-s="aa7">Arbeitsauftrag 7: Ersatzmotorenliste kontrollieren</button>
+<button data-s="hilfen">Hilfen</button>
+<button data-s="quiz">Zusatzaufgabe 1: Quiz Antriebe</button>
+</nav>
+<main>
+<section id="start" class="on">
+<h2>Willkommen</h2>
+<div class="card"><p>Die Oberland Molkerei will nach dem Ausfall am Förderband FB600 vorsorgen. Du prüfst drei weitere Antriebe der Verpackungslinie 2 und erstellst eine <b>Ersatzmotorenliste</b> für das Lager.</p>
+<p>Arbeite mit deinem Arbeitsblatt. In dieser Anwendung findest du die Teile, die das Arbeitsblatt nennt:</p>
+<ul><li><b>Arbeitsauftrag 2: Animation Leistungsfluss</b>: Wo bleibt die Leistung im Motor?</li>
+<li><b>Arbeitsauftrag 7: Ersatzmotorenliste kontrollieren</b>: Prüfe deine Werte.</li>
+<li><b>Hilfen</b>: Bis zu drei Tipps je Arbeitsauftrag.</li>
+<li><b>Zusatzaufgabe 1: Quiz Antriebe</b></li></ul>
+<p>Formeln und Tabellenwerte holst du dir aus dem <b>Tabellenbuch</b>. Die Anwendung ersetzt das Tabellenbuch nicht.</p></div>
+<div class="card"><h3>Einstieg: Lernvideo „Was steht auf dem Leistungsschild?“</h3>
+<video id="vid" controls preload="none" playsinline src="../lernvideo.mp4"></video>
+<p class="hint" id="vidhint">Das Video zeigt deine Lehrkraft zum Einstieg. Hier kannst du es noch einmal ansehen.</p></div>
+</section>
+
+<section id="aa2">
+<h2>Arbeitsauftrag 2: Animation Leistungsfluss</h2>
+<div class="card">
+<div class="ctrl"><span><b>Antrieb:</b></span>
+<button class="btn alt mot sel" data-m="A">A Rollenbahn</button><button class="btn alt mot" data-m="B">B CIP-Pumpe</button><button class="btn alt mot" data-m="C">C Rührwerk</button></div>
+<div class="svgwrap"><svg class="anim" id="lf" viewBox="0 0 1000 620" aria-label="Leistungsfluss im Drehstrommotor"></svg></div><p class="hint mobil">Tipp: Bild seitlich wischen oder das Handy quer halten.</p>
+<div class="txt" id="schritttext"></div>
+<div class="ctrl">
+<button class="btn" id="play">▶ Start</button>
+<button class="btn alt" id="zur">◀ Schritt</button>
+<button class="btn alt" id="vor">Schritt ▶</button>
+<button class="btn alt" id="reset">↺ Zurück</button>
+<label>Tempo <input type="range" id="tempo" min="0.25" max="2" step="0.25" value="1"></label>
+<label><input type="checkbox" id="besch" checked> Beschriftung</label>
+</div>
+<div class="werte" id="werte"></div>
+<p class="hint">Die Aufteilung der Verluste ist eine typische Beispielaufteilung. P₁, P₂ und η ergeben sich aus den Leistungsschildern.</p>
+</div>
+</section>
+
+<section id="aa7">
+<h2>Arbeitsauftrag 7: Ersatzmotorenliste kontrollieren</h2>
+<div class="card"><p>Gebt eure Werte aus den Zeilen 7 bis 15 ein (Komma oder Punkt). Dann tippt auf „Prüfen“. Grün heißt richtig, rot heißt: Rechenweg noch einmal prüfen.</p>
+<div class="scroll"><table class="k" id="ktab"></table></div>
+<div class="ctrl"><button class="btn" id="pruefen">Prüfen</button><button class="btn alt" id="leeren">Leeren</button></div>
+<div class="erg" id="kerg"></div></div>
+</section>
+
+<section id="hilfen">
+<h2>Hilfen</h2>
+<div id="hilfenbox"></div>
+</section>
+
+<section id="quiz">
+<h2>Zusatzaufgabe 1: Quiz Antriebe</h2>
+<div id="quizbox"></div>
+<div class="erg" id="qerg"></div>
+</section>
+</main>
+<script>
+const NIVEAU=1;
+// Navigation
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+ window.scrollTo(0,0);});
+document.getElementById('vid').addEventListener('error',()=>{document.getElementById('vidhint').textContent='Das Lernvideo ist noch nicht hochgeladen. Deine Lehrkraft zeigt es am Beamer.';});
+
+// ---------- Daten der Antriebe (Leistungsschilder) ----------
+const M={
+ A:{name:'Antrieb A: Rollenbahn',typ:'DM 80M4-E3',P2:550,U:400,I:1.33,cos:0.74,n:1435,last:'Rollenbahn'},
+ B:{name:'Antrieb B: CIP-Pumpe',typ:'DM 90S2-E3',P2:1500,U:400,I:3.06,cos:0.84,n:2895,last:'Kreiselpumpe'},
+ C:{name:'Antrieb C: Rührwerk',typ:'DM 112M4-E3',P2:4000,U:400,I:7.95,cos:0.82,n:1450,last:'Rührwerk'}};
+for(const k in M){const m=M[k];m.P1=Math.sqrt(3)*m.U*m.I*m.cos;m.Pv=m.P1-m.P2;m.eta=m.P2/m.P1;}
+const ANT={st:0.40,fe:0.20,la:0.25,re:0.15}; // Beispielaufteilung der Verluste
+const fmt=(x,d=0)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
+
+// ---------- Animation Leistungsfluss ----------
+const svg=document.getElementById('lf');const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+let mot='A',schritt=0,laeuft=false,t0=0,tempo=1,phase=0;
+const SCHRITTE=[
+ {t:'Der Motor nimmt aus dem Netz die <b>elektrische Leistung P₁</b> auf. Sie fließt über die Zuleitung L1, L2, L3 in den Klemmkasten.',k:'P₁ = √3 · U · I · cos φ'},
+ {t:'In der <b>Ständerwicklung</b> fließt Strom. Der Kupferdraht hat einen Widerstand und wird warm: <b>Kupferverluste</b>.',k:'st'},
+ {t:'Das <b>Blechpaket</b> wird 50-mal in der Sekunde ummagnetisiert. Dabei entsteht Wärme: <b>Eisenverluste</b>.',k:'fe'},
+ {t:'Im <b>Läufer</b> fließen induzierte Ströme in den Stäben. Je größer der Schlupf, desto größer die <b>Läuferverluste</b>.',k:'la'},
+ {t:'<b>Lager</b> und <b>Lüfter</b> brauchen auch Leistung: <b>Reibungs- und Lüfterverluste</b>. Alle Verluste werden zu <b>Wärme</b>. Der Lüfter bläst sie über die Kühlrippen weg.',k:'re'},
+ {t:'An der Welle kommt die <b>abgegebene Leistung P₂</b> an. Genau diese Leistung steht auf dem <b>Leistungsschild</b>. Der Wirkungsgrad ist <b>η = P₂ : P₁</b>.',k:'P2'}];
+function textN1(s){ // Niveau 1: Schlüsselwörter markiert
+ return NIVEAU===1? s.replace(/<b>/g,'<b class="mark">'):s;}
+const HT={st:{x:420,y:150},fe:{x:420,y:115},la:{x:420,y:215},re:{x:640,y:215}};
+function zeichne(){
+ svg.innerHTML='';const m=M[mot];const besch=document.getElementById('besch').checked;
+ el('defs',{}).innerHTML='<pattern id="sch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#888" stroke-width="2"/></pattern><marker id="pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d84315"/></marker>';
+ const cy=170;
+ // Netz und Zuleitung
+ ['L1','L2','L3'].forEach((l,i)=>{el('line',{x1:20,y1:40+i*16,x2:230,y2:40+i*16,stroke:'#333','stroke-width':2});if(besch){const t=el('text',{x:24,y:36+i*16,'font-size':13});t.textContent=l;}});
+ el('line',{x1:230,y1:40,x2:230,y2:72,stroke:'#333','stroke-width':2});el('line',{x1:240,y1:56,x2:240,y2:72,stroke:'#333','stroke-width':2});el('line',{x1:250,y1:72,x2:250,y2:72,stroke:'#333'});
+ el('path',{d:'M220 40 H260 V72',fill:'none',stroke:'#333','stroke-width':2});
+ // Gehäuse mit Kühlrippen
+ el('rect',{x:270,y:60,width:330,height:220,rx:10,fill:'#d7dbe0',stroke:'#555','stroke-width':3});
+ for(let x=285;x<600;x+=22)el('line',{x1:x,y1:60,x2:x,y2:48,stroke:'#777','stroke-width':6});
+ for(let x=285;x<600;x+=22)el('line',{x1:x,y1:280,x2:x,y2:292,stroke:'#777','stroke-width':6});
+ el('rect',{x:215,y:72,width:55,height:40,fill:'#c5c9ce',stroke:'#555','stroke-width':2}); // Klemmkasten
+ // Ständerblechpaket (geschnitten)
+ el('rect',{id:'fe1',x:330,y:84,width:200,height:50,fill:'url(#sch)',stroke:'#444','stroke-width':2});
+ el('rect',{id:'fe2',x:330,y:206,width:200,height:50,fill:'url(#sch)',stroke:'#444','stroke-width':2});
+ // Wicklung (geschnittene Leiter)
+ const st=[];for(let i=0;i<6;i++){[118,222].forEach((y,j)=>{const c=el('circle',{cx:350+i*32,cy:y,r:10,fill:'#d08b3a',stroke:'#6d3f0f','stroke-width':2});st.push(c);const s=el('text',{x:350+i*32,y:y+5,'text-anchor':'middle','font-size':14,'font-weight':'bold',fill:'#3b2205'});s.textContent=((i+j)%2)?'⊗':'⊙';});}
+ // Wickelköpfe
+ el('rect',{id:'wk1',x:305,y:90,width:22,height:160,rx:10,fill:'#d08b3a',stroke:'#6d3f0f','stroke-width':2});
+ el('rect',{id:'wk2',x:533,y:90,width:22,height:160,rx:10,fill:'#d08b3a',stroke:'#6d3f0f','stroke-width':2});
+ // Läufer
+ el('rect',{id:'lae',x:335,y:140,width:190,height:60,fill:'#b0b6bd',stroke:'#444','stroke-width':2});
+ for(let i=0;i<7;i++)el('rect',{class:'stab',x:345+i*26,y:143,width:8,height:54,fill:'#9fa8b0',stroke:'#555'});
+ // Welle (Antrieb rot -> Abtrieb blau)
+ el('rect',{x:240,y:cy-9,width:95,height:18,fill:'#e57373',stroke:'#7f0000'});
+ el('rect',{x:525,y:cy-9,width:260,height:18,fill:'#64b5f6',stroke:'#0d47a1'});
+ // Lager
+ [[300,cy],[565,cy]].forEach(([x,y])=>{el('rect',{class:'lag',x:x-12,y:y-24,width:24,height:48,fill:'#90a4ae',stroke:'#37474f','stroke-width':2});el('circle',{class:'lag',cx:x,cy:y-15,r:5,fill:'#37474f'});el('circle',{class:'lag',cx:x,cy:y+15,r:5,fill:'#37474f'});});
+ // Lüfter
+ const lue=el('g',{id:'lue'});for(let i=0;i<4;i++)el('rect',{x:244,y:cy-60+i*0,width:10,height:120,fill:'#78909c',stroke:'#37474f'},lue);
+ // Last
+ el('rect',{x:785,y:cy-45,width:190,height:90,rx:10,fill:'#e3f2fd',stroke:'#0d47a1','stroke-width':2});
+ const lt=el('text',{x:880,y:cy+6,'text-anchor':'middle','font-size':18,'font-weight':'bold',fill:'#0d47a1'});lt.textContent=m.last;
+ const rot=el('g',{id:'rot'});el('circle',{cx:820,cy:cy,r:22,fill:'none',stroke:'#0d47a1','stroke-width':3},rot);el('line',{x1:820,y1:cy-22,x2:820,y2:cy+22,stroke:'#0d47a1','stroke-width':3},rot);
+ // Beschriftungen mit Hinweislinien
+ if(besch){const L=[['Klemmkasten',242,72,150,105],['Ständerwicklung',550,118,640,100],['Blechpaket',480,84,520,70],['Läufer (Stäbe)',362,185,215,240],['Lager',565,146,640,135],['Lüfter',249,232,180,300],['Welle',700,cy+9,700,215]];
+  L.forEach(([t,x1,y1,x2,y2])=>{el('line',{x1,y1,x2,y2,stroke:'#555','stroke-width':1.2});const tx=el('text',{x:x2+(x2<x1?-4:4),y:y2+(y2>y1?14:-2),'font-size':16,'text-anchor':x2<x1?'end':'start'});tx.textContent=t;});}
+ // Sankey
+ zeichneSankey(m);
+ // Werte
+ const w=document.getElementById('werte');
+ const z=[['Aufgenommen P₁',fmt(m.P1)+' W',schritt>=0],['Verluste P<sub>V</sub>',fmt(m.Pv)+' W',schritt>=4],['Abgegeben P₂ (Schild)',fmt(m.P2)+' W',schritt>=5],['Wirkungsgrad η',fmt(m.eta*100,1)+' %',schritt>=5]];
+ w.innerHTML=z.map(([a,b,s])=>`<div>${a}<b>${s?b:'?'}</b></div>`).join('');
+ document.getElementById('schritttext').innerHTML=`<b>Schritt ${schritt+1} von 6.</b> `+textN1(SCHRITTE[schritt].t)+(NIVEAU===1&&schritt===0?'<br><span class="hint">Die Formel suchst du im Tabellenbuch.</span>':'');
+}
+function zeichneSankey(m){
+ const y0=350,x0=40,x1=960,H=150,sc=H/m.P1;
+ const verl=[['st','Kupferverluste Ständer'],['fe','Eisenverluste'],['la','Läuferverluste'],['re','Reibung, Lüfter']];
+ const g=el('g',{id:'sankey'});
+ const t=el('text',{x:x0,y:y0-12,'font-size':17,'font-weight':'bold',fill:'#e65100'},g);t.textContent='P₁ = '+fmt(m.P1)+' W';
+ let rest=H,xs=200;const r=18;
+ let d=`M${x0} ${y0} H${x1}`;let unten=[];
+ verl.forEach(([k,n],i)=>{const sicht=schritt>=i+1;const xb=200+i*170;
+  if(!sicht)return;const h=Math.max(m.Pv*ANT[k]*sc,2);const yA=y0+rest-h,yB=y0+rest;const L=34;
+  const ast=el('path',{d:`M${xb} ${yA} A${r+h} ${r+h} 0 0 1 ${xb+r+h} ${yB+r} V${yB+r+L} H${xb+r} V${yB+r} A${r} ${r} 0 0 0 ${xb} ${yB} Z`,fill:'#ef9a9a'},g);
+  el('path',{d:`M${xb+r-6} ${yB+r+L} H${xb+r+h+6} L${xb+r+h/2} ${yB+r+L+14} Z`,fill:'#d84315'},g);
+  const tx=el('text',{x:xb+r+h/2,y:yB+r+L+34+(i%2)*22,'font-size':15,'text-anchor':'middle',fill:'#b71c1c'},g);tx.textContent=n+': '+fmt(m.Pv*ANT[k])+' W';
+  unten.push([xb,rest]);rest-=h;});
+ // Hauptband als Polygon (oben bündig, unten stufenweise schmaler)
+ let pts=[[x0,y0],[x1,y0],[x1,y0+rest]];let hcur=rest;
+ for(let i=unten.length-1;i>=0;i--){const [xb,hv]=unten[i];pts.push([xb,y0+hcur]);pts.push([xb,y0+hv]);hcur=hv;}
+ pts.push([x0,y0+H]);
+ const band=el('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:'#ffb74d'},g);band.parentNode.insertBefore(band,g.firstChild.nextSibling);
+ if(schritt>=5){el('rect',{x:830,y:y0,width:x1-830,height:rest,fill:'#64b5f6'},g);const t2=el('text',{x:x1,y:y0-12,'font-size':17,'font-weight':'bold','text-anchor':'end',fill:'#0d47a1'},g);t2.textContent='P₂ = '+fmt(m.P2)+' W (Leistungsschild)';}
+ const pk=el('g',{id:'punkte'},g);for(let i=0;i<14;i++)el('circle',{r:4,fill:'#fff',opacity:.9,'data-i':i,cy:y0+rest/2},pk);
+}
+function frame(ts){
+ if(!t0)t0=ts;const dt=(ts-t0)/1000;t0=ts;
+ if(laeuft){phase+=dt*tempo;
+  const m=M[mot];const om=phase*m.n/60*2*Math.PI*0.05;
+  const lue=document.getElementById('lue');if(lue)lue.setAttribute('transform',`translate(0,${Math.sin(om*6)*20})`);
+  const r=document.getElementById('rot');if(r)r.setAttribute('transform',`rotate(${om*180/Math.PI*3} 820 170)`);
+  document.querySelectorAll('#punkte circle').forEach(c=>{const i=+c.dataset.i;const x=40+((phase*120+i*70)%920);c.setAttribute('cx',x);});
+  // Glühen der Verlustquelle
+  const k=SCHRITTE[schritt].k;const gl=0.5+0.5*Math.sin(phase*6);
+  const map={st:['wk1','wk2'],fe:['fe1','fe2'],la:['lae']};
+  if(map[k])map[k].forEach(id=>{const e=document.getElementById(id);if(e){e.style.filter=`drop-shadow(0 0 ${4+8*gl}px #ff3d00)`;}});
+  if(k==='st')document.querySelectorAll('#lf circle[r="10"]').forEach(e=>e.style.filter=`drop-shadow(0 0 ${3+6*gl}px #ff3d00)`);
+  if(k==='la')document.querySelectorAll('.stab').forEach(e=>e.style.filter=`drop-shadow(0 0 ${3+6*gl}px #ff3d00)`);
+  if(k==='re')document.querySelectorAll('.lag').forEach(e=>e.style.filter=`drop-shadow(0 0 ${3+6*gl}px #ff3d00)`);
+  const T=7; if(phase>T*(schritt+1)&&schritt<5){schritt++;zeichne();}
+  if(phase>T*7){phase=0;schritt=0;zeichne();}
+ }
+ requestAnimationFrame(frame);}
+document.querySelectorAll('.mot').forEach(b=>b.onclick=()=>{mot=b.dataset.m;document.querySelectorAll('.mot').forEach(x=>x.classList.toggle('sel',x===b));zeichne();});
+const play=document.getElementById('play');
+function setPlay(v){laeuft=v;play.textContent=v?'❚❚ Pause':'▶ Start';}
+play.onclick=()=>{setPlay(!laeuft);phase=7*schritt;};
+document.getElementById('vor').onclick=()=>{setPlay(false);schritt=Math.min(5,schritt+1);zeichne();};
+document.getElementById('zur').onclick=()=>{setPlay(false);schritt=Math.max(0,schritt-1);zeichne();};
+document.getElementById('reset').onclick=()=>{setPlay(false);schritt=0;phase=0;zeichne();};
+document.getElementById('tempo').oninput=e=>tempo=+e.target.value;
+document.getElementById('besch').onchange=zeichne;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.getElementById('aa2').classList.contains('on')){e.preventDefault();play.click();}});
+zeichne();requestAnimationFrame(frame);
+
+// ---------- Kontrolle Ersatzmotorenliste ----------
+const ZEILEN=[
+ {nr:7,n:'Aufgenommene Leistung P₁ in W',typ:'zahl',w:k=>M[k].P1,tol:0.015,tipp:'Formel P₁ = √3 · U · I · cos φ. Setze U = 400 V und den Strom bei 400 V ein. √3 nicht vergessen.'},
+ {nr:8,n:'Verlustleistung P<sub>V</sub> in W',typ:'zahl',w:k=>M[k].Pv,tol:0.07,tipp:'P<sub>V</sub> = P₁ − P₂. P₂ vom Leistungsschild in W umrechnen (0,55 kW = 550 W).'},
+ {nr:9,n:'Wirkungsgrad η in %',typ:'zahl',w:k=>M[k].eta*100,abs:0.6,tipp:'η = P₂ : P₁, beide in W. Das Ergebnis mal 100 ergibt Prozent. Es muss kleiner als 100 % sein.'},
+ {nr:10,n:'Nennmoment M<sub>N</sub> in N·m',typ:'zahl',w:k=>M[k].P2/(2*Math.PI*M[k].n/60),tol:0.02,tipp:'M = P : (2 · π · n). Die Drehzahl in 1/s umrechnen: durch 60 teilen. P in W.'},
+ {nr:'11a',n:'Drehfelddrehzahl n<sub>s</sub> in min⁻¹',typ:'zahl',w:k=>k==='B'?3000:1500,abs:0.5,tipp:'Die Drehfelddrehzahl liegt knapp über der Bemessungsdrehzahl: 3000, 1500, 1000 oder 750 min⁻¹ bei 50 Hz.'},
+ {nr:'11b',n:'Polzahl',typ:'wahl',opt:['2-polig','4-polig','6-polig','8-polig'],w:k=>k==='B'?'2-polig':'4-polig',tipp:'n<sub>s</sub> = f · 60 : p. p ist die Polpaarzahl. Polzahl = 2 · p.'},
+ {nr:12,n:'Schlupf s in %',typ:'zahl',w:k=>({A:(1500-1435)/1500,B:(3000-2895)/3000,C:(1500-1450)/1500})[k]*100,abs:0.15,tipp:'s = (n<sub>s</sub> − n) : n<sub>s</sub>, mal 100 für Prozent.'},
+ {nr:13,n:'Schaltung am 400-V-Netz',typ:'wahl',opt:['Stern','Dreieck'],w:k=>k==='C'?'Dreieck':'Stern',tipp:'Die kleinere Spannung auf dem Schild verträgt eine Wicklung. 230/400 V: Stern. 400/690 V: Dreieck.'},
+ {nr:14,n:'Einstellwert Motorschutz in A',typ:'zahl',w:k=>M[k].I,abs:0.02,tipp:'Der Motorschutz wird auf den Bemessungsstrom für die gewählte Schaltung bei 400 V eingestellt.'},
+ {nr:15,n:'IE3-Mindestwert erfüllt?',typ:'wahl',opt:['ja','nein'],w:k=>'ja',tipp:'Vergleiche η vom Schild mit dem IE3-Mindestwert im Tabellenbuch für Leistung und Polzahl.'}];
+const kt=document.getElementById('ktab');
+kt.innerHTML='<tr><th>Nr.</th><th>Kenngröße</th><th>A</th><th>B</th><th>C</th></tr>'+ZEILEN.map((z,i)=>'<tr><td>'+z.nr+'</td><td>'+z.n+'</td>'+['A','B','C'].map(k=>'<td>'+(z.typ==='zahl'?`<input inputmode="decimal" id="k${i}${k}">`:`<select id="k${i}${k}"><option value="">?</option>${z.opt.map(o=>`<option>${o}</option>`).join('')}</select>`)+`<span class="fb" id="f${i}${k}"></span></td>`).join('')+'</tr>').join('');
+document.getElementById('pruefen').onclick=()=>{let r=0,f=0,n=0;
+ ZEILEN.forEach((z,i)=>['A','B','C'].forEach(k=>{const e=document.getElementById(`k${i}${k}`);const fb=document.getElementById(`f${i}${k}`);e.classList.remove('ok','falsch');fb.textContent='';
+  if(e.value.trim()==='')return;n++;let ok;const soll=z.w(k);
+  if(z.typ==='zahl'){const v=parseFloat(e.value.replace(',','.'));ok=!isNaN(v)&&(z.abs!==undefined?Math.abs(v-soll)<=z.abs:Math.abs(v-soll)<=z.tol*soll);}
+  else ok=e.value===soll;
+  e.classList.add(ok?'ok':'falsch');ok?r++:f++;
+  if(!ok&&NIVEAU<3)fb.innerHTML=NIVEAU===1?z.tipp:z.tipp.split('. ')[0]+'.';}));
+ document.getElementById('kerg').textContent=n?`${r} von ${n} Einträgen stimmen.`+(r===30?' Alles richtig! Weiter mit Arbeitsauftrag 8.':''):'Noch keine Werte eingegeben.';};
+document.getElementById('leeren').onclick=()=>{kt.querySelectorAll('input,select').forEach(e=>{e.value='';e.classList.remove('ok','falsch');});kt.querySelectorAll('.fb').forEach(e=>e.textContent='');document.getElementById('kerg').textContent='';};
+
+// ---------- Hilfen ----------
+const HILFEN=[
+ ['Arbeitsauftrag 1',['Für jede Zeile gibt es auf jedem Schild ein Feld. Die Typbezeichnung steht oben neben „Typ“.','Beim Strom stehen zwei Werte: der erste gehört zur kleineren Spannung, der zweite zur größeren.','Bei 230/400 V gehört der zweite Strom zu 400 V. Bei 400/690 V gehört der erste Strom zu 400 V.']],
+ ['Arbeitsauftrag 2',['Schau die Animation Schritt für Schritt an. Achte darauf, wo das Band schmaler wird.','Auf dem Leistungsschild steht die Leistung, die an der Welle ankommt. Was vorher abzweigt, wird zu Wärme.','Suche im Sachwortverzeichnis des Tabellenbuchs nach „Wirkungsgrad“.']],
+ ['Arbeitsauftrag 3',['Du brauchst drei Formeln: für P₁, für P<sub>V</sub> und für η. Suche im Tabellenbuch beim Drehstrom nach der Leistung.','P₁ = √3 · U · I · cos φ. Setze U = 400 V und den Strom bei 400 V ein.','Erster Schritt für A: P₁ = √3 · 400 V · 1,33 A · 0,74. Rechne P<sub>V</sub> und η selbst weiter.']],
+ ['Arbeitsauftrag 4',['Das Drehmoment hängt von Leistung und Drehzahl ab. Suche im Tabellenbuch nach „Drehmoment“ und „Leistung“.','Rechne die Drehzahl in 1/s um (durch 60 teilen). Die Leistung in W einsetzen.','b) Vergleiche die Drehzahlen von A und B. Was passiert mit M, wenn n doppelt so groß ist?']],
+ ['Arbeitsauftrag 5',['Die Drehfelddrehzahl ist die Drehzahl des Drehfelds. Sie hängt von Frequenz und Polpaarzahl ab.','Bei 50 Hz gibt es nur 3000, 1500, 1000 oder 750 min⁻¹. Nimm den Wert knapp über der Bemessungsdrehzahl.','Erster Schritt für A: n<sub>s</sub> = 1500 min⁻¹, also p = 2. Schlupf s = (1500 − 1435) : 1500.']],
+ ['Arbeitsauftrag 6',['Lies auf dem Schild die beiden Spannungen. Welche Spannung verträgt eine Wicklung?','Im Stern liegt an einer Wicklung 400 V : √3 = 230 V. Im Dreieck liegen 400 V an jeder Wicklung.','Für c) suchst du im Tabellenbuch die Wirkungsgradklassen (IE). Lies den Mindestwert für Leistung und Polzahl ab.']],
+ ['Arbeitsauftrag 8',['Stellt euch zwei Fragen: Wie schlimm ist der Ausfall? Wie lange wartet man auf den Ersatzmotor?','Ein Antrieb, bei dem die ganze Linie lange steht, kommt auf Rang 1.','Bei der Rollenbahn gibt es 4 gleiche Antriebe. Ein Ersatzmotor passt für alle vier.']]];
+const hb=document.getElementById('hilfenbox');
+if(NIVEAU===3){hb.innerHTML='<div class="card"><p>Auf Niveau 3 gibt es keine Tipps. Wenn du fertig bist, übernimm die <b>Expertenrolle</b>: Hilf anderen mit Fragen, nicht mit Lösungen. Oder bearbeite die Zusatzaufgabe.</p></div>';}
+else{const anz=NIVEAU===1?3:2;
+ hb.innerHTML=HILFEN.map(([a,t],i)=>`<details class="aa"><summary>${a}</summary>${t.slice(0,anz).map((x,j)=>`<button class="btn alt" onclick="document.getElementById('t${i}_${j}').classList.add('zeigen')">Tipp ${j+1}</button><div class="tipp" id="t${i}_${j}">${x}</div>`).join('')}</details>`).join('');}
+
+// ---------- Quiz ----------
+const Q=[
+ ['Welche Leistung steht auf dem Leistungsschild eines Motors?',['Die aufgenommene elektrische Leistung','Die abgegebene mechanische Leistung an der Welle','Die Verlustleistung'],1],
+ ['Ein Motor nimmt 2000 W auf und gibt 1700 W ab. Wie groß ist η?',['85 %','117 %','15 %'],0],
+ ['Wohin geht die Verlustleistung?',['Sie wird im Motor zu Wärme','Sie fließt zurück ins Netz','Sie geht in die Last'],0],
+ ['Zwei Motoren haben 1,5 kW. Motor 1 dreht 1450 min⁻¹, Motor 2 dreht 2900 min⁻¹. Welcher hat das größere Moment?',['Motor 1','Motor 2','Beide gleich'],0],
+ ['Ein Motor hat 400/690 V Δ/Y. Wie schließt du ihn am 400-V-Netz an?',['Stern','Dreieck','Das geht nicht'],1],
+ ['Ein 4-poliger Motor dreht mit 1440 min⁻¹. Wie groß ist der Schlupf?',['4 %','6 %','2 %'],0],
+ ['Was passiert, wenn das Lastmoment größer als das Kippmoment wird?',['Der Motor läuft schneller','Der Motor bleibt stehen','Nichts'],1],
+ ['Worauf stellst du den Motorschutz ein?',['Auf den Anlaufstrom','Auf den Bemessungsstrom bei der Netzspannung','Auf den doppelten Bemessungsstrom'],1],
+ ['Warum hat ein IE3-Motor Vorteile gegenüber einem IE1-Motor?',['Er hat mehr Leistung','Er hat weniger Verluste und spart Energie','Er dreht schneller'],1],
+ ['Welcher Motor ist für eine Kreiselpumpe mit 2900 min⁻¹ ohne Getriebe passend?',['2-polig','4-polig','6-polig'],0]];
+const qb=document.getElementById('quizbox');let qr=0,qd=0;
+qb.innerHTML=Q.map(([f,o],i)=>`<div class="card"><b>${i+1}. ${f}</b>${o.map((x,j)=>`<button class="opt" data-q="${i}" data-j="${j}">${x}</button>`).join('')}</div>`).join('');
+qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.j;const alle=qb.querySelectorAll(`.opt[data-q="${i}"]`);if([...alle].some(x=>x.classList.contains('ok')||x.classList.contains('falsch')&&x===b))return;
+ if(j===Q[i][2]){b.classList.add('ok');if(![...alle].some(x=>x.classList.contains('falsch')))qr++;qd++;document.getElementById('qerg').textContent=`${qr} von ${Q.length} beim ersten Versuch richtig.`;}else b.classList.add('falsch');});
+</script>
+</body>
+</html>
