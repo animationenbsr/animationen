@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zündspule Niveau 3</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f6f4;color:#1a1a1a;line-height:1.45}
+header{background:#0D352C;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0}header .sub{font-size:13px;color:#8EC795;width:100%}
+.niv{background:#8EC795;color:#0D352C;font-weight:bold;border-radius:14px;padding:3px 10px;font-size:14px}
+.lb{margin-left:auto;background:#fff;color:#0D352C;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:bold;font-size:14px}
+.lb.aus{opacity:.6}
+main{max-width:1000px;margin:0 auto;padding:14px}
+nav.kn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+nav.kn button{background:#e3efe6;color:#0D352C;text-align:left;font-size:14px;line-height:1.2}
+nav.kn button b{font-size:20px;margin-right:4px}nav.kn button.on{background:#1E5B34;color:#fff}
+@media(max-width:700px){nav.kn{grid-template-columns:1fr 1fr}}
+h2.kt{font-size:18px;color:#1E5B34;margin:6px 0}
+.subs button{background:#fff;color:#1E5B34;border:2px solid #8EC795}.subs button.on{background:#8EC795;color:#0D352C}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:#1E5B34;color:#fff;cursor:pointer;margin:3px 4px 3px 0;min-height:44px}
+button.sec{background:#e3efe6;color:#0D352C}button:disabled{opacity:.4;cursor:default}
+.card{background:#fff;border:2px solid #8EC795;border-radius:12px;padding:14px 16px;margin:10px 0 14px}
+.card h3{font-size:17px;margin:0 0 8px;color:#1E5B34}
+.auftrag{background:#EEF7EF;border-left:5px solid #60966B;padding:8px 12px;margin:8px 0}
+.fall{background:#fffbea;border:1px solid #e0c44b;border-radius:8px;padding:10px 14px}
+.frage{margin:16px 0 6px;font-weight:bold}
+.optionen{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid #cfd8d2;border-radius:8px;padding:9px 12px;cursor:pointer;background:#fff}
+.opt.gewaehlt{border-color:#1E5B34;background:#e3efe6}.opt.richtig{border-color:#2f855a;background:#e6f4ea}.opt.falsch{border-color:#c53030;background:#fdecec}
+.opt .m{min-width:24px;height:24px;border:2px solid #cfd8d2;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold}
+.opt.multi .m{border-radius:4px}.opt.gewaehlt .m{background:#1E5B34;border-color:#1E5B34;color:#fff}
+.opt .erkl{display:none;font-size:14px;margin-top:4px;color:#333}.opt.zeige .erkl{display:block}
+.opt small{display:inline-block;font-size:12px;background:#eee;border-radius:10px;padding:1px 8px;margin-left:6px;color:#555}
+.fb{margin-top:10px;padding:10px 14px;border-radius:8px;display:none}.fb.ok{display:block;background:#e6f4ea;border:1px solid #2f855a}.fb.nok{display:block;background:#fdecec;border:1px solid #c53030}
+.stnav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.stnav span{font-size:12px;border-radius:12px;padding:3px 10px;background:#eee;color:#555}.stnav span.on{background:#1E5B34;color:#fff}.stnav span.ok{background:#e6f4ea;color:#2f855a}
+.pkt{float:right;background:#0D352C;color:#fff;border-radius:12px;padding:2px 10px;font-size:14px}
+img.bild{max-width:100%;border-radius:8px;border:1px solid #ccc;display:block;margin:10px auto}
+.platz{border:2px dashed #bbb;border-radius:8px;background:#f4f4f4;color:#666;display:flex;align-items:center;justify-content:center;text-align:center;min-height:110px;margin:10px auto;max-width:480px;padding:10px;font-size:14px}
+.kette select{width:100%;margin:4px 0;font-size:15px;padding:8px;border-radius:6px;border:1px solid #bbb}
+table.t{border-collapse:collapse;width:100%;font-size:15px}table.t td,table.t th{border:1px solid #cfd8d2;padding:6px 8px;text-align:left}table.t th{background:#e3efe6}
+details{background:#fff;border:2px solid #8EC795;border-radius:12px;margin:0 0 10px}
+details>summary{cursor:pointer;padding:12px 14px;font-weight:bold;list-style:none;min-height:44px}
+details>summary::-webkit-details-marker{display:none}details>summary:before{content:"▸ ";color:#1E5B34}details[open]>summary:before{content:"▾ "}
+details .in{padding:0 14px 12px}details details{border-width:1px;margin:6px 0}
+.note{font-size:13px;color:#555}
+.mm{background:#2d3436;color:#b8ffb0;font-family:"Courier New",monospace;font-size:40px;text-align:right;padding:10px 18px;border-radius:10px;min-width:220px;letter-spacing:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl label{background:#e3efe6;border-radius:10px;padding:8px 12px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}
+.warn{background:#fff3cd;border:1px solid #e0b000;border-radius:8px;padding:8px 12px;margin:6px 0}
+.zoom{overflow:auto;border:1px solid #ccc;border-radius:8px;max-height:75vh;background:#fff}
+.zoom img{display:block}
+.slot{display:inline-block;width:110px;margin:6px;text-align:center;border:2px solid #cfd8d2;border-radius:10px;padding:8px;cursor:pointer;background:#fff}
+.slot.sel{border-color:#1E5B34;background:#e3efe6}.slot .sp{font-weight:bold;font-size:18px;margin:6px 0;padding:8px;border-radius:8px;background:#8EC795;color:#0D352C}
+.diag{font-family:"Courier New",monospace;background:#1f2a24;color:#b8ffb0;border-radius:8px;padding:10px 14px;margin:8px 0;font-size:16px}
+footer{font-size:12px;color:#666;text-align:center;padding:16px}
+svg text{font-family:Arial,Helvetica,sans-serif}
+</style>
+</head><body>
+<header><h1>Zündspule prüfen</h1><span class="niv">Niveau 3</span><a class="lb" href="../">Niveau wechseln</a>
+<div class="sub">Caddy von Frau Kaya · Wähle oben den Schritt, an dem du gerade arbeitest.</div></header>
+<main><nav class="kn"><button class="on" data-k="1"><b>1</b> Fehlerspeicher auswerten und Zündspule erklären</button><button class="" data-k="2"><b>2</b> Stromlaufplan analysieren und Prüfplan erstellen</button><button class="" data-k="3"><b>3</b> Zündkreis messen und Fehlerursache bestimmen</button><button class="" data-k="4"><b>4</b> Reparatur prüfen und Kundin informieren</button></nav><section data-k="1" style=""><h2 class="kt">1 Fehlerspeicher auswerten und Zündspule erklären</h2><div class="subs"><button class="on" data-k="1" data-i="0">Fehlersuche</button><button class="" data-k="1" data-i="1">Animation</button><button class="" data-k="1" data-i="2">Hilfen</button></div><div class="pane" data-k="1" data-i="0" style=""><div class="card" id="fsbox"><span class="pkt" id="fspkt">0 Punkte</span><div class="stnav" id="fsnav"></div><div id="fsmain"></div></div></div><div class="pane" data-k="1" data-i="1" style="display:none"><div class="card"><h3>So erzeugt die Zündspule die Hochspannung</h3><div id="anim"></div></div></div><div class="pane" data-k="1" data-i="2" style="display:none"><div class="card"><h3>Hilfen</h3><p class='note'>Kurze Expertenkarten. Mehr Hilfe findest du auf Niveau 2.</p><details><summary>Arbeitsauftrag 1: Fehlerspeicher</summary><div class="in"><b>Expertenkarte:</b> Den Eintrag findest du im Teil „Fehlersuche“ an der Station „Fehlerspeicher“. Die letzte Ziffer im Code nennt den Zylinder.</div></details><details><summary>Arbeitsauftrag 2: Zündspule erklären</summary><div class="in"><b>Expertenkarte:</b> Schau dir die Animation zweimal an: einmal beim Einschalten, einmal beim Abschalten der Endstufe. Achte auf Strom, Magnetfeld und Funke.</div></details></div></div></section><section data-k="2" style="display:none"><h2 class="kt">2 Stromlaufplan analysieren und Prüfplan erstellen</h2><div class="subs"><button class="on" data-k="2" data-i="0">Schaltplan</button><button class="" data-k="2" data-i="1">Hilfen</button></div><div class="pane" data-k="2" data-i="0" style=""><div class="card"><h3>Stromlaufplan Zündkreis (vereinfacht)</h3>
+<div class="ctrl"><button class="sec" onclick="zz(1)">ganze Breite</button><button class="sec" onclick="zz(2)">vergrößern</button><button class="sec" onclick="zz(3)">stark vergrößern</button></div>
+<div class="zoom"><div id="zkimg" style="width:100%"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Vereinfachter Stromlaufplan der Zündspulen T44 bis T47"><rect width="1000" height="540" fill="#fff"/><line x1="40" y1="30" x2="940" y2="30" stroke="#111" stroke-width="4"/><text x="950" y="35" font-size="16" text-anchor="start" fill="#111" font-weight="bold">30</text><line x1="40" y1="505" x2="940" y2="505" stroke="#111" stroke-width="4"/><text x="950" y="510" font-size="16" text-anchor="start" fill="#111" font-weight="bold">31</text><rect x="820" y="45" width="110" height="95" rx="10" fill="#d7dcf7" stroke="#555"/><text x="925" y="135" font-size="15" text-anchor="end" fill="#111" font-weight="bold">P03</text><line x1="875" y1="30" x2="875" y2="62" stroke="#111" stroke-width="2"/><rect x="866" y="62" width="18" height="34" fill="#f2d21c" stroke="#111"/><text x="830" y="80" font-size="14" text-anchor="start" fill="#111">SB14</text><text x="830" y="96" font-size="14" text-anchor="start" fill="#111">20 A</text><text x="780" y="22" font-size="13" text-anchor="end" fill="#444">über Hauptrelais K04</text><line x1="875" y1="96" x2="875" y2="215" stroke="#d42020" stroke-width="5"/><line x1="875" y1="96" x2="875" y2="215" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><rect x="881" y="167" width="46" height="17" fill="#fff" opacity=".9"/><text x="884" y="180" font-size="14" text-anchor="start" fill="#111">rt/gn</text><line x1="220" y1="215" x2="875" y2="215" stroke="#d42020" stroke-width="5"/><line x1="220" y1="215" x2="875" y2="215" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><line x1="160" y1="255" x2="900" y2="255" stroke="#8b4a1c" stroke-width="5"/><line x1="900" y1="255" x2="900" y2="505" stroke="#8b4a1c" stroke-width="5"/><rect x="906" y="387" width="22" height="17" fill="#fff" opacity=".9"/><text x="909" y="400" font-size="14" text-anchor="start" fill="#111">br</text><rect x="819" y="236" width="22" height="17" fill="#fff" opacity=".9"/><text x="822" y="249" font-size="14" text-anchor="start" fill="#111">br</text><text x="900" y="527" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">G03</text><line x1="70" y1="445" x2="700" y2="445" stroke="#8b4a1c" stroke-width="5"/><line x1="70" y1="445" x2="700" y2="445" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><line x1="70" y1="445" x2="70" y2="505" stroke="#8b4a1c" stroke-width="5"/><line x1="70" y1="445" x2="70" y2="505" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><rect x="77" y="462" width="46" height="17" fill="#fff" opacity=".9"/><text x="80" y="475" font-size="14" text-anchor="start" fill="#111">br/gn</text><text x="70" y="527" font-size="15" text-anchor="middle" fill="#111" font-weight="bold">G05e</text><rect x="60" y="55" width="730" height="65" rx="10" fill="#d7dcf7" stroke="#555"/><text x="70" y="80" font-size="16" text-anchor="start" fill="#111" font-weight="bold">A11 Motorsteuergerät</text><line x1="130" y1="132" x2="130" y2="323" stroke="#8a3fc7" stroke-width="5"/><line x1="130" y1="132" x2="130" y2="323" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><rect x="108" y="109" width="44" height="22" fill="#111"/><text x="130" y="125" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">B53</text><rect x="137" y="159" width="46" height="17" fill="#fff" opacity=".9"/><text x="140" y="172" font-size="14" text-anchor="start" fill="#111">li/gn</text><line x1="160" y1="255" x2="160" y2="323" stroke="#8b4a1c" stroke-width="5"/><circle cx="160" cy="255" r="5" fill="#111"/><line x1="220" y1="215" x2="220" y2="323" stroke="#d42020" stroke-width="5"/><line x1="220" y1="215" x2="220" y2="323" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><circle cx="220" cy="215" r="5" fill="#111"/><rect x="100" y="323" width="150" height="62" rx="12" fill="#d7dcf7" stroke="#555"/><circle cx="125" cy="357" r="11" fill="#fff" stroke="#111"/><text x="125" y="362" font-size="13" text-anchor="middle" fill="#111">T</text><rect x="170" y="347" width="34" height="8" fill="#111"/><rect x="170" y="359" width="34" height="8" fill="#111"/><text x="254" y="385" font-size="17" text-anchor="start" fill="#111" font-weight="bold">T44</text><rect x="119" y="312" width="22" height="22" fill="#111"/><text x="130" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">2</text><rect x="149" y="312" width="22" height="22" fill="#111"/><text x="160" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">3</text><rect x="209" y="312" width="22" height="22" fill="#111"/><text x="220" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">4</text><rect x="129" y="374" width="22" height="22" fill="#111"/><text x="140" y="390" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">1</text><line x1="140" y1="396" x2="140" y2="445" stroke="#8b4a1c" stroke-width="5"/><line x1="140" y1="396" x2="140" y2="445" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><circle cx="140" cy="445" r="5" fill="#111"/><line x1="220" y1="385" x2="220" y2="423" stroke="#111" stroke-width="3"/><polygon points="213,415 227,415 220,427" fill="#111"/><polygon points="213,445 227,445 220,433" fill="#111"/><line x1="220" y1="441" x2="220" y2="505" stroke="#111" stroke-width="3"/><text x="228" y="437" font-size="13" text-anchor="start" fill="#111">E00</text><text x="254" y="403" font-size="13" text-anchor="start" fill="#444">Zyl. 1</text><line x1="320" y1="132" x2="320" y2="323" stroke="#8a3fc7" stroke-width="5"/><line x1="320" y1="132" x2="320" y2="323" stroke="#2257d6" stroke-width="5" stroke-dasharray="9 9"/><rect x="298" y="109" width="44" height="22" fill="#111"/><text x="320" y="125" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">B52</text><rect x="327" y="159" width="46" height="17" fill="#fff" opacity=".9"/><text x="330" y="172" font-size="14" text-anchor="start" fill="#111">li/bl</text><line x1="350" y1="255" x2="350" y2="323" stroke="#8b4a1c" stroke-width="5"/><circle cx="350" cy="255" r="5" fill="#111"/><line x1="410" y1="215" x2="410" y2="323" stroke="#d42020" stroke-width="5"/><line x1="410" y1="215" x2="410" y2="323" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><circle cx="410" cy="215" r="5" fill="#111"/><rect x="290" y="323" width="150" height="62" rx="12" fill="#d7dcf7" stroke="#555"/><circle cx="315" cy="357" r="11" fill="#fff" stroke="#111"/><text x="315" y="362" font-size="13" text-anchor="middle" fill="#111">T</text><rect x="360" y="347" width="34" height="8" fill="#111"/><rect x="360" y="359" width="34" height="8" fill="#111"/><text x="444" y="385" font-size="17" text-anchor="start" fill="#111" font-weight="bold">T45</text><rect x="309" y="312" width="22" height="22" fill="#111"/><text x="320" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">2</text><rect x="339" y="312" width="22" height="22" fill="#111"/><text x="350" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">3</text><rect x="399" y="312" width="22" height="22" fill="#111"/><text x="410" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">4</text><rect x="319" y="374" width="22" height="22" fill="#111"/><text x="330" y="390" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">1</text><line x1="330" y1="396" x2="330" y2="445" stroke="#8b4a1c" stroke-width="5"/><line x1="330" y1="396" x2="330" y2="445" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><circle cx="330" cy="445" r="5" fill="#111"/><line x1="410" y1="385" x2="410" y2="423" stroke="#111" stroke-width="3"/><polygon points="403,415 417,415 410,427" fill="#111"/><polygon points="403,445 417,445 410,433" fill="#111"/><line x1="410" y1="441" x2="410" y2="505" stroke="#111" stroke-width="3"/><text x="418" y="437" font-size="13" text-anchor="start" fill="#111">E00</text><text x="444" y="403" font-size="13" text-anchor="start" fill="#444">Zyl. 2</text><line x1="510" y1="132" x2="510" y2="323" stroke="#1f9a2e" stroke-width="5"/><line x1="510" y1="132" x2="510" y2="323" stroke="#2257d6" stroke-width="5" stroke-dasharray="9 9"/><rect x="488" y="109" width="44" height="22" fill="#111"/><text x="510" y="125" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">B38</text><rect x="517" y="159" width="46" height="17" fill="#fff" opacity=".9"/><text x="520" y="172" font-size="14" text-anchor="start" fill="#111">gn/bl</text><line x1="540" y1="255" x2="540" y2="323" stroke="#8b4a1c" stroke-width="5"/><circle cx="540" cy="255" r="5" fill="#111"/><line x1="600" y1="215" x2="600" y2="323" stroke="#d42020" stroke-width="5"/><line x1="600" y1="215" x2="600" y2="323" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><circle cx="600" cy="215" r="5" fill="#111"/><rect x="480" y="323" width="150" height="62" rx="12" fill="#d7dcf7" stroke="#555"/><circle cx="505" cy="357" r="11" fill="#fff" stroke="#111"/><text x="505" y="362" font-size="13" text-anchor="middle" fill="#111">T</text><rect x="550" y="347" width="34" height="8" fill="#111"/><rect x="550" y="359" width="34" height="8" fill="#111"/><text x="634" y="385" font-size="17" text-anchor="start" fill="#111" font-weight="bold">T46</text><rect x="499" y="312" width="22" height="22" fill="#111"/><text x="510" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">2</text><rect x="529" y="312" width="22" height="22" fill="#111"/><text x="540" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">3</text><rect x="589" y="312" width="22" height="22" fill="#111"/><text x="600" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">4</text><rect x="509" y="374" width="22" height="22" fill="#111"/><text x="520" y="390" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">1</text><line x1="520" y1="396" x2="520" y2="445" stroke="#8b4a1c" stroke-width="5"/><line x1="520" y1="396" x2="520" y2="445" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><circle cx="520" cy="445" r="5" fill="#111"/><line x1="600" y1="385" x2="600" y2="423" stroke="#111" stroke-width="3"/><polygon points="593,415 607,415 600,427" fill="#111"/><polygon points="593,445 607,445 600,433" fill="#111"/><line x1="600" y1="441" x2="600" y2="505" stroke="#111" stroke-width="3"/><text x="608" y="437" font-size="13" text-anchor="start" fill="#111">E00</text><text x="634" y="403" font-size="13" text-anchor="start" fill="#444">Zyl. 3</text><line x1="700" y1="132" x2="700" y2="323" stroke="#8a3fc7" stroke-width="5"/><line x1="700" y1="132" x2="700" y2="323" stroke="#e2b400" stroke-width="5" stroke-dasharray="9 9"/><rect x="678" y="109" width="44" height="22" fill="#111"/><text x="700" y="125" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">B37</text><rect x="707" y="159" width="46" height="17" fill="#fff" opacity=".9"/><text x="710" y="172" font-size="14" text-anchor="start" fill="#111">li/ge</text><line x1="730" y1="255" x2="730" y2="323" stroke="#8b4a1c" stroke-width="5"/><circle cx="730" cy="255" r="5" fill="#111"/><line x1="790" y1="215" x2="790" y2="323" stroke="#d42020" stroke-width="5"/><line x1="790" y1="215" x2="790" y2="323" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><circle cx="790" cy="215" r="5" fill="#111"/><rect x="670" y="323" width="150" height="62" rx="12" fill="#d7dcf7" stroke="#555"/><circle cx="695" cy="357" r="11" fill="#fff" stroke="#111"/><text x="695" y="362" font-size="13" text-anchor="middle" fill="#111">T</text><rect x="740" y="347" width="34" height="8" fill="#111"/><rect x="740" y="359" width="34" height="8" fill="#111"/><text x="824" y="385" font-size="17" text-anchor="start" fill="#111" font-weight="bold">T47</text><rect x="689" y="312" width="22" height="22" fill="#111"/><text x="700" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">2</text><rect x="719" y="312" width="22" height="22" fill="#111"/><text x="730" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">3</text><rect x="779" y="312" width="22" height="22" fill="#111"/><text x="790" y="328" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">4</text><rect x="699" y="374" width="22" height="22" fill="#111"/><text x="710" y="390" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">1</text><line x1="710" y1="396" x2="710" y2="445" stroke="#8b4a1c" stroke-width="5"/><line x1="710" y1="396" x2="710" y2="445" stroke="#1f9a2e" stroke-width="5" stroke-dasharray="9 9"/><circle cx="710" cy="445" r="5" fill="#111"/><line x1="790" y1="385" x2="790" y2="423" stroke="#111" stroke-width="3"/><polygon points="783,415 797,415 790,427" fill="#111"/><polygon points="783,445 797,445 790,433" fill="#111"/><line x1="790" y1="441" x2="790" y2="505" stroke="#111" stroke-width="3"/><text x="798" y="437" font-size="13" text-anchor="start" fill="#111">E00</text><text x="824" y="403" font-size="13" text-anchor="start" fill="#444">Zyl. 4</text></svg></div></div>
+<p class="note">Vereinfachte Zeichnung nach dem Stromlaufplan aus HGS Data (Seiten 3 und 4). Pins, Leitungsfarben, Sicherung und Masse wie im Original. Den Originalplan bekommst du von deiner Lehrkraft.</p>
+<table class="t"><tr><th colspan="2">Legende (Auszug, Wortlaut HGS Data)</th></tr><tr><td>A11</td><td>Motorsteuergerät</td></tr><tr><td>E00</td><td>Zündkerze (4)</td></tr><tr><td>G03</td><td>Masseverbindung im Motorraum links</td></tr><tr><td>G05e</td><td>Motormasse</td></tr><tr><td>K04</td><td>Hauptrelais</td></tr><tr><td>P03</td><td>Sicherungs-/Relaiskasten Motorraum</td></tr><tr><td>T44 / T45 / T46 / T47</td><td>Zündspule Zyl. 1 / 2 / 3 / 4</td></tr><tr><td>X1</td><td>Verbindung</td></tr><tr><td>31</td><td>Masse - 31</td></tr></table>
+<p class="note">Die Pins B37, B38, B52 und B53 sitzen im Stecker B (60-polig) des Motorsteuergeräts.</p></div></div><div class="pane" data-k="2" data-i="1" style="display:none"><div class="card"><h3>Hilfen</h3><p class='note'>Kurze Expertenkarten. Mehr Hilfe findest du auf Niveau 2.</p><details><summary>Arbeitsauftrag 3: Stromlaufplan</summary><div class="in"><b>Expertenkarte:</b> Beginne oben bei der Sicherung SB14 und folge der Leitung rt/gn nach unten bis zur Zündspule T45.</div></details><details><summary>Arbeitsauftrag 4: Prüfplan</summary><div class="in"><b>Expertenkarte:</b> Für jede Leitung aus deiner Pintabelle brauchst du eine Messung.</div></details></div></div></section><section data-k="3" style="display:none"><h2 class="kt">3 Zündkreis messen und Fehlerursache bestimmen</h2><div class="subs"><button class="on" data-k="3" data-i="0">Simulation</button><button class="" data-k="3" data-i="1">Hilfen</button><button class="" data-k="3" data-i="2">Zusatzaufgaben</button></div><div class="pane" data-k="3" data-i="0" style=""><div id="sim"></div></div><div class="pane" data-k="3" data-i="1" style="display:none"><div class="card"><h3>Hilfen</h3><p class='note'>Kurze Expertenkarten. Mehr Hilfe findest du auf Niveau 2.</p><details><summary>Arbeitsauftrag 5: Messen</summary><div class="in"><b>Expertenkarte:</b> Spannung: Multimeter auf V, schwarze Messleitung an Masse. Widerstand: Multimeter auf Ω, Zündung aus.</div></details><details><summary>Arbeitsauftrag 6: Auswerten</summary><div class="in"><b>Expertenkarte:</b> Sind die Werte von T45 und T44 gleich? Liegt die Spannung über 10,5 V?</div></details></div></div><div class="pane" data-k="3" data-i="2" style="display:none"><div id="osz"></div></div></section><section data-k="4" style="display:none"><h2 class="kt">4 Reparatur prüfen und Kundin informieren</h2><div class="subs"><button class="on" data-k="4" data-i="0">Simulation</button><button class="" data-k="4" data-i="1">Hilfen</button><button class="" data-k="4" data-i="2">Quiz</button></div><div class="pane" data-k="4" data-i="0" style=""><div id="qt"></div></div><div class="pane" data-k="4" data-i="1" style="display:none"><div class="card"><h3>Hilfen</h3><p class='note'>Kurze Expertenkarten. Mehr Hilfe findest du auf Niveau 2.</p><details><summary>Arbeitsauftrag 7: Quertausch</summary><div class="in"><b>Expertenkarte:</b> Wenn die Zündspule defekt ist, nimmt sie den Fehler an den neuen Zylinder mit.</div></details><details><summary>Arbeitsauftrag 8: Kundin informieren</summary><div class="in"><b>Expertenkarte:</b> Erkläre so, dass jemand ohne Kfz-Wissen es versteht: Was war kaputt? Was hast du gemacht?</div></details></div></div><div class="pane" data-k="4" data-i="2" style="display:none"><div id="quiz"></div></div></section></main>
+<footer>Zündspule prüfen · 1BFR · LF 3 · Messwerte in der Simulation sind Beispielwerte. Grafiken selbst gezeichnet.</footer>
+<script>
+const N=3;
+const IMG={"kerzen": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMzAwIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iWsO8bmRrZXJ6ZW4gdm9uIFp5bGluZGVyIDEgYmlzIDQsIGdlemVpY2huZXQiPjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZjZmNmY0Ii8+PHJlY3QgeD0iNzEiIHk9IjE1IiB3aWR0aD0iMTgiIGhlaWdodD0iMzAiIGZpbGw9IiM1NTUiLz48cmVjdCB4PSI1OCIgeT0iNDUiIHdpZHRoPSI0NCIgaGVpZ2h0PSI3MCIgcng9IjYiIGZpbGw9IiNmYWZhZmEiIHN0cm9rZT0iIzk5OSIvPjxyZWN0IHg9IjQ4IiB5PSIxMTUiIHdpZHRoPSI2NCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzlhYTBhNiIgc3Ryb2tlPSIjNjY2Ii8+PHJlY3QgeD0iNTMiIHk9IjE1NSIgd2lkdGg9IjU0IiBoZWlnaHQ9IjcwIiBmaWxsPSIjYjdhNThhIiBzdHJva2U9IiM3YTZhNTAiLz48bGluZSB4MT0iNTMiIHkxPSIxNjIiIHgyPSIxMDciIHkyPSIxNjciIHN0cm9rZT0iIzdhNmE1MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjUzIiB5MT0iMTczIiB4Mj0iMTA3IiB5Mj0iMTc4IiBzdHJva2U9IiM3YTZhNTAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI1MyIgeTE9IjE4NCIgeDI9IjEwNyIgeTI9IjE4OSIgc3Ryb2tlPSIjN2E2YTUwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iNTMiIHkxPSIxOTUiIHgyPSIxMDciIHkyPSIyMDAiIHN0cm9rZT0iIzdhNmE1MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjUzIiB5MT0iMjA2IiB4Mj0iMTA3IiB5Mj0iMjExIiBzdHJva2U9IiM3YTZhNTAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI1MyIgeTE9IjIxNyIgeDI9IjEwNyIgeTI9IjIyMiIgc3Ryb2tlPSIjN2E2YTUwIiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWdvbiBwb2ludHM9IjY4LDIyNSA5MiwyMjUgODcsMjUyIDczLDI1MiIgZmlsbD0iI2Q2Yjg4YSIgc3Ryb2tlPSIjOWM3ZjU1Ii8+PHJlY3QgeD0iNzciIHk9IjI1MiIgd2lkdGg9IjYiIGhlaWdodD0iMTAiIGZpbGw9IiM2NjYiLz48cGF0aCBkPSJNMTA0LDIyNSBMMTA0LDI3MiBMNzQsMjcyIiBmaWxsPSJub25lIiBzdHJva2U9IiM3NzciIHN0cm9rZS13aWR0aD0iNyIvPjx0ZXh0IHg9IjgwIiB5PSIyOTYiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMTEiIGZvbnQtd2VpZ2h0PSJib2xkIj5aeWxpbmRlciAxPC90ZXh0PjxyZWN0IHg9IjIzMSIgeT0iMTUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjIxOCIgeT0iNDUiIHdpZHRoPSI0NCIgaGVpZ2h0PSI3MCIgcng9IjYiIGZpbGw9IiNmYWZhZmEiIHN0cm9rZT0iIzk5OSIvPjxyZWN0IHg9IjIwOCIgeT0iMTE1IiB3aWR0aD0iNjQiIGhlaWdodD0iNDAiIGZpbGw9IiM5YWEwYTYiIHN0cm9rZT0iIzY2NiIvPjxyZWN0IHg9IjIxMyIgeT0iMTU1IiB3aWR0aD0iNTQiIGhlaWdodD0iNzAiIGZpbGw9IiNiN2E1OGEiIHN0cm9rZT0iIzdhNmE1MCIvPjxsaW5lIHgxPSIyMTMiIHkxPSIxNjIiIHgyPSIyNjciIHkyPSIxNjciIHN0cm9rZT0iIzdhNmE1MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjIxMyIgeTE9IjE3MyIgeDI9IjI2NyIgeTI9IjE3OCIgc3Ryb2tlPSIjN2E2YTUwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMjEzIiB5MT0iMTg0IiB4Mj0iMjY3IiB5Mj0iMTg5IiBzdHJva2U9IiM3YTZhNTAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIyMTMiIHkxPSIxOTUiIHgyPSIyNjciIHkyPSIyMDAiIHN0cm9rZT0iIzdhNmE1MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjIxMyIgeTE9IjIwNiIgeDI9IjI2NyIgeTI9IjIxMSIgc3Ryb2tlPSIjN2E2YTUwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMjEzIiB5MT0iMjE3IiB4Mj0iMjY3IiB5Mj0iMjIyIiBzdHJva2U9IiM3YTZhNTAiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5Z29uIHBvaW50cz0iMjI4LDIyNSAyNTIsMjI1IDI0NywyNTIgMjMzLDI1MiIgZmlsbD0iI2Q2Yjg4YSIgc3Ryb2tlPSIjOWM3ZjU1Ii8+PHJlY3QgeD0iMjM3IiB5PSIyNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjEwIiBmaWxsPSIjNjY2Ii8+PHBhdGggZD0iTTI2NCwyMjUgTDI2NCwyNzIgTDIzNCwyNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3NyIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHRleHQgeD0iMjQwIiB5PSIyOTYiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMTEiIGZvbnQtd2VpZ2h0PSJib2xkIj5aeWxpbmRlciAyPC90ZXh0PjxyZWN0IHg9IjM5MSIgeT0iMTUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjM3OCIgeT0iNDUiIHdpZHRoPSI0NCIgaGVpZ2h0PSI3MCIgcng9IjYiIGZpbGw9IiNmYWZhZmEiIHN0cm9rZT0iIzk5OSIvPjxyZWN0IHg9IjM2OCIgeT0iMTE1IiB3aWR0aD0iNjQiIGhlaWdodD0iNDAiIGZpbGw9IiM5YWEwYTYiIHN0cm9rZT0iIzY2NiIvPjxyZWN0IHg9IjM3MyIgeT0iMTU1IiB3aWR0aD0iNTQiIGhlaWdodD0iNzAiIGZpbGw9IiNiN2E1OGEiIHN0cm9rZT0iIzdhNmE1MCIvPjxsaW5lIHgxPSIzNzMiIHkxPSIxNjIiIHgyPSI0MjciIHkyPSIxNjciIHN0cm9rZT0iIzdhNmE1MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjM3MyIgeTE9IjE3MyIgeDI9IjQyNyIgeTI9IjE3OCIgc3Ryb2tlPSIjN2E2YTUwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMzczIiB5MT0iMTg0IiB4Mj0iNDI3IiB5Mj0iMTg5IiBzdHJva2U9IiM3YTZhNTAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIzNzMiIHkxPSIxOTUiIHgyPSI0MjciIHkyPSIyMDAiIHN0cm9rZT0iIzdhNmE1MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjM3MyIgeTE9IjIwNiIgeDI9IjQyNyIgeTI9IjIxMSIgc3Ryb2tlPSIjN2E2YTUwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMzczIiB5MT0iMjE3IiB4Mj0iNDI3IiB5Mj0iMjIyIiBzdHJva2U9IiM3YTZhNTAiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5Z29uIHBvaW50cz0iMzg4LDIyNSA0MTIsMjI1IDQwNywyNTIgMzkzLDI1MiIgZmlsbD0iI2Q2Yjg4YSIgc3Ryb2tlPSIjOWM3ZjU1Ii8+PHJlY3QgeD0iMzk3IiB5PSIyNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjEwIiBmaWxsPSIjNjY2Ii8+PHBhdGggZD0iTTQyNCwyMjUgTDQyNCwyNzIgTDM5NCwyNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3NyIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHRleHQgeD0iNDAwIiB5PSIyOTYiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMTEiIGZvbnQtd2VpZ2h0PSJib2xkIj5aeWxpbmRlciAzPC90ZXh0PjxyZWN0IHg9IjU1MSIgeT0iMTUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjUzOCIgeT0iNDUiIHdpZHRoPSI0NCIgaGVpZ2h0PSI3MCIgcng9IjYiIGZpbGw9IiNmYWZhZmEiIHN0cm9rZT0iIzk5OSIvPjxyZWN0IHg9IjUyOCIgeT0iMTE1IiB3aWR0aD0iNjQiIGhlaWdodD0iNDAiIGZpbGw9IiM5YWEwYTYiIHN0cm9rZT0iIzY2NiIvPjxyZWN0IHg9IjUzMyIgeT0iMTU1IiB3aWR0aD0iNTQiIGhlaWdodD0iNzAiIGZpbGw9IiNiN2E1OGEiIHN0cm9rZT0iIzdhNmE1MCIvPjxsaW5lIHgxPSI1MzMiIHkxPSIxNjIiIHgyPSI1ODciIHkyPSIxNjciIHN0cm9rZT0iIzdhNmE1MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjUzMyIgeTE9IjE3MyIgeDI9IjU4NyIgeTI9IjE3OCIgc3Ryb2tlPSIjN2E2YTUwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iNTMzIiB5MT0iMTg0IiB4Mj0iNTg3IiB5Mj0iMTg5IiBzdHJva2U9IiM3YTZhNTAiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI1MzMiIHkxPSIxOTUiIHgyPSI1ODciIHkyPSIyMDAiIHN0cm9rZT0iIzdhNmE1MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjUzMyIgeTE9IjIwNiIgeDI9IjU4NyIgeTI9IjIxMSIgc3Ryb2tlPSIjN2E2YTUwIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iNTMzIiB5MT0iMjE3IiB4Mj0iNTg3IiB5Mj0iMjIyIiBzdHJva2U9IiM3YTZhNTAiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5Z29uIHBvaW50cz0iNTQ4LDIyNSA1NzIsMjI1IDU2NywyNTIgNTUzLDI1MiIgZmlsbD0iI2Q2Yjg4YSIgc3Ryb2tlPSIjOWM3ZjU1Ii8+PHJlY3QgeD0iNTU3IiB5PSIyNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjEwIiBmaWxsPSIjNjY2Ii8+PHBhdGggZD0iTTU4NCwyMjUgTDU4NCwyNzIgTDU1NCwyNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3NyIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHRleHQgeD0iNTYwIiB5PSIyOTYiIGZvbnQtc2l6ZT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMTEiIGZvbnQtd2VpZ2h0PSJib2xkIj5aeWxpbmRlciA0PC90ZXh0Pjwvc3ZnPg=="};
+/* ===== Schritt 1, Teil „Fehlersuche“ ===== */
+const FS={punkte:0,max:0,akt:0,ok:{},prot:[]};
+function el(h){const d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+function platz(t){return `<div class="platz">📷 ${t}</div>`}
+function bild(k,alt,w){return IMG[k]?`<img class="bild" src="${IMG[k]}" alt="${alt}" style="max-width:${w||520}px">`:""}
+function fsPunkte(p,m,st,t){FS.punkte+=p;FS.max+=m;FS.prot.push({st,t,p,m});document.getElementById("fspkt").textContent=FS.punkte+" / "+FS.max+" Punkte"}
+function einfach(c,st,frage,opts,pw,weiter){
+ const b=el(`<div><div class="frage">${frage}</div><div class="optionen"></div><button>Antwort prüfen</button><div class="fb"></div></div>`);
+ const l=b.querySelector(".optionen"),btn=b.querySelector("button"),fb=b.querySelector(".fb");let w=-1,f=false;
+ opts.forEach((o,i)=>{const d=el(`<div class="opt"><span class="m">${String.fromCharCode(65+i)}</span><div>${o.t}<div class="erkl">${o.e||""}</div></div></div>`);
+  d.onclick=()=>{if(f)return;w=i;l.querySelectorAll(".opt").forEach(x=>x.classList.remove("gewaehlt"));d.classList.add("gewaehlt")};l.appendChild(d)});
+ btn.onclick=()=>{if(w<0){fb.className="fb nok";fb.textContent="Bitte zuerst eine Antwort auswählen.";return}
+  f=true;btn.disabled=true;const ok=opts[w].ok;
+  l.querySelectorAll(".opt").forEach((x,i)=>{x.classList.remove("gewaehlt");if(opts[i].ok)x.classList.add("richtig","zeige");else if(i===w)x.classList.add("falsch","zeige")});
+  fb.className="fb "+(ok?"ok":"nok");fb.innerHTML=ok?"<b>Richtig!</b>":"<b>Leider falsch.</b> Die richtige Antwort ist grün markiert.";
+  if(st)fsPunkte(ok?pw:0,pw,st,frage.replace(/<[^>]+>/g,""));if(weiter)weiter(ok)};
+ c.appendChild(b)}
+function mehrfach(c,st,frage,opts,weiter){
+ const b=el(`<div><div class="frage">${frage}</div><div class="optionen"></div><button>Auswahl prüfen</button><div class="fb"></div></div>`);
+ const l=b.querySelector(".optionen"),btn=b.querySelector("button"),fb=b.querySelector(".fb");const sel=new Set();let f=false;
+ opts.forEach((o,i)=>{const d=el(`<div class="opt multi"><span class="m">✓</span><div>${o.t}${o.b?`<small>${o.b}</small>`:""}<div class="erkl">${o.e||""}</div></div></div>`);
+  d.onclick=()=>{if(f)return;sel.has(i)?(sel.delete(i),d.classList.remove("gewaehlt")):(sel.add(i),d.classList.add("gewaehlt"))};l.appendChild(d)});
+ btn.onclick=()=>{if(!sel.size){fb.className="fb nok";fb.textContent="Bitte mindestens eine Antwort auswählen.";return}
+  f=true;btn.disabled=true;let r=0;
+  opts.forEach((o,i)=>{const x=l.children[i];x.classList.remove("gewaehlt");x.classList.add("zeige");if(o.ok===sel.has(i))r++;
+   if(o.ok)x.classList.add("richtig");else if(sel.has(i))x.classList.add("falsch");else{x.classList.remove("zeige");x.style.opacity=.55}
+   if(o.ok&&!sel.has(i))x.querySelector("div").insertAdjacentHTML("afterbegin","<b style='color:#c53030'>(übersehen) </b>")});
+  const p=Math.round(r/opts.length*4);fb.className="fb "+(p>=3?"ok":"nok");fb.innerHTML=`<b>${r} von ${opts.length}</b> richtig beurteilt. Lies die Erklärungen.`;
+  fsPunkte(p,4,st,frage.replace(/<[^>]+>/g,""));if(weiter)weiter()};
+ c.appendChild(b)}
+function weiterK(c,t){const b=el(`<button>${t||"Weiter zur nächsten Station ➜"}</button>`);b.onclick=()=>{FS.ok[FS.akt]=true;fsZeige(FS.akt+1)};c.appendChild(b)}
+function kette(c,s){let i=0;(function n(){if(i<s.length)s[i++](c,n)})()}
+const STAT=[
+{n:"Start",r(m){const k=el(`<div class="card"><h3>Werkstattfall</h3>
+ <div class="fall">Frau Kaya bringt ihren Firmenwagen in die Werkstatt:<br><b>„Seit gestern ruckelt der Motor beim Beschleunigen. Im Leerlauf läuft er unrund. Die Motorkontrollleuchte hat beim Fahren geblinkt.“</b></div>
+ 
+ <table class="t" style="max-width:520px;margin:auto"><tr><th>Fahrzeug</th><td>VW Caddy IV 1.4 TSI</td></tr><tr><th>Leistung</th><td>92 kW</td></tr><tr><th>Erstzulassung</th><td>06/2016</td></tr><tr><th>Hubraum</th><td>1395 cm³</td></tr><tr><th>Motorsteuerung</th><td>Bosch Motronic MED 17</td></tr><tr><th>Zylinder</th><td>4</td></tr></table>
+ <div class="auftrag"><b>Dein Ziel:</b> Du grenzt die Fehlerursache Schritt für Schritt ein. Am Ende weißt du, welches Bauteil du genauer prüfen musst.</div></div>`);
+ m.appendChild(k);const b=el(`<button>Fehlersuche starten ➜</button>`);b.onclick=()=>{FS.ok[0]=true;fsZeige(1)};k.appendChild(b)}},
+{n:"Vorwissen",r(m){const k=el(`<div class="card"><h3>Vorwissen: Was weißt du noch vom Relais?</h3><div class="auftrag">Im Relais steckt eine Spule. Auch die Zündung braucht Spulen. Beantworte die Fragen mit deinem Wissen aus der Relais-Einheit.</div></div>`);m.appendChild(k);
+ kette(k,[(c,n)=>einfach(c,"Vorwissen","Was entsteht, wenn Strom durch die Spule eines Relais fließt?",[
+  {t:"Ein Magnetfeld. Es zieht den Anker an und der Schaltkontakt schließt.",ok:true},{t:"Wärme, die den Kontakt verbiegt.",ok:false,e:"Das beschreibt ein Bimetall, kein Relais."},{t:"Eine Spannung von mehreren tausend Volt.",ok:false,e:"Beim Einschalten entsteht vor allem das Magnetfeld."}],1,n),
+ (c,n)=>einfach(c,"Vorwissen","Was passiert in der Spule, wenn der Strom plötzlich <b>abgeschaltet</b> wird?",[
+  {t:"Das Magnetfeld bricht zusammen. Dabei entsteht eine hohe Spannungsspitze (Selbstinduktion).",ok:true},{t:"Nichts. Ohne Strom ist die Spule sofort spannungsfrei.",ok:false,e:"Das Magnetfeld speichert Energie. Beim Abschalten wird sie als Spannungsspitze frei."},{t:"Die Spule wird zum Dauermagneten.",ok:false}],2,n),
+ (c,n)=>einfach(c,"Vorwissen","Die Zündkerze braucht für den Funken <b>mehrere tausend Volt</b>. Die Batterie liefert nur rund 12 V. Was vermutest du?",[
+  {t:"Die Zündspule nutzt die Induktion. Beim Abschalten des Stroms entsteht in einer Wicklung mit sehr vielen Windungen eine Hochspannung.",ok:true,e:"Genau das untersuchst du im Teil „Animation“."},{t:"Mehrere Batterien werden hintereinander geschaltet.",ok:false,e:"Im Pkw gibt es dafür keine zusätzlichen Batterien."},{t:"Der Generator erzeugt die Hochspannung direkt.",ok:false,e:"Der Generator lädt das Bordnetz mit rund 14 V."}],2,n),
+ c=>weiterK(c)])}},
+{n:"Ursachen",r(m){const k=el(`<div class="card"><h3>Mögliche Ursachen sammeln</h3><div class="fall">Motor <b>ruckelt beim Beschleunigen</b>, <b>unrunder Leerlauf</b>, <b>Motorkontrollleuchte blinkt</b>.</div>
+ <div class="auftrag">Prüfe jede Möglichkeit aus Zündung, Kraftstoffversorgung, Ansaugluft und Motormechanik. Wähle alle Ursachen aus, die zum Fehlerbild passen.</div></div>`);m.appendChild(k);
+ mehrfach(k,"Ursachen","Welche Ursachen kommen in Frage?",[
+ {t:"Zündkerze verschlissen oder verrußt",b:"Zündung",ok:true,e:"Ein schwacher oder fehlender Funke führt zu Verbrennungsaussetzern."},
+ {t:"Zündspule defekt",b:"Zündung",ok:true,e:"Ohne Hochspannung gibt es keinen Funken. Der Zylinder setzt aus."},
+ {t:"Stecker oder Leitung an der Zündspule beschädigt",b:"Zündung",ok:true,e:"Fehlt Versorgung, Masse oder Ansteuerung, kann die Zündspule nicht arbeiten."},
+ {t:"Einspritzventil verstopft oder defekt",b:"Kraftstoff",ok:true,e:"Bekommt ein Zylinder zu wenig Kraftstoff, verbrennt das Gemisch nicht richtig."},
+ {t:"Kraftstoffdruck zu niedrig",b:"Kraftstoff",ok:true,e:"Möglich. Dann wären aber meist alle Zylinder betroffen."},
+ {t:"Tankdeckel undicht",b:"Kraftstoff",ok:false,e:"Das hat keinen Einfluss auf die Verbrennung."},
+ {t:"Falschluft (undichter Ansaugschlauch)",b:"Ansaugluft",ok:true,e:"Zusätzliche Luft macht das Gemisch mager. Das kann zu Aussetzern führen."},
+ {t:"Kompression in einem Zylinder zu niedrig",b:"Motormechanik",ok:true,e:"Ohne ausreichende Verdichtung zündet das Gemisch schlecht."},
+ {t:"Scheibenwischerrelais defekt",b:"Bordnetz",ok:false,e:"Das Wischerrelais hat mit dem Motorlauf nichts zu tun."},
+ {t:"Batterie neu, Ruhespannung 12,6 V",b:"Bordnetz",ok:false,e:"Eine volle Batterie ist kein Fehler."}],()=>weiterK(k))}},
+{n:"Fehlerspeicher",r(m){const k=el(`<div class="card"><h3>Fehlerspeicher auslesen und auswerten</h3>${bild("tester","Diagnosetester",460)}
+ <div class="diag" style="text-align:center">P0302<br>Zylinder 2: Verbrennungsaussetzer erkannt</div></div>`);m.appendChild(k);
+ kette(k,[(c,n)=>einfach(c,"Fehlerspeicher","Was verrät dir der Fehlerspeichereintrag?",[
+  {t:"Nur Zylinder 2 setzt aus. Ursachen, die alle Zylinder gleich treffen, sind damit unwahrscheinlich.",ok:true},{t:"Alle Zylinder setzen aus.",ok:false,e:"Dann würden mehrere Zylinder gespeichert."},{t:"Die Zündspule von Zylinder 2 ist sicher defekt.",ok:false,e:"Der Eintrag nennt nur das Symptom, nicht das defekte Bauteil."}],2,n),
+ (c,n)=>einfach(c,"Fehlerspeicher","Die Motorkontrollleuchte hat <b>geblinkt</b>. Was bedeutet das für die Kundin?",[
+  {t:"Die Aussetzer können den Katalysator schädigen. Die Kundin soll nicht mehr weiterfahren.",ok:true,e:"Unverbranntes Gemisch verbrennt im heißen Katalysator und kann ihn überhitzen."},{t:"Nur ein Hinweis auf den nächsten Service.",ok:false},{t:"Die Leuchte ist defekt.",ok:false}],2,n),
+ (c,n)=>einfach(c,"Fehlerspeicher","Was ist der richtige nächste Schritt?",[
+  {t:"Gezielt die Bauteile von Zylinder 2 prüfen und Ursachen nacheinander ausschließen.",ok:true},{t:"Alle Zündspulen und Zündkerzen auf Verdacht tauschen.",ok:false,e:"Teile ohne Befund zu tauschen kostet die Kundin unnötig Geld."},{t:"Fehlerspeicher löschen und Fahrzeug zurückgeben.",ok:false,e:"Damit ist der Fehler nicht behoben."}],1,n),
+ c=>weiterK(c)])}},
+{n:"Ausschließen",r(m){const k=el(`<div class="card"><h3>Ursachen durch Beobachten und einfache Prüfungen ausschließen</h3>
+ <div class="auftrag"><b>Prüfung A:</b> Die Zündkerzen wurden ausgebaut. Beurteile das Kerzenbild, besonders an Zylinder 2.</div>${bild("kerzen","Zündkerzen Zylinder 1 bis 4",620)}</div>`);m.appendChild(k);
+ kette(k,[(c,n)=>einfach(c,"Ausschließen","Wie beurteilst du das Kerzenbild?",[
+  {t:"Alle Isolatorfüße sind hell bis rehbraun, die Elektroden sind kaum abgebrannt. Die Zündkerzen sind in Ordnung.",ok:true},{t:"Zylinder 2 ist stark verrußt.",ok:false,e:"Schau genau hin: Der Isolatorfuß von Zylinder 2 ist hell."},{t:"Die Elektroden sind abgeschmolzen.",ok:false}],2,n),
+ (c,n)=>{c.appendChild(el(`<div class="auftrag" style="margin-top:16px"><b>Prüfung B:</b> Die Werkstatt hat zusätzlich geprüft:<ul style="margin:6px 0 0 18px;padding:0">
+  <li>Kompressionsdruck: alle vier Zylinder gleichmäßig, kein Zylinder fällt ab.</li><li>Ansaugschläuche: Sichtprüfung ohne Befund, keine Zischgeräusche.</li>
+  <li>Funkenprüfung mit einem isolierten Funkenprüfer: Zylinder 1, 3 und 4 kräftiger Funke, <b>Zylinder 2 kein Funke</b>.</li></ul></div>`));n()},
+ (c,n)=>mehrfach(c,"Ausschließen","Welche Ursachen kannst du jetzt <b>ausschließen</b>?",[
+  {t:"Zündkerze Zylinder 2",ok:true,e:"Das Kerzenbild ist in Ordnung."},{t:"Kompression Zylinder 2 zu niedrig",ok:true,e:"Alle Zylinder sind gleichmäßig."},
+  {t:"Falschluft",ok:true,e:"Die Sichtprüfung ist ohne Befund. Außerdem wären meist mehrere Zylinder betroffen."},
+  {t:"Zündspule Zylinder 2 oder ihr Stromkreis",ok:false,e:"An Zylinder 2 kommt kein Funke an. Hier liegt der Fehler."},
+  {t:"Einspritzventil Zylinder 2 als Hauptursache",ok:true,e:"Ein defektes Einspritzventil würde den fehlenden Funken nicht erklären."}],n),
+ (c,n)=>einfach(c,"Ausschließen","Warum darf man den Funken <b>niemals</b> mit der Hand oder mit einem Schraubendreher prüfen?",[
+  {t:"Die Zündanlage erzeugt Hochspannung. Ein Stromschlag kann zu Schreckreaktionen und Verletzungen führen.",ok:true},{t:"Weil der Funke zu schwach ist, um ihn zu sehen.",ok:false},{t:"Das ist erlaubt, wenn man Handschuhe trägt.",ok:false,e:"Nur geeignete, isolierte Prüfgeräte verwenden."}],2,n),
+ c=>weiterK(c,"Fehler eingekreist ➜")])}},
+{n:"Ursache und Wirkung",r(m){const k=el(`<div class="card"><h3>Ursache-Wirkungs-Kette</h3><div class="auftrag">Bringe die Kette vom Fehler bis zum Kundensymptom in die richtige Reihenfolge.</div><div class="kette"></div><button>Reihenfolge prüfen</button><div class="fb"></div></div>`);m.appendChild(k);
+ const R=["Zündkreis Zylinder 2 gestört: keine Hochspannung","Kein Zündfunke an der Kerze von Zylinder 2","Gemisch in Zylinder 2 verbrennt nicht","Zylinder 2 liefert kein Drehmoment, unverbranntes Gemisch gelangt in den Abgasstrang","Motor ruckelt, Steuergerät erkennt Aussetzer und lässt die Kontrollleuchte blinken"];
+ const G=[3,0,4,2,1].map(i=>R[i]),kt=k.querySelector(".kette");
+ R.forEach((_,i)=>kt.appendChild(el(`<div><b>${i+1}.</b><select><option value="">bitte wählen</option>${G.map(g=>`<option>${g}</option>`).join("")}</select></div>`)));
+ const btn=k.querySelector("button"),fb=k.querySelector(".fb");
+ btn.onclick=()=>{const s=[...kt.querySelectorAll("select")];if(s.some(x=>!x.value)){fb.className="fb nok";fb.textContent="Bitte alle Felder belegen.";return}
+  btn.disabled=true;let r=0;s.forEach((x,i)=>{const ok=x.value===R[i];if(ok)r++;x.style.background=ok?"#e6f4ea":"#fdecec";x.disabled=true});
+  fb.className="fb "+(r>=4?"ok":"nok");fb.innerHTML=`<b>${r} von 5 richtig.</b><ol style="margin:4px 0 0 18px;padding:0">${R.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+  fsPunkte(r,5,"Ursache-Wirkung","Ursache-Wirkungs-Kette");weiterK(k)}}},
+{n:"Leitfrage",r(m){const k=el(`<div class="card"><h3>Fehler eingekreist: Wie geht es weiter?</h3><div class="fall">An Zylinder 2 kommt kein Zündfunke an. Die Ursache liegt im <b>Zündkreis von Zylinder 2</b>. Noch offen: Ist die <b>Zündspule selbst</b> defekt oder fehlt ihre <b>Versorgung, Masse oder Ansteuerung</b>?</div></div>`);m.appendChild(k);
+ kette(k,[(c,n)=>einfach(c,"Leitfrage","Welche Leitfrage passt zu unserem Auftrag?",[
+  {t:"Wie kann eine defekte Zündspule dazu führen, dass der Motor ruckelt und die Kontrollleuchte blinkt?",ok:true},{t:"Wie viel kostet eine neue Zündspule?",ok:false,e:"Die Kosten sind wichtig, aber erst wenn die Ursache feststeht."},{t:"Wie wechselt man Zündkerzen?",ok:false,e:"Die Zündkerzen sind bereits ausgeschlossen."}],2,n),
+ c=>{c.appendChild(el(`<div><h3 style="margin-top:18px">So gehst du weiter vor</h3><ol style="margin:0 0 0 20px;padding:0">
+  <li>Fehlerspeicher auswerten und Zündspule erklären</li><li>Stromlaufplan analysieren und Prüfplan erstellen</li><li>Zündkreis messen und Fehlerursache bestimmen</li><li>Reparatur prüfen und Kundin informieren</li></ol>
+  <div class="auftrag">Weiter geht es auf dem Arbeitsblatt. Als Nächstes: Teil „Animation“.</div></div>`));weiterK(c,"Zur Auswertung ➜")}])}},
+{n:"Auswertung",r(m){const p=FS.max?Math.round(FS.punkte/FS.max*100):0;
+ m.appendChild(el(`<div class="card"><h3>Auswertung</h3><p style="font-size:28px;font-weight:bold;color:#1E5B34;text-align:center">${FS.punkte} / ${FS.max} Punkte (${p} %)</p>
+ <div class="fall">Zwischenergebnis: Zündkerzen, Kompression und Falschluft sind ausgeschlossen. An Zylinder 2 fehlt der Zündfunke. Fehlerspeicher: <b>P0302</b>.</div>
+ <table class="t" style="margin-top:10px"><tr><th>Station</th><th>Aufgabe</th><th>Punkte</th></tr>${FS.prot.map(x=>`<tr><td>${x.st}</td><td>${x.t}</td><td>${x.p} / ${x.m}</td></tr>`).join("")}</table>
+ <button class="sec" onclick="fsNeu()">Neu starten</button></div>`));FS.ok[FS.akt]=true;fsNav()}}];
+function fsNav(){document.getElementById("fsnav").innerHTML=STAT.map((s,i)=>`<span class="${i===FS.akt?"on":FS.ok[i]?"ok":""}">${s.n}</span>`).join("")}
+function fsZeige(i){FS.akt=i;const m=document.getElementById("fsmain");m.innerHTML="";STAT[i].r(m);fsNav();document.getElementById("fsbox").scrollIntoView({behavior:"smooth"})}
+function fsNeu(){FS.punkte=0;FS.max=0;FS.ok={};FS.prot=[];document.getElementById("fspkt").textContent="0 Punkte";fsZeige(0)}
+/* ===== Schritt 1, Teil „Animation“: Zündspule ===== */
+function animBau(){
+ const box=document.getElementById("anim");
+ const prim=[];for(let i=0;i<6;i++){const y=125+i*30;prim.push(`<ellipse cx="335" cy="${y}" rx="26" ry="10" fill="none" stroke="#D06000" stroke-width="6"/>`)}
+ const sek=[];for(let i=0;i<26;i++){const y=118+i*7;sek.push(`<ellipse cx="425" cy="${y}" rx="24" ry="4" fill="none" stroke="#1F5FD0" stroke-width="1.6"/>`)}
+ const feld=[];for(let i=0;i<4;i++){feld.push(`<ellipse cx="380" cy="200" rx="${80+i*28}" ry="${120+i*14}" fill="none" stroke="#5aa0ff" stroke-width="2" stroke-dasharray="6 5"/>`)}
+ box.innerHTML=`
+ <svg id="asvg" viewBox="0 0 760 440" style="width:100%;max-width:900px;background:#fff;border:1px solid #ccc;border-radius:10px">
+  <g id="feld" opacity="0">${feld.join("")}</g>
+  <rect x="360" y="105" width="40" height="190" fill="#8a8a8a"/>
+  ${prim.join("")}${sek.join("")}
+  <!-- Batterie -->
+  <rect x="40" y="60" width="90" height="50" rx="6" fill="#eee" stroke="#333" stroke-width="2"/><text x="85" y="91" text-anchor="middle" font-size="15">12 V</text>
+  <path id="pp" d="M130 85 H335 V115 M335 290 V315 H290" fill="none" stroke="#333" stroke-width="3"/>
+  <path id="pflow" d="M130 85 H335 V315 H290 V385 H200 V400" fill="none" stroke="#D06000" stroke-width="4" stroke-dasharray="4 14" opacity="0"/>
+  <!-- Endstufe -->
+  <rect x="230" y="305" width="80" height="60" rx="6" fill="#fff" stroke="#333" stroke-width="2"/>
+  <line x1="262" y1="320" x2="262" y2="350" stroke="#000" stroke-width="3"/><line x1="245" y1="335" x2="262" y2="335" stroke="#000" stroke-width="3"/>
+  <line x1="262" y1="327" x2="290" y2="315" stroke="#000" stroke-width="2"/><line x1="262" y1="343" x2="290" y2="355" stroke="#000" stroke-width="2"/>
+  <circle id="tled" cx="298" cy="318" r="6" fill="#bbb"/>
+  <path d="M290 355 V385 H200 V400" fill="none" stroke="#333" stroke-width="3"/><line x1="185" y1="400" x2="215" y2="400" stroke="#333" stroke-width="3"/><line x1="191" y1="406" x2="209" y2="406" stroke="#333" stroke-width="3"/>
+  <!-- Steuergerät -->
+  <rect x="30" y="300" width="130" height="60" rx="6" fill="#dfe7ff" stroke="#333" stroke-width="2"/><text x="95" y="326" text-anchor="middle" font-size="13">Motor-</text><text x="95" y="343" text-anchor="middle" font-size="13">steuergerät</text>
+  <line x1="160" y1="335" x2="245" y2="335" stroke="#333" stroke-width="2" stroke-dasharray="5 3"/>
+  <!-- Sekundär -->
+  <path d="M425 112 V60 H600 V140 M425 300 V400 H600 V300" fill="none" stroke="#333" stroke-width="2"/>
+  <polygon points="588,90 612,90 600,108" fill="#000"/><line x1="588" y1="110" x2="612" y2="110" stroke="#000" stroke-width="3"/>
+  <rect x="585" y="140" width="30" height="60" fill="#f0f0f0" stroke="#333" stroke-width="2"/><line x1="600" y1="200" x2="600" y2="232" stroke="#333" stroke-width="4"/>
+  <line x1="600" y1="262" x2="600" y2="300" stroke="#333" stroke-width="4"/>
+  <polyline id="funke" points="600,232 590,240 610,248 592,255 600,262" fill="none" stroke="#ffcc00" stroke-width="5" opacity="0"/>
+  <circle id="glow" cx="600" cy="247" r="22" fill="#fff59a" opacity="0"/>
+  <text x="630" y="252" font-size="14">Zündkerze</text>
+  <!-- Messbalken -->
+  <text x="470" y="340" font-size="13">Strom Primärwicklung</text><rect x="470" y="346" width="250" height="16" fill="#eee" stroke="#999"/><rect id="bi" x="470" y="346" width="0" height="16" fill="#D06000"/>
+  <text x="470" y="384" font-size="13">Spannung Sekundärwicklung</text><rect x="470" y="390" width="250" height="16" fill="#eee" stroke="#999"/><rect id="bu" x="470" y="390" width="0" height="16" fill="#1F5FD0"/>
+  <g id="lab" font-size="14" fill="#0D352C" font-weight="bold">
+   <text x="140" y="140">Primärwicklung</text><line x1="245" y1="145" x2="308" y2="160" stroke="#0D352C"/>
+   <text x="460" y="235">Sekundärwicklung</text><line x1="458" y1="230" x2="448" y2="215" stroke="#0D352C"/>
+   <text x="380" y="316" text-anchor="middle">Eisenkern</text>
+   <text x="270" y="300" text-anchor="middle">Endstufe</text>
+   <text x="618" y="104">Diode</text>
+   <text x="80" y="135" text-anchor="middle" font-weight="normal">Pin 4 (+)</text>
+   <text x="180" y="328" font-weight="normal" font-size="12">Pin 2</text>
+  </g>
+ </svg>
+ <div class="ctrl"><button id="aein">Endstufe einschalten</button><button id="aaus" class="sec">Endstufe abschalten</button><button id="aauto" class="sec">Automatik starten</button>
+  <label><input type="checkbox" id="adef"> Zündspule defekt</label><label id="alabw"><input type="checkbox" id="alab" checked> Beschriftung</label></div>
+ <div class="auftrag" id="atext"></div>`;
+ const T={
+  1:{0:"Die Endstufe ist aus. Es fließt kein Strom. Drücke „Endstufe einschalten“.",1:"Die Endstufe ist eingeschaltet. Strom fließt durch die <b>Primärwicklung</b> (wenige dicke Windungen). Der Strom steigt langsam an. Um den Eisenkern baut sich ein <b>Magnetfeld</b> auf. Darin wird Energie gespeichert.",2:"Die Endstufe hat <b>abgeschaltet</b>. Der Strom ist sofort weg. Das Magnetfeld <b>bricht schnell zusammen</b>. Dadurch wird in der <b>Sekundärwicklung</b> (sehr viele dünne Windungen) eine <b>Hochspannung</b> induziert. Sie springt an der Zündkerze als Funke über.",3:"Die Endstufe hat zu früh abgeschaltet. Das Magnetfeld war noch schwach. Der Funke ist schwach oder fehlt.",4:"Die Zündspule ist defekt. Obwohl der Strom abgeschaltet wird, kommt keine Hochspannung an der Zündkerze an. Kein Funke, der Zylinder setzt aus."},
+  2:{0:"Endstufe aus, kein Strom.",1:"Strom in der Primärwicklung steigt. Magnetfeld baut sich auf.",2:"Abschalten: Magnetfeld bricht zusammen. In der Sekundärwicklung entsteht Hochspannung. Funke!",3:"Zu früh abgeschaltet: Magnetfeld zu schwach, Funke schwach.",4:"Zündspule defekt: keine Hochspannung, kein Funke."},
+  3:{0:"Endstufe aus.",1:"Beobachte Strom und Magnetfeld. Warum steigt der Strom nicht sofort auf den Höchstwert?",2:"Erkläre: Warum entsteht die Hochspannung beim Abschalten und nicht beim Einschalten?",3:"Was passiert, wenn das Steuergerät zu früh abschaltet? Begründe.",4:"Welche Messwerte erwartest du an Pin 4, Pin 3 und Pin 2, wenn nur die Spule selbst defekt ist?"}}[N];
+ let I=0,on=false,auto=false,ph=0,funkeT=0,U=0,tAuto=0,last=performance.now();
+ const $=id=>document.getElementById(id);
+ function setPh(p){ph=p;$("atext").innerHTML=T[p]}
+ $("aein").onclick=()=>{on=true;setPh(1)};
+ $("aaus").onclick=()=>{if(!on)return;on=false;const def=$("adef").checked;U=def?0.03:I;funkeT=def?0:0.35;setPh(def?4:(I<0.5?3:2))};
+ $("aauto").onclick=()=>{auto=!auto;$("aauto").textContent=auto?"Automatik stoppen":"Automatik starten";tAuto=0};
+ $("alab").onchange=()=>{$("lab").style.display=$("alab").checked?"":"none"};
+ if(N===3){$("alab").checked=false;$("lab").style.display="none"}
+ setPh(0);let off=0;
+ function step(t){const dt=Math.min(0.05,(t-last)/1000);last=t;
+  if(auto){tAuto+=dt;const z=tAuto%3.2;if(z<1.8&&!on){on=true;setPh(1)}else if(z>=1.8&&on){$("aaus").onclick()}}
+  if(on)I+=(1-I)*dt/0.45;else I=Math.max(0,I-dt*12);
+  U=Math.max(0,U-dt*2.5);funkeT=Math.max(0,funkeT-dt);
+  $("feld").setAttribute("opacity",(I*0.95).toFixed(2));
+  $("bi").setAttribute("width",(I*250).toFixed(1));$("bu").setAttribute("width",(Math.min(1,U)*250).toFixed(1));
+  const fv=funkeT>0?Math.min(1,funkeT*4)*(U>0.5?1:0.35):0;
+  $("funke").setAttribute("opacity",fv.toFixed(2));$("glow").setAttribute("opacity",(fv*0.6).toFixed(2));
+  $("tled").setAttribute("fill",on?"#2f855a":"#bbb");
+  off-=dt*120*I;$("pflow").setAttribute("stroke-dashoffset",off.toFixed(1));$("pflow").setAttribute("opacity",I>0.03?1:0);
+  requestAnimationFrame(step)}
+ requestAnimationFrame(step)}
+/* ===== Schritt 3, Teil „Simulation“: Messen am Zündkreis ===== */
+/* Alle Werte sind Beispielwerte der Simulation, keine Herstellerangaben. */
+const FAELLE={
+ kaya:{name:"Auftrag Frau Kaya",code:"P0302",T45:{v:12.4,m3:0.2,m1:0.2,st:0.3},T44:{v:12.4,m3:0.2,m1:0.2,st:0.3},loes:"spule"},
+ u1:{name:"Übungsfall A",code:"P0302",T45:{v:12.4,m3:0.2,m1:0.2,st:Infinity},T44:{v:12.4,m3:0.2,m1:0.2,st:0.3},loes:"steuer"},
+ u2:{name:"Übungsfall B",code:"P0302",T45:{v:12.4,m3:18,m1:0.2,st:0.3},T44:{v:12.4,m3:0.2,m1:0.2,st:0.3},loes:"masse"},
+ u3:{name:"Übungsfall C",code:"P0302",T45:{v:0,m3:0.2,m1:0.2,st:0.3},T44:{v:12.4,m3:0.2,m1:0.2,st:0.3},loes:"plus"}};
+const DIAG=[["plus","Versorgungsleitung zu Pin 4 unterbrochen"],["masse","Masseverbindung an Pin 3 schlecht (Übergangswiderstand)"],["steuer","Steuerleitung von Pin 2 zum Steuergerät unterbrochen"],["spule","Zündspule selbst defekt (Nachweis durch Quertausch)"],["sb14","Sicherung SB14 defekt"]];
+const MESS=[["v","1 Versorgung: Pin 4 gegen Masse"],["m3","2 Masse: Pin 3 gegen Masse"],["m1","3 Masse: Pin 1 gegen Masse"],["st","4 Steuerleitung: Pin 2 bis Steuergerät"]];
+let SIM={fall:"kaya",prot:{}};
+function simBau(){
+ const b=document.getElementById("sim");
+ b.innerHTML=`<div class="card"><h3>Messen am Zündkreis</h3>
+ <div class="ctrl"><b>Fall:</b><select id="sfall" style="font-size:16px;padding:8px;border-radius:8px">${Object.entries(FAELLE).filter(([k])=>N>1||k!=="u3"||true).map(([k,f])=>`<option value="${k}">${f.name}</option>`).join("")}</select>
+  <span class="diag" id="scode" style="margin:0;padding:6px 10px;font-size:14px"></span></div>
+ <div class="ctrl"><b>Zündspule:</b><label><input type="radio" name="ssp" value="T45" checked> T45 (Zylinder 2)</label><label><input type="radio" name="ssp" value="T44"> T44 (Zylinder 1, Vergleich)</label></div>
+ <div class="ctrl"><b>Messung:</b><select id="smess" style="font-size:16px;padding:8px;border-radius:8px">${MESS.map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></div>
+ <div class="ctrl"><label><input type="checkbox" id="szuend"> Zündung ein</label><label><input type="checkbox" id="sst" checked> Stecker Zündspule ab</label><label><input type="checkbox" id="sstg"> Stecker Steuergerät A11 ab</label>
+  <b>Multimeter:</b><label><input type="radio" name="smod" value="V" checked> V (Gleichspannung)</label><label><input type="radio" name="smod" value="O"> Ω</label></div>
+ <div class="ctrl"><div class="mm" id="sanz">---</div><button id="sbtn">Messen</button><button class="sec" id="sprot">Wert ins Protokoll</button></div>
+ <div id="swarn"></div>
+ <table class="t" id="stab"></table>
+ <p class="note">Alle Werte sind Beispielwerte der Simulation. Herstellersollwerte liegen nicht vor. Vergleiche T45 mit T44.</p>
+ <div id="sdiag"></div></div>`;
+ const $=id=>document.getElementById(id),val=n=>document.querySelector(`input[name="${n}"]:checked`).value;
+ let akt=null;
+ function fmt(x,m){if(x===Infinity)return"OL";return m==="V"?x.toFixed(1).replace(".",",")+" V":x.toFixed(1).replace(".",",")+" Ω"}
+ function tab(){const f=FAELLE[SIM.fall],p=SIM.prot[SIM.fall]||{};
+  $("stab").innerHTML=`<tr><th>Messung</th><th>Istwert T45</th><th>Istwert T44</th>${N<3?"<th>Vergleichswert</th>":""}</tr>`+MESS.map(([k,t])=>`<tr><td>${t}</td><td>${p["T45"+k]||""}</td><td>${p["T44"+k]||""}</td>${N<3?`<td>${k==="v"?"über 10,5 V, wie T44":"nahe 0 Ω, wie T44"}</td>`:""}</tr>`).join("");
+  $("scode").textContent="Fehlerspeicher: "+f.code}
+ function warn(t){$("swarn").innerHTML=t?`<div class="warn">${t}</div>`:""}
+ $("sbtn").onclick=()=>{const f=FAELLE[SIM.fall],sp=val("ssp"),m=$("smess").value,mod=val("smod"),z=$("szuend").checked,st=$("sst").checked,stg=$("sstg").checked;akt=null;warn("");
+  const w=f[sp][m];
+  if(m==="v"){
+   if(mod!=="V"){$("sanz").textContent="Err";warn("Spannung misst du im Bereich V.");return}
+   if(!z){$("sanz").textContent="0,0 V";warn(N<3?"Zündung aus: Die Versorgung kommt erst bei Zündung ein (über das Hauptrelais K04).":"");return}
+   $("sanz").textContent=fmt(w,"V");akt=fmt(w,"V")}
+  else{
+   if(mod!=="O"){$("sanz").textContent="0,0 V";warn(N<3?"Für einen Widerstand stellst du das Multimeter auf Ω.":"Messbereich prüfen.");return}
+   if(z){$("sanz").textContent="Err";warn("<b>Stopp!</b> Widerstand nie unter Spannung messen. Zündung aus!");return}
+   if(!st){$("sanz").textContent="?";warn("Stecker der Zündspule abziehen. Sonst misst du über die Spule mit.");return}
+   if(m==="st"&&!stg){$("sanz").textContent="?";warn("Für die Steuerleitung auch den Stecker am Steuergerät A11 abziehen (Pin "+(sp==="T45"?"B52":"B53")+").");return}
+   $("sanz").textContent=fmt(w,"O");akt=fmt(w,"O")}};
+ $("sprot").onclick=()=>{if(!akt){warn("Erst gültig messen.");return}const p=SIM.prot[SIM.fall]=SIM.prot[SIM.fall]||{};p[val("ssp")+$("smess").value]=akt;tab();
+  if(Object.keys(p).length>=8)diagBau()};
+ $("sfall").onchange=()=>{SIM.fall=$("sfall").value;$("sanz").textContent="---";warn("");$("sdiag").innerHTML="";tab();if(Object.keys(SIM.prot[SIM.fall]||{}).length>=8)diagBau()};
+ document.querySelectorAll('input[name="ssp"]').forEach(r=>r.onchange=()=>{$("smess").options[3].text="4 Steuerleitung: Pin 2 bis Steuergerät "+(val("ssp")==="T45"?"B52":"B53")});
+ function diagBau(){const f=FAELLE[SIM.fall],d=$("sdiag");d.innerHTML="";
+  einfach(d,null,"Protokoll vollständig. Welche Fehlerursache liegt vor?",DIAG.map(([k,t])=>({t,ok:k===f.loes,e:k==="sb14"?"SB14 versorgt alle vier Spulen. Dann wäre auch T44 ohne Spannung.":""})),0,ok=>{if(ok&&SIM.fall==="kaya")d.appendChild(el(`<div class="auftrag">Trage deine Werte in Arbeitsauftrag 5 ein. Weiter mit Arbeitsauftrag 6.</div>`))})}
+ if(N===1)$("sdiag").insertAdjacentHTML("beforebegin",`<div class="note">Tipp: Miss jede Messung an T45 und an T44. Nach 8 Werten im Protokoll kommt die Auswertung.</div>`);
+ tab()}
+
+/* ===== Schritt 3, Teil „Zusatzaufgaben“: Oszilloskop ===== */
+function oszBau(){
+ const b=document.getElementById("osz");
+ b.innerHTML=`<div class="card"><h3>Zusatzaufgabe: Steuersignal an Pin 2</h3>
+ <div class="auftrag">Das Oszilloskop zeigt das Steuersignal vom Motorsteuergerät an Pin 2 (Beispielbild, keine Herstellerwerte). Solange das Signal „oben“ ist, leitet die Endstufe und Strom fließt durch die Primärwicklung.</div>
+ <svg viewBox="0 0 700 260" style="width:100%;max-width:760px;background:#0f1a14;border-radius:10px">
+  ${[...Array(11)].map((_,i)=>`<line x1="${40+i*62}" y1="20" x2="${40+i*62}" y2="220" stroke="#264d36"/>`).join("")}
+  ${[...Array(6)].map((_,i)=>`<line x1="40" y1="${20+i*40}" x2="660" y2="${20+i*40}" stroke="#264d36"/>`).join("")}
+  <polyline points="40,200 140,200 140,100 260,100 260,200 400,200 400,100 520,100 520,200 660,200" fill="none" stroke="#7CFC8A" stroke-width="3"/>
+  <text x="200" y="90" fill="#cfe" font-size="13" text-anchor="middle">Endstufe leitet</text>
+  <g font-size="15" font-weight="bold">
+   <g class="oz" data-i="0" style="cursor:pointer"><circle cx="140" cy="150" r="16" fill="#1E5B34" stroke="#fff"/><text x="140" y="155" fill="#fff" text-anchor="middle">A</text></g>
+   <g class="oz" data-i="1" style="cursor:pointer"><circle cx="200" cy="130" r="16" fill="#1E5B34" stroke="#fff"/><text x="200" y="135" fill="#fff" text-anchor="middle">B</text></g>
+   <g class="oz" data-i="2" style="cursor:pointer"><circle cx="260" cy="150" r="16" fill="#1E5B34" stroke="#fff"/><text x="260" y="155" fill="#fff" text-anchor="middle">C</text></g></g>
+  <text x="650" y="245" fill="#cfe" font-size="12" text-anchor="end">Zeit</text><text x="10" y="15" fill="#cfe" font-size="12">Spannung</text>
+ </svg><div id="ozq"></div></div>`;
+ einfach(document.getElementById("ozq"),null,"An welcher Stelle (A, B oder C) entsteht der Zündfunke? Tippe die Antwort an.",[
+  {t:"A: Das Signal steigt an. Die Endstufe schaltet ein.",ok:false,e:"Beim Einschalten baut sich das Magnetfeld erst auf."},
+  {t:"B: Während die Endstufe leitet.",ok:false,e:"Jetzt wird Energie im Magnetfeld gespeichert."},
+  {t:"C: Das Signal fällt ab. Die Endstufe schaltet ab.",ok:true,e:"Der Strom wird unterbrochen, das Magnetfeld bricht zusammen. In der Sekundärwicklung entsteht die Hochspannung."}],0);
+ if(N>1)einfach(document.getElementById("ozq"),null,"Was passiert, wenn die Zeit zwischen A und C sehr kurz ist?",[
+  {t:"Der Strom kann nicht ansteigen. Das Magnetfeld ist schwach, der Funke auch.",ok:true,e:"Probiere es in der Animation aus: früh abschalten."},
+  {t:"Der Funke wird stärker.",ok:false},{t:"Es ändert sich nichts.",ok:false}],0);
+ if(N===3)einfach(document.getElementById("ozq"),null,"Bei T45 sieht das Signal an Pin 2 genauso aus wie bei T44. Was folgt daraus?",[
+  {t:"Steuergerät und Steuerleitung arbeiten. Der Fehler liegt in der Zündspule selbst.",ok:true},{t:"Das Steuergerät ist defekt.",ok:false},{t:"Die Sicherung SB14 ist defekt.",ok:false}],0)}
+/* ===== Schritt 4, Teil „Simulation“: Quertausch ===== */
+function qtBau(){
+ const b=document.getElementById("qt");
+ let pos=["T44","T45","T46","T47"],sel=null,neu=false,gelesen=false;
+ b.innerHTML=`<div class="card"><h3>Quertausch und Kontrolle</h3>
+ <div class="auftrag">Tippe zwei Zylinder an, um ihre Zündspulen zu tauschen. Dann lösche den Fehlerspeicher, lass den Motor laufen und lies den Fehlerspeicher erneut.</div>
+ <div id="qslots" style="text-align:center"></div>
+ <div class="ctrl"><button id="qrun">Fehlerspeicher löschen, Motor laufen lassen, Fehlerspeicher lesen</button><button class="sec" id="qreset">Zurücksetzen</button></div>
+ <div class="diag" id="qdiag">Fehlerspeicher: P0302 Zylinder 2, Verbrennungsaussetzer</div><div id="qfrag"></div></div>`;
+ const $=id=>document.getElementById(id);
+ function draw(){ $("qslots").innerHTML=pos.map((s,i)=>`<div class="slot ${sel===i?"sel":""}" data-i="${i}">Zylinder ${i+1}<div class="sp">${s==="NEU"?"neu":s}</div></div>`).join("");
+  $("qslots").querySelectorAll(".slot").forEach(d=>d.onclick=()=>{const i=+d.dataset.i;if(sel===null){sel=i}else{if(sel!==i){[pos[sel],pos[i]]=[pos[i],pos[sel]]}sel=null}draw()})}
+ $("qrun").onclick=()=>{const i=pos.indexOf("T45");
+  if(i<0){$("qdiag").innerHTML="Fehlerspeicher: kein Eintrag<br>Motor läuft ruhig, Kontrollleuchte aus.";if(!neu){neu=true;$("qfrag").innerHTML="";einfach($("qfrag"),null,"Was trägst du in die Kontrolltabelle (Arbeitsauftrag 7) ein?",[
+   {t:"Fehlerspeicher ohne Eintrag, Motor läuft ruhig, Kontrollleuchte aus.",ok:true},{t:"P0302 bleibt, aber das ist normal.",ok:false},{t:"Keine Kontrolle nötig.",ok:false,e:"Die Kontrolle gehört zu jeder Reparatur."}],0)}return}
+  $("qdiag").innerHTML=`Fehlerspeicher: P030${i+1} Zylinder ${i+1}, Verbrennungsaussetzer`;
+  if(i!==1&&!gelesen){gelesen=true;$("qfrag").innerHTML="";einfach($("qfrag"),null,"Der Fehler ist mit der Zündspule T45 gewandert. Was folgt daraus?",[
+   {t:"T45 ist defekt. Eine neue Zündspule wird eingebaut.",ok:true,e:"Tippe jetzt auf „Neue Zündspule einbauen“."},{t:"Das Steuergerät ist defekt.",ok:false,e:"Dann wäre der Fehler an Zylinder 2 geblieben."},{t:"Die Zündkerze ist defekt.",ok:false,e:"Die Kerzen wurden nicht getauscht."}],0,ok=>{
+    const k=el(`<button>Neue Zündspule für T45 einbauen</button>`);k.onclick=()=>{pos[pos.indexOf("T45")]="NEU";draw();$("qdiag").textContent="Neue Zündspule eingebaut. Jetzt kontrollieren.";};$("qfrag").appendChild(k)})}};
+ $("qreset").onclick=()=>{pos=["T44","T45","T46","T47"];sel=null;neu=false;gelesen=false;$("qfrag").innerHTML="";$("qdiag").textContent="Fehlerspeicher: P0302 Zylinder 2, Verbrennungsaussetzer";draw()};
+ draw()}
+/* ===== Schritt 4, Teil „Quiz“ ===== */
+const QUIZ=[
+ ["Wodurch entsteht in der Zündspule die Hochspannung?",["Durch Induktion, wenn das Magnetfeld beim Abschalten zusammenbricht.",1],["Durch einen Kondensator, der langsam geladen wird.",0],["Durch den Generator.",0]],
+ ["Welche Wicklung hat sehr viele Windungen?",["Die Sekundärwicklung.",1],["Die Primärwicklung.",0],["Beide gleich viele.",0]],
+ ["Welche Aufgabe hat die Endstufe in der Stabzündspule?",["Sie schaltet den Strom durch die Primärwicklung ein und aus.",1],["Sie erzeugt die Hochspannung allein.",0],["Sie misst die Temperatur.",0]],
+ ["Der Fehlerspeicher meldet P0302. Was bedeutet das?",["Zylinder 2 hat Verbrennungsaussetzer.",1],["Die Zündspule 2 ist sicher defekt.",0],["Alle Zylinder haben Aussetzer.",0]],
+ ["Warum ist die Sicherung SB14 nicht die Ursache für Aussetzer nur an Zylinder 2?",["Sie versorgt alle vier Zündspulen. Dann hätten alle Zylinder Aussetzer.",1],["Sie hat 20 A und brennt nie durch.",0],["Sie gehört nicht zum Zündkreis.",0]],
+ ["Wie misst du den Widerstand der Masseleitung?",["Zündung aus, Stecker ab, Multimeter auf Ω.",1],["Zündung ein, Stecker drauf, Multimeter auf Ω.",0],["Mit dem Finger am Stecker.",0]],
+ ["Alle Werte an T45 sind wie an T44. Was ist der nächste Schritt?",["Quertausch mit einer intakten Zündspule.",1],["Alle Zündspulen tauschen.",0],["Das Steuergerät tauschen.",0]],
+ ["Nach dem Tausch von T45 an Zylinder 3 meldet der Fehlerspeicher P0303. Was bedeutet das?",["Die Zündspule T45 ist defekt.",1],["Zylinder 3 hat einen eigenen Fehler.",0],["Der Quertausch war falsch.",0]],
+ ["Warum darfst du bei laufendem Motor nicht an Zündspule oder Zündkerze fassen?",["Es entsteht Hochspannung bis etwa 45 kV. Lebensgefahr!",1],["Weil die Teile schmutzig sind.",0],["Das ist erlaubt.",0]]];
+const QUIZ3=[["Was passiert, wenn das Steuergerät die Endstufe zu früh abschaltet?",["Der Primärstrom ist noch klein, der Funke wird schwach.",1],["Der Funke wird stärker.",0],["Nichts.",0]],
+ ["Warum blinkt die Motorkontrollleuchte bei starken Aussetzern?",["Unverbrannter Kraftstoff kann den Katalysator überhitzen und zerstören.",1],["Weil die Batterie leer ist.",0],["Weil der Service fällig ist.",0]]];
+function quizBau(){const b=document.getElementById("quiz");b.innerHTML=`<div class="card"><h3>Quiz: Zündspule prüfen</h3><p class="pkt" id="qp">0 Punkte</p><div id="qq"></div></div>`;
+ let p=0;const L=N===3?QUIZ.concat(QUIZ3):QUIZ;
+ L.forEach((q,i)=>{const opts=q.slice(1).map(([t,ok])=>({t,ok:!!ok}));for(let j=opts.length-1;j>0;j--){const r=(i*7+j*3)%(j+1);[opts[j],opts[r]]=[opts[r],opts[j]]}
+  einfach(document.getElementById("qq"),null,(i+1)+". "+q[0],opts,0,ok=>{if(ok)p++;document.getElementById("qp").textContent=p+" von "+L.length})})}
+
+
+const $$=s=>[...document.querySelectorAll(s)];
+$$("nav.kn button").forEach(b=>b.onclick=()=>{$$("nav.kn button").forEach(x=>x.classList.toggle("on",x==b));$$("section").forEach(s=>s.style.display=s.dataset.k==b.dataset.k?"":"none");scrollTo(0,0)});
+$$(".subs button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;$$('.subs button[data-k="'+k+'"]').forEach(x=>x.classList.toggle("on",x==b));$$('.pane[data-k="'+k+'"]').forEach(p=>p.style.display=p.dataset.i==b.dataset.i?"":"none")});
+function zz(f){document.getElementById("zkimg").style.width=(f*100)+"%"}
+window.zz=zz;
+let fsStart=true;const _fz=fsZeige;fsZeige=function(i){_fz(i)};
+FS.akt=0;(function(){const m=document.getElementById("fsmain");STAT[0].r(m);fsNav()})();
+animBau();simBau();oszBau();qtBau();quizBau();
+const mm=location.hash.match(/s(\d)/);if(mm)document.querySelector('nav.kn button[data-k="'+mm[1]+'"]').click();
+
+</script></body></html>
