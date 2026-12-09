@@ -82,10 +82,28 @@
         enterVRButton.disabled = !event.detail.supported;
       }, false);
 
+      // Ersatz-Einstellungen, falls Unity die WebXR-Einstellungen nicht übergibt
+      function webxrStandard() {
+        var w = unityInstance && unityInstance.Module && unityInstance.Module.WebXR;
+        if (w && !w.Settings) {
+          w.Settings = {
+            VRRequiredReferenceSpace: ["local-floor"],
+            VROptionalFeatures: ["bounded-floor", "hand-tracking"],
+            ARRequiredReferenceSpace: ["local-floor"],
+            AROptionalFeatures: ["hit-test", "hand-tracking"],
+            UseFramebufferScaleFactor: false,
+            FramebufferScaleFactor: 1.0,
+            UseNativeResolution: false
+          };
+        }
+      }
+
       enterARButton.addEventListener('click', function (event) {
+        webxrStandard();
         unityInstance.Module.WebXR.toggleAR();
       }, false);
       enterVRButton.addEventListener('click', function (event) {
+        webxrStandard();
         unityInstance.Module.WebXR.toggleVR();
       }, false);
     </script>
