@@ -421,7 +421,8 @@ void main()
       }
     
       XRManager.prototype.onRequestARSession = function () {
-        if (!this.isARSupported) return;
+        if (this.gameModule && this.gameModule.WebXR && !this.gameModule.WebXR.Settings) { this.gameModule.WebXR.Settings = (typeof Module !== "undefined" && Module.WebXR && Module.WebXR.Settings) || {VRRequiredReferenceSpace:["local-floor"],VROptionalFeatures:["bounded-floor","hand-tracking"],ARRequiredReferenceSpace:["local-floor"],AROptionalFeatures:["hit-test","hand-tracking"],UseFramebufferScaleFactor:false,FramebufferScaleFactor:1.0,UseNativeResolution:false}; }
+                if (!this.isARSupported) return;
         if (this.BrowserObject.pauseAsyncCallbacks) {
           this.BrowserObject.pauseAsyncCallbacks();
         }
@@ -451,7 +452,8 @@ void main()
       }
     
       XRManager.prototype.onRequestVRSession = function () {
-        if (!this.isVRSupported) return;
+        if (this.gameModule && this.gameModule.WebXR && !this.gameModule.WebXR.Settings) { this.gameModule.WebXR.Settings = (typeof Module !== "undefined" && Module.WebXR && Module.WebXR.Settings) || {VRRequiredReferenceSpace:["local-floor"],VROptionalFeatures:["bounded-floor","hand-tracking"],ARRequiredReferenceSpace:["local-floor"],AROptionalFeatures:["hit-test","hand-tracking"],UseFramebufferScaleFactor:false,FramebufferScaleFactor:1.0,UseNativeResolution:false}; }
+                if (!this.isVRSupported) return;
         if (this.BrowserObject.pauseAsyncCallbacks) {
           this.BrowserObject.pauseAsyncCallbacks();
         }
@@ -1000,7 +1002,8 @@ void main()
       }
     
       XRManager.prototype.onSessionStarted = function (session) {
-        var webXRSettings = this.gameModule.WebXR.Settings;
+        if (this.gameModule && this.gameModule.WebXR && !this.gameModule.WebXR.Settings) { this.gameModule.WebXR.Settings = (typeof Module !== "undefined" && Module.WebXR && Module.WebXR.Settings) || {VRRequiredReferenceSpace:["local-floor"],VROptionalFeatures:["bounded-floor","hand-tracking"],ARRequiredReferenceSpace:["local-floor"],AROptionalFeatures:["hit-test","hand-tracking"],UseFramebufferScaleFactor:false,FramebufferScaleFactor:1.0,UseNativeResolution:false}; }
+                var webXRSettings = this.gameModule.WebXR.Settings;
         var glLayerOptions = {
           alpha: true,
           antialias: true,
