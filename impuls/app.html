@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impuls: Lernanwendung</title>
+<style>
+:root{--g:#0D352C;--g2:#1E5B34;--g3:#8EC795;--hg:#E8F0EA;--rot:#C0392B;--blau:#1F5FA8}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 Arial,Helvetica,sans-serif;background:#f3f6f4;color:#1a1a1a}
+header{background:var(--g);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:18px;flex:1}
+header a{color:#fff;background:var(--g2);border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:2px solid var(--g3);position:sticky;top:0;z-index:4}
+nav button{flex:0 0 auto;border:2px solid var(--g2);background:#fff;color:var(--g2);border-radius:22px;padding:8px 14px;font:bold 15px Arial;min-height:44px;cursor:pointer}
+nav button.akt{background:var(--g2);color:#fff}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:#fff;border:2px solid var(--g3);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+h2{margin:0 0 4px;color:var(--g2);font-size:22px}
+.sub{color:#555;margin:0 0 6px}
+h3{margin:0 0 8px;font-size:18px;color:var(--g)}
+.tipp{display:block;width:100%;text-align:left;border:2px solid var(--g2);background:var(--hg);border-radius:12px;padding:10px 14px;margin:8px 0;font:bold 16px Arial;color:var(--g2);min-height:44px;cursor:pointer}
+.tipptext{display:none;padding:4px 14px 10px;border-left:4px solid var(--g2);margin:-4px 0 8px 6px}
+.tipptext.offen{display:block}
+.exp{background:#FFF7E0;border-color:#E8B100}
+.wort dt{font-weight:bold;color:var(--g2);margin-top:6px}.wort dd{margin:0 0 4px 0}
+ol,ul{padding-left:22px;margin:6px 0}
+.anim{position:relative}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #ccc;touch-action:manipulation}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ctrl button{border:none;background:var(--g2);color:#fff;border-radius:10px;padding:10px 14px;font:bold 15px Arial;min-height:44px;min-width:44px;cursor:pointer}
+.ctrl button.aus{background:#888}
+.reg{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.reg label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}
+.reg input[type=range]{flex:1;min-width:140px;height:32px;accent-color:var(--g2)}
+.reg select{font:16px Arial;padding:8px;border-radius:8px;border:2px solid var(--g3);min-height:44px}
+.hinweis{font-size:15px;color:#555;margin-top:8px}
+.sperre{background:var(--hg);border:2px dashed var(--g2);border-radius:12px;padding:12px;text-align:center}
+.sperre button{border:none;background:var(--g2);color:#fff;border-radius:10px;padding:12px 18px;font:bold 16px Arial;min-height:44px;cursor:pointer;margin-top:8px}
+.q{margin-bottom:12px}
+.q .opt{display:block;width:100%;text-align:left;border:2px solid #bbb;background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:16px Arial;min-height:44px;cursor:pointer}
+.q .opt.richtig{border-color:#2E8B57;background:#E5F5EA}
+.q .opt.falsch{border-color:var(--rot);background:#FBE9E7}
+.q .erkl{display:none;padding:8px 12px;background:var(--hg);border-radius:10px;margin-top:6px}
+.q .erkl.offen{display:block}
+.punkte{font-weight:bold;font-size:19px;color:var(--g2)}
+.werte{font-size:16px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.werte div{background:#f6f6f6;border-radius:8px;padding:6px 8px}.werte .ges{grid-column:1/3;background:var(--hg);font-weight:bold;color:var(--g2)}
+.ergebnis{border-left:5px solid var(--g2);padding-left:10px}
+</style></head><body>
+<header><h1>Impuls: Autoscooter-Crash</h1><a id="nivlink" href="index.html">Niveau ?</a></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+"use strict";
+const N = Math.min(3, Math.max(1, parseInt(new URLSearchParams(location.search).get("n")) || 2));
+document.getElementById("nivlink").textContent = "Niveau " + N + " ändern";
+const fmt = (x, d = 2) => (Math.abs(x) < 0.005 ? 0 : x).toFixed(d).replace(".", ",").replace("-", "−");
+
+/* ---------- Inhalte ---------- */
+const WORT = `<dl class="wort">
+<dt>Masse m</dt><dd>Wie schwer und wie träge ein Körper ist. Einheit kg.</dd>
+<dt>Geschwindigkeit v</dt><dd>Strecke durch Zeit: v = s / t. Einheit m/s. Von km/h nach m/s: durch 3,6 teilen.</dd>
+<dt>Stoß</dt><dd>Zwei Körper treffen aufeinander und ändern dabei ihre Bewegung.</dd>
+<dt>Richtung und Vorzeichen</dt><dd>Wir legen fest: nach rechts ist plus (+), nach links ist minus (−).</dd>
+<dt>abgeschlossenes System</dt><dd>Nichts von außen wirkt auf die Körper ein. Die Reibung ist so klein, dass man sie weglassen kann.</dd>
+</dl>`;
+
+const TEILE = [
+ {id:"a1", name:"Arbeitsauftrag 1", titel:"Bewegung weitergeben", station:"Station 1: Murmelreihe",
+  auftrag:"Bearbeite Arbeitsauftrag 1 auf dem Arbeitsblatt. Hier findest du Hilfen.",
+  lese:"Beobachten heißt: genau beschreiben, was du siehst. Du erklärst noch nicht, warum es passiert.",
+  tipps:["Achte nur auf die erste und die letzte Murmel. Was macht jede von ihnen direkt nach dem Stoß?",
+         "Schreibe zwei Sätze: „Die anrollende Murmel …“ und „Die letzte Murmel der Reihe …“.",
+         "Satzanfänge: Die anrollende Murmel bleibt … Die letzte Murmel rollt … weg. Die Murmeln in der Mitte …"],
+  experte:"Lasst die große Murmel gegen die Reihe aus kleinen Murmeln rollen. Wie viele kleine Murmeln rollen weg, und wie schnell? Notiert eine Vermutung, warum das so ist. In Kapitel 2 könnt ihr sie prüfen."},
+ {id:"a2", name:"Arbeitsauftrag 2", titel:"Masse und Tempo vergleichen", station:"Station 2: Mäppchen-Stoß",
+  auftrag:"Bearbeite Arbeitsauftrag 2 auf dem Arbeitsblatt. Hier findest du Hilfen.",
+  lese:"Je höher der Ball auf der Rampe startet, desto schneller ist er unten. Die Starthöhe steht also für die Geschwindigkeit.",
+  tipps:["Ändere immer nur eine Sache: entweder den Ball oder die Starthöhe.",
+         "Vergleiche die Zeilen paarweise. Erst: gleicher Ball, andere Höhe. Dann: gleiche Höhe, anderer Ball.",
+         "Satzanfang für c): Das Mäppchen rutscht weiter, wenn der Ball … ist und wenn er … ist. Die Wucht hängt also von … und von … ab."],
+  experte:"Nach dem Merksatz: Ein Tennisball hat 58 g, ein Tischtennisball 2,7 g. Wie schnell müsste der Tischtennisball sein, damit er denselben Impuls hat wie ein Tennisball mit 1 m/s?"},
+ {id:"a3", name:"Arbeitsauftrag 3", titel:"Den Crash messen", station:"Station 3: Rollbrett-Crash",
+  auftrag:"Bearbeite Arbeitsauftrag 3 auf dem Arbeitsblatt. Hier stehen die Messanleitung und Hilfen. Die Animation öffnest du erst nach eurer Messung.",
+  info:`<h3>Messanleitung</h3><ol>
+<li>Wiegt Rollbrett A mit Schultasche und Rollbrett B einzeln auf der Küchenwaage.</li>
+<li>Auf dem Boden sind zwei Strecken mit Kreppband markiert: Strecke 1 (1 m) und direkt dahinter Strecke 2 (1 m). B steht am Anfang von Strecke 2.</li>
+<li>Eine Person schiebt A an und lässt es vor Strecke 1 los. Nicht nachschieben!</li>
+<li>Person 1 stoppt die Zeit für Strecke 1 (A allein). Person 2 stoppt die Zeit für Strecke 2 (A und B zusammen).</li>
+<li>Macht drei Durchgänge und nehmt den Mittelwert.</li>
+<li>Berechnet v = s / t und dann m · v.</li></ol>`,
+  tipps:["Rechne für jede Zeile der Tabelle m · v aus. Vergleiche dann den Wert vor und nach dem Stoß.",
+         "Vor dem Stoß bewegt sich nur A, der Impuls von B ist 0. Nach dem Stoß fahren A und B zusammen: Rechne mit der Masse m_A + m_B.",
+         "Beispiel mit anderen Zahlen: A hat 3,0 kg und 1,0 m/s, also 3,0 kg·m/s. Danach fahren 5,0 kg mit 0,58 m/s, also 2,9 kg·m/s. Der Wert bleibt fast gleich."],
+  experte:"Stellt in der Animation „abprallen“ ein. Bleibt der Gesamtimpuls auch dann gleich? Vergleicht mit euren Messwerten: Warum ist euer Wert nach dem Stoß etwas kleiner?",
+  anim:"rollbrett"},
+ {id:"a4", name:"Arbeitsauftrag 4", titel:"Abstoßen", station:"Station 4: Bürostühle",
+  auftrag:"Bearbeite Arbeitsauftrag 4 auf dem Arbeitsblatt. Hier findest du Hilfen. Die Animation öffnest du erst nach dem Versuch.",
+  lese:"Sicherheit: Nur abstoßen, nicht ziehen. Füße erst nach dem Abstoßen anheben. Hinter jedem Stuhl ist Platz.",
+  tipps:["Vor dem Abstoßen bewegt sich niemand. Wie groß ist dann m · v für beide Stühle zusammen?",
+         "Nach rechts zählt plus, nach links minus. Nach dem Abstoßen muss die Summe der Impulse wieder 0 sein.",
+         "Für d): 0 = 90 kg · v₁ + 60 kg · 1,2 m/s. Stelle nach v₁ um. Das Minus zeigt die Richtung."],
+  experte:"Warum rollen die Stühle trotzdem nicht ewig weiter? Was bedeutet das für die Idee des abgeschlossenen Systems?",
+  anim:"stuehle"},
+ {id:"z1", name:"Zusatzaufgabe 1", titel:"Ballon-Rakete", station:"Station 5 (Wahl): Ballon-Rakete",
+  auftrag:"Bearbeite Zusatzaufgabe 1 auf dem Arbeitsblatt. Hier findest du Hilfen.",
+  tipps:["Die Luft im Ballon hat auch eine Masse.",
+         "Vorher ruhen Ballon und Luft: Der Gesamtimpuls ist 0. Die Luft strömt nach hinten aus …",
+         "Satzanfang: Die Luft bekommt einen Impuls nach hinten. Deshalb bekommt der Ballon … Eine Rakete braucht also keine Luft draußen, weil …"],
+  experte:"Klebt zwei Ballons an den Strohhalm. Was ändert sich? Erklärt mit dem Impuls."},
+ {id:"a5", name:"Arbeitsauftrag 5", titel:"Crash an der Ampel", station:"Vorhersagen",
+  auftrag:"Bearbeite Arbeitsauftrag 5 auf dem Arbeitsblatt. Mach erst deine Vorhersage, dann die Rechnung. Danach kannst du mit der Animation prüfen.",
+  tipps:["Rechne zuerst 18 km/h in m/s um: Teile durch 3,6.",
+         "Vorher hat nur das fahrende Auto einen Impuls. Nachher bewegen sich beide zusammen: m = 1000 kg + 2000 kg.",
+         "p = 2000 kg · 5 m/s = 10 000 kg·m/s. Teile diesen Impuls durch die Gesamtmasse."],
+  experte:"Ab welcher Geschwindigkeit des SUV ist der Kleinwagen nach dem Crash schneller als 30 km/h?",
+  anim:"ampel"},
+ {id:"a6", name:"Arbeitsauftrag 6", titel:"Vorhersage-Quiz", station:"Vorhersagen", quiz:true,
+  auftrag:"Sage zuerst vorher, was passiert. Tippe dann auf deine Antwort. Notiere am Ende deine Punktzahl auf dem Arbeitsblatt."},
+ {id:"a7", name:"Arbeitsauftrag 7", titel:"Leitfrage beantworten", station:"Wer fliegt beim Autoscooter-Crash wie weit, und warum?",
+  auftrag:"Bearbeite Arbeitsauftrag 7 auf dem Arbeitsblatt. Die Animation zeigt dir den Autoscooter-Crash mit leichten und schweren Fahrern.",
+  tipps:["Schau dir die Animation an. Vergleiche: Ein schwerer Scooter rammt einen leichten, dann umgekehrt.",
+         "Bausteine: Impuls wird übertragen. Der Gesamtimpuls bleibt gleich. Beide bekommen gleich große Impulsänderungen. Kleinere Masse heißt größere Geschwindigkeitsänderung.",
+         "Satzanfänge: Beim Crash wird … übertragen. Der Gesamtimpuls … Weil p = m · v ist, ändert der Scooter mit der kleineren Masse seine Geschwindigkeit …"],
+  experte:"Erkläre, warum ein Scooter mit zwei Personen beim Rammen kaum abgebremst wird.",
+  anim:"autoscooter"}
+];
+
+const QUIZ = [
+ {f:"Du stehst auf einem Skateboard und wirfst einen schweren Medizinball nach vorn. Was passiert mit dir?",
+  o:["Ich rolle nach hinten.","Nichts, ich bleibe stehen.","Ich rolle nach vorn mit."], r:0,
+  t:"Vorher ruhen du und der Ball. Wie groß ist der Gesamtimpuls?",
+  e:"Vorher ist der Gesamtimpuls 0. Der Ball bekommt Impuls nach vorn, also bekommst du gleich viel Impuls nach hinten."},
+ {f:"Ein Lkw (10 t) und ein Pkw (1 t) fahren beide mit 50 km/h. Wer hat den größeren Impuls?",
+  o:["Beide gleich, sie sind gleich schnell.","Der Lkw, zehnmal so groß.","Der Pkw, weil er wendiger ist."], r:1,
+  t:"p = m · v. Was ist gleich, was ist verschieden?",
+  e:"Die Geschwindigkeit ist gleich, die Masse zehnmal so groß. Also ist auch der Impuls zehnmal so groß."},
+ {f:"Ein Tennisball (58 g) fliegt beim Aufschlag mit 50 m/s. Ein Medizinball (3 kg) rollt mit 1 m/s. Wer hat den größeren Impuls?",
+  o:["Der Tennisball, viel größer.","Der Medizinball, viel größer.","Beide etwa gleich groß."], r:2,
+  t:"Rechne 58 g in kg um: 0,058 kg.",
+  e:"Tennisball: 0,058 kg · 50 m/s = 2,9 kg·m/s. Medizinball: 3 kg · 1 m/s = 3 kg·m/s. Fast gleich!"},
+ {f:"Zwei gleich schwere Autos fahren gleich schnell frontal aufeinander zu und verhaken sich. Was passiert danach?",
+  o:["Beide stehen.","Beide rollen in eine Richtung weiter.","Beide prallen weit zurück."], r:0,
+  t:"Gleich große Impulse in entgegengesetzte Richtungen. Wie groß ist die Summe?",
+  e:"+p und −p ergeben zusammen 0. Nach dem Verhaken bewegen sich beide gemeinsam mit dem Gesamtimpuls 0, also stehen sie."},
+ {f:"Beim Bowling trifft die Kugel (7 kg) einen ruhenden Pin (1,5 kg). Wer ändert seine Geschwindigkeit stärker?",
+  o:["Die Kugel.","Der Pin.","Beide gleich stark."], r:1,
+  t:"Beide bekommen eine gleich große Impulsänderung. Wer hat die kleinere Masse?",
+  e:"Die Impulsänderung ist für beide gleich groß. Bei der kleineren Masse führt sie zu einer größeren Geschwindigkeitsänderung. Der Pin fliegt schnell weg, die Kugel rollt fast ungebremst weiter."},
+ {f:"Feuerwehrleute halten einen dicken Schlauch zu zweit fest. Warum?",
+  o:["Das Wasser schiebt den Schlauch nach vorn.","Der Schlauch will nach hinten, weil das Wasser Impuls nach vorn mitnimmt.","Der Schlauch ist einfach zu schwer."], r:1,
+  t:"Denk an die Ballon-Rakete.",
+  e:"Das Wasser strömt mit großem Impuls nach vorn. Der Schlauch bekommt gleich viel Impuls nach hinten. Das ist der Rückstoß."},
+ {f:"Am Federsee springst du aus einem kleinen Ruderboot auf den Steg. Was macht das Boot?",
+  o:["Es bleibt liegen.","Es fährt mit dir zum Steg.","Es fährt vom Steg weg."], r:2,
+  t:"Du bekommst Impuls zum Steg hin. Was passiert mit dem Boot?",
+  e:"Du bekommst Impuls zum Steg hin, das Boot gleich viel Impuls in die Gegenrichtung. Deshalb landen manche im Wasser."},
+ {f:"Ein Kleinwagen fährt mit 20 km/h auf ein stehendes, gleich schweres Auto auf. Beide verhaken sich. Wie schnell sind sie danach?",
+  o:["20 km/h","10 km/h","0 km/h"], r:1,
+  t:"Der Impuls bleibt gleich, aber nun bewegt sich die doppelte Masse.",
+  e:"Der Impuls verteilt sich auf die doppelte Masse. Deshalb halbiert sich die Geschwindigkeit: 10 km/h."}
+];
+const EXPERTE_Q = {f:"Expertenfrage: In der Murmelreihe rollen zwei Murmeln an. Am Ende fliegen zwei weg, nicht eine mit doppeltem Tempo. Der Impuls wäre in beiden Fällen gleich. Was folgt daraus?",
+  o:["Die Impulserhaltung gilt hier nicht.","Neben dem Impuls bleibt noch eine zweite Größe erhalten, die das Ergebnis festlegt.","Das ist reiner Zufall."], r:1,
+  e:"Der Impuls bleibt erhalten, legt das Ergebnis aber nicht allein fest. Beim harten Abprallen bleibt auch die Bewegungsenergie erhalten. Beides zusammen erlaubt nur: zwei rein, zwei raus. Die Energie lernst du später genauer kennen."};
+
+/* ---------- Navigation ---------- */
+const nav = document.getElementById("nav"), main = document.getElementById("main");
+let aktAnim = null;
+TEILE.forEach(t => { const b = document.createElement("button"); b.textContent = t.name; b.onclick = () => zeige(t.id); b.id = "nb_" + t.id; nav.appendChild(b); });
+const wb = document.createElement("button"); wb.textContent = "Wortspeicher"; wb.id = "nb_wort"; wb.onclick = () => zeige("wort"); nav.appendChild(wb);
+
+function zeige(id) {
+  if (aktAnim) { aktAnim.stop(); aktAnim = null; }
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("akt", b.id === "nb_" + id));
+  const nb = document.getElementById("nb_" + id); if (nb) nb.scrollIntoView({inline: "center", block: "nearest"});
+  history.replaceState(null, "", "?n=" + N + "#" + id);
+  if (id === "wort") { main.innerHTML = `<div class="card"><h2>Wortspeicher</h2>${WORT}</div>`; return; }
+  const t = TEILE.find(x => x.id === id);
+  let h = `<div class="card"><h2>${t.name}</h2><p class="sub"><b>${t.titel}</b> · ${t.station}</p><p style="margin:0">${t.auftrag}</p></div>`;
+  if (t.lese && N <= 2) h += `<div class="card"><h3>Lesehilfe</h3>${t.lese}</div>`;
+  if (t.info) h += `<div class="card">${t.info}</div>`;
+  if (t.quiz) h += quizHTML();
+  if (t.tipps) {
+    if (N <= 2) {
+      const k = N === 1 ? 3 : 2;
+      h += `<div class="card"><h3>Tipps</h3><p class="hinweis" style="margin-top:0">Öffne die Tipps nacheinander, nur so weit, wie du sie brauchst.</p>`;
+      for (let i = 0; i < k; i++) h += `<button class="tipp" onclick="this.nextElementSibling.classList.toggle('offen')">Tipp ${i + 1}</button><div class="tipptext">${t.tipps[i]}</div>`;
+      h += `</div>`;
+    } else {
+      h += `<div class="card exp"><h3>Expertenkarte</h3>${t.experte}<p class="hinweis">Du kommst nicht weiter? Wechsle oben auf Niveau 2. Dort gibt es Tipps.</p></div>`;
+    }
+  }
+  if (N === 1 && !t.quiz) h += `<div class="card"><h3>Wortspeicher</h3>${WORT}</div>`;
+  if (t.anim) h += `<div class="card anim" id="animbox"><h3>Animation</h3><div class="sperre"><b>${ANIMTEXT[t.anim].sperre}</b><br><button onclick="starteAnim('${t.anim}')">Animation öffnen</button></div></div>`;
+  main.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+const ANIMTEXT = {
+  rollbrett: {sperre: "Erst öffnen, wenn ihr an Station 3 gemessen habt.", sit: "Wie an Station 3: Rollbrett A mit Schultasche rollt auf Rollbrett B."},
+  stuehle: {sperre: "Erst öffnen, wenn ihr euch an Station 4 auf den Bürostühlen abgestoßen habt.", sit: "Wie an Station 4: Zwei Bürostühle, Hand an Hand, dann abstoßen."},
+  ampel: {sperre: "Erst öffnen, wenn du deine Vorhersage aufgeschrieben hast.", sit: "An der Ampel: Ein Auto fährt auf das stehende Auto auf. Beide verhaken sich."},
+  autoscooter: {sperre: "Erst öffnen, wenn du an deinen eigenen Autoscooter-Crash gedacht hast.", sit: "Auf dem Rummel: Scooter A rammt Scooter B von hinten oder frontal."}
+};
+
+/* ---------- Quiz ---------- */
+let qStand = {};
+function quizHTML() {
+  qStand = {}; const liste = QUIZ.slice(); if (N === 3) liste.push(EXPERTE_Q);
+  let h = `<div class="card"><h3>Was passiert, wenn …?</h3>`;
+  liste.forEach((q, i) => {
+    h += `<div class="q" id="q${i}"><p style="margin:6px 0"><b>${i + 1}.</b> ${q.f}</p>`;
+    q.o.forEach((o, j) => h += `<button class="opt" onclick="antw(${i},${j})">${o}</button>`);
+    if (q.t && N <= 2) h += `<button class="tipp" style="font-weight:normal" onclick="this.nextElementSibling.classList.toggle('offen')">Tipp</button><div class="tipptext">${q.t}</div>`;
+    h += `<div class="erkl"></div></div>`;
+  });
+  h += `<p class="punkte" id="qpunkte">Punkte: 0 von ${liste.length}</p><button class="tipp" onclick="zeige('a6')">Quiz neu starten</button></div>`;
+  window._qliste = liste; return h;
+}
+function antw(i, j) {
+  if (qStand[i] !== undefined) return;
+  const q = window._qliste[i], box = document.getElementById("q" + i), opts = box.querySelectorAll(".opt");
+  qStand[i] = j === q.r;
+  opts[q.r].classList.add("richtig"); if (j !== q.r) opts[j].classList.add("falsch");
+  const e = box.querySelector(".erkl"); e.innerHTML = (j === q.r ? "<b>Richtig.</b> " : "<b>Nicht ganz.</b> ") + q.e; e.classList.add("offen");
+  const p = Object.values(qStand).filter(Boolean).length;
+  document.getElementById("qpunkte").textContent = `Punkte: ${p} von ${window._qliste.length}` + (Object.keys(qStand).length === window._qliste.length ? " · fertig! Notiere die Punktzahl auf dem Arbeitsblatt." : "");
+}
+
+/* ---------- Animationen ---------- */
+// Stoß in einer Dimension; e = 0 verhaken, e = 1 abprallen ohne Verlust
+function stoss(m1, v1, m2, v2, e) {
+  const P = m1 * v1 + m2 * v2;
+  return [(P - m2 * e * (v1 - v2)) / (m1 + m2), (P + m1 * e * (v1 - v2)) / (m1 + m2)];
+}
+const SZENEN = {
+  rollbrett: {
+    welt: 5, regler: [
+      {k: "mA", t: "Masse A (mit Tasche)", min: 2, max: 8, st: 0.5, w: 4, e: "kg"},
+      {k: "mB", t: "Masse B", min: 1, max: 6, st: 0.5, w: 2, e: "kg"},
+      {k: "vA", t: "Geschwindigkeit A", min: 0.4, max: 1.2, st: 0.05, w: 0.8, e: "m/s"},
+      {k: "art", t: "Stoß", opts: [["0", "zusammenkleben (Malerkrepp)"], ["1", "abprallen"]], w: "0"}],
+    setup(p) { return {A: {m: p.mA, v: p.vA, x: 0.3, l: 0.45}, B: {m: p.mB, v: 0, x: 2.6, l: 0.45}, e: +p.art, pS: 0.3}; },
+    hintergrund(c, W, H) { c.fillStyle = "#EDE6D8"; c.fillRect(0, H * 0.72, W, H * 0.28); c.strokeStyle = "#D6CCB8"; c.lineWidth = 2;
+      for (let x = 0; x < W; x += 80) { c.beginPath(); c.moveTo(x, H * 0.72); c.lineTo(x - 40, H); c.stroke(); }
+      c.fillStyle = "#F2C14E"; [0.3, 1.3, 2.3, 3.3].forEach(m => c.fillRect(m * W / 5 - 2, H * 0.72, 6, 12)); },
+    zeichne(c, o, X, Y, col, wer) { rollbrett(c, X(o.x), Y, o.l * c._s, col, wer === "A"); }
+  },
+  stuehle: {
+    welt: 6, regler: [
+      {k: "m1", t: "Masse Stuhl 1 mit Person", min: 50, max: 110, st: 5, w: 90, e: "kg"},
+      {k: "m2", t: "Masse Stuhl 2 mit Person", min: 50, max: 110, st: 5, w: 60, e: "kg"},
+      {k: "p", t: "Impuls je Stuhl beim Abstoßen", min: 30, max: 90, st: 6, w: 72, e: "kg·m/s"}],
+    abstoss: true,
+    setup(p) { return {A: {m: p.m1, v: 0, x: 2.45, l: 0.5}, B: {m: p.m2, v: 0, x: 2.88, l: 0.5}, p: p.p, pS: 0.03}; },
+    hintergrund(c, W, H) { c.fillStyle = "#DDE3EA"; c.fillRect(0, H * 0.76, W, H * 0.24); c.fillStyle = "#F7F7F2"; c.fillRect(0, 0, W, H * 0.76);
+      c.fillStyle = "#C9D3C2"; c.fillRect(W - 210, 150, 170, 110); c.strokeStyle = "#8a8"; c.strokeRect(W - 210, 150, 170, 110); },
+    zeichne(c, o, X, Y, col, wer, lab) { stuhl(c, X(o.x + o.l / 2), Y, col, wer === "A" ? 1 : -1, o.m); }
+  },
+  ampel: {
+    welt: 40, regler: [
+      {k: "wer", t: "Wer fährt auf?", opts: [["suv", "SUV (2000 kg) fährt auf Kleinwagen"], ["klein", "Kleinwagen (1000 kg) fährt auf SUV"]], w: "suv"},
+      {k: "v", t: "Geschwindigkeit", min: 10, max: 30, st: 1, w: 18, e: "km/h"}],
+    kmh: true,
+    setup(p) { const suv = {m: 2000, l: 4.8, typ: "suv", name: "SUV"}, kl = {m: 1000, l: 3.8, typ: "klein", name: "Kleinwagen"};
+      const a = p.wer === "suv" ? suv : kl, b = p.wer === "suv" ? kl : suv;
+      return {A: Object.assign({}, a, {v: p.v / 3.6, x: 1}), B: Object.assign({}, b, {v: 0, x: 22}), e: 0, pS: 0.00018}; },
+    hintergrund(c, W, H) { c.fillStyle = "#CFE3F2"; c.fillRect(0, 0, W, H * 0.7); c.fillStyle = "#555"; c.fillRect(0, H * 0.7, W, H * 0.3);
+      c.fillStyle = "#fff"; for (let x = 0; x < W; x += 70) c.fillRect(x, H * 0.86, 36, 5);
+      const ax = W * 0.79; c.fillStyle = "#333"; c.fillRect(ax, H * 0.32, 8, H * 0.38); c.fillRect(ax - 12, H * 0.2, 32, 70);
+      c.fillStyle = "#E53935"; c.beginPath(); c.arc(ax + 4, H * 0.2 + 16, 10, 0, 7); c.fill(); c.fillStyle = "#555"; c.beginPath(); c.arc(ax + 4, H * 0.2 + 48, 10, 0, 7); c.fill();
+      c.fillStyle = "#fff"; c.fillRect(W * 0.775, H * 0.7, 6, H * 0.3);
+      c.fillStyle = "#1E5B34"; c.font = "bold 18px Arial"; c.fillText("Ampel in Riedlingen", W - 260, 30); },
+    zeichne(c, o, X, Y, col) { auto(c, X(o.x), Y, o.l * c._s, o.typ, col); }
+  },
+  autoscooter: {
+    welt: 12, regler: [
+      {k: "fa", t: "Personen in Scooter A", opts: [["45", "eine leichte Person (45 kg)"], ["75", "eine Person (75 kg)"], ["150", "zwei Personen (150 kg)"]], w: "150"},
+      {k: "fb", t: "Personen in Scooter B", opts: [["45", "eine leichte Person (45 kg)"], ["75", "eine Person (75 kg)"], ["150", "zwei Personen (150 kg)"]], w: "45"},
+      {k: "art", t: "Crash", opts: [["hinten", "A rammt B von hinten"], ["frontal", "frontal, beide gleich schnell"]], w: "hinten"}],
+    setup(p) { const ms = 150, v = 2.2;
+      return {A: {m: ms + +p.fa, v: v, x: 0.5, l: 1.8, n: +p.fa}, B: {m: ms + +p.fb, v: p.art === "frontal" ? -v : 0.3, x: p.art === "frontal" ? 9.7 : 5.5, l: 1.8, n: +p.fb}, e: 0.5, pS: 0.0045}; },
+    hintergrund(c, W, H) { c.fillStyle = "#2B2140"; c.fillRect(0, 0, W, H); c.strokeStyle = "#5B4B80"; c.lineWidth = 1;
+      for (let x = 0; x < W; x += 30) { c.beginPath(); c.moveTo(x, 40); c.lineTo(x, 52); c.stroke(); }
+      c.fillStyle = "#4A3D66"; c.fillRect(0, 40, W, 6); c.fillStyle = "#8C8C99"; c.fillRect(0, H * 0.74, W, H * 0.26);
+      ["#FFD54F", "#FF7043", "#4FC3F7", "#AED581"].forEach((f, i) => { c.fillStyle = f; for (let x = 20 + i * 12; x < W; x += 96) { c.beginPath(); c.arc(x, 26, 4, 0, 7); c.fill(); } }); },
+    zeichne(c, o, X, Y, col) { scooter(c, X(o.x), Y, o.l * c._s, col, o.n, o === c._A); }
+  }
+};
+
+function rollbrett(c, x, y, w, col, tasche) {
+  c.fillStyle = "#333"; [0.15, 0.85].forEach(f => { c.beginPath(); c.arc(x + w * f, y - 7, 7, 0, 7); c.fill(); });
+  c.fillStyle = col; c.fillRect(x, y - 22, w, 10); c.fillStyle = "#555"; c.fillRect(x + w - 6, y - 26, 6, 18);
+  if (tasche) { c.fillStyle = "#3F6E8C"; rr(c, x + w * 0.15, y - 70, w * 0.7, 48, 12); c.fill(); c.fillStyle = "#2E556E"; rr(c, x + w * 0.25, y - 50, w * 0.5, 22, 6); c.fill();
+    c.strokeStyle = "#2E556E"; c.lineWidth = 4; c.beginPath(); c.arc(x + w * 0.5, y - 70, 10, Math.PI, 0); c.stroke(); }
+  else { c.fillStyle = "#F2E6B3"; c.fillRect(x - 6, y - 24, 8, 14); }
+}
+function stuhl(c, cx, y, col, dir, m) {
+  c.strokeStyle = "#444"; c.lineWidth = 5; c.beginPath(); c.moveTo(cx - 30, y - 8); c.lineTo(cx + 30, y - 8); c.moveTo(cx, y - 8); c.lineTo(cx, y - 50); c.stroke();
+  c.fillStyle = "#222"; [-30, 0, 30].forEach(d => { c.beginPath(); c.arc(cx + d, y - 5, 5, 0, 7); c.fill(); });
+  c.fillStyle = col; rr(c, cx - 30, y - 62, 60, 14, 5); c.fill(); rr(c, cx - dir * 34 - 6, y - 120, 12, 64, 5); c.fill();
+  // Person
+  const k = 0.8 + (m - 50) / 200; c.fillStyle = "#6D4C41"; c.beginPath(); c.arc(cx - dir * 6, y - 150 * k, 14, 0, 7); c.fill();
+  c.strokeStyle = "#455A64"; c.lineWidth = 16 * k; c.lineCap = "round"; c.beginPath(); c.moveTo(cx - dir * 8, y - 132 * k); c.lineTo(cx - dir * 12, y - 72); c.lineTo(cx + dir * 22, y - 68); c.lineTo(cx + dir * 26, y - 20); c.stroke();
+  c.lineWidth = 8; c.beginPath(); c.moveTo(cx - dir * 6, y - 118 * k); c.lineTo(cx + dir * 30, y - 104 * k); c.stroke(); c.lineCap = "butt";
+  if (m >= 80) { c.fillStyle = "#3F6E8C"; rr(c, cx - 4, y - 104, 30 * dir, 32, 8); c.fill(); }
+}
+function auto(c, x, y, w, typ, col) {
+  const h = typ === "suv" ? w * 0.36 : w * 0.3;
+  c.fillStyle = col; rr(c, x, y - h - 10, w, h * 0.55, 8); c.fill();
+  c.beginPath(); c.moveTo(x + w * 0.2, y - h * 0.45 - 10); c.lineTo(x + w * 0.3, y - h - 10 - h * 0.35); c.lineTo(x + w * 0.75, y - h - 10 - h * 0.35); c.lineTo(x + w * 0.88, y - h * 0.45 - 10); c.fill();
+  c.fillStyle = "#BFE0F5"; c.fillRect(x + w * 0.33, y - h - 4 - h * 0.35, w * 0.18, h * 0.38); c.fillRect(x + w * 0.54, y - h - 4 - h * 0.35, w * 0.19, h * 0.38);
+  c.fillStyle = "#222"; [0.2, 0.8].forEach(f => { c.beginPath(); c.arc(x + w * f, y - 12, h * 0.26, 0, 7); c.fill(); });
+  c.fillStyle = "#FFE082"; c.fillRect(x + w - 6, y - h * 0.8 - 10, 6, 8);
+}
+function scooter(c, x, y, w, col, n, istA) {
+  c.strokeStyle = "#BBB"; c.lineWidth = 3; c.beginPath(); c.moveTo(x + w * 0.2, y - 60); c.lineTo(x + w * 0.2, 46); c.stroke();
+  c.fillStyle = "#FFEB3B"; c.beginPath(); c.arc(x + w * 0.2, 46, 4, 0, 7); c.fill();
+  c.fillStyle = "#111"; rr(c, x - 4, y - 34, w + 8, 18, 9); c.fill();
+  c.fillStyle = col; rr(c, x, y - 64, w, 36, 14); c.fill(); c.fillStyle = "rgba(255,255,255,.35)"; rr(c, x + 8, y - 60, w * 0.5, 8, 4); c.fill();
+  const pers = n >= 150 ? [0.38, 0.65] : [0.5]; const gr = n <= 45 ? 0.8 : 1;
+  pers.forEach(f => { c.fillStyle = "#455A64"; rr(c, x + w * f - 11 * gr, y - 98 * gr, 22 * gr, 36 * gr, 8); c.fill(); c.fillStyle = "#6D4C41"; c.beginPath(); c.arc(x + w * f, y - 108 * gr, 11 * gr, 0, 7); c.fill(); });
+}
+function rr(c, x, y, w, h, r) { if (w < 0) { x += w; w = -w; } c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function pfeil(c, x, y, len, col) {
+  if (Math.abs(len) < 2) { c.fillStyle = col; c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); return; }
+  const d = Math.sign(len), k = Math.min(14, Math.abs(len) * 0.5);
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + len - d * k, y); c.stroke();
+  c.beginPath(); c.moveTo(x + len, y); c.lineTo(x + len - d * k, y - 9); c.lineTo(x + len - d * k, y + 9); c.closePath(); c.fill();
+}
+function txt(c, s, x, y, col, size = 20, al = "center", bold = true, rand = "rgba(255,255,255,.9)") { c.font = (bold ? "bold " : "") + size + "px Arial"; c.textAlign = al; c.lineWidth = 5; c.strokeStyle = rand; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); c.textAlign = "left"; }
+
+function starteAnim(art) {
+  const box = document.getElementById("animbox"), S = SZENEN[art];
+  let h = `<h3>Animation</h3><p class="hinweis" style="margin-top:0">${ANIMTEXT[art].sit}</p><canvas id="cv" width="960" height="540"></canvas>
+  <div id="werte" class="werte"></div>
+  <div class="ctrl"><button id="bStart">Pause</button><button id="bSchritt">Schritt</button><button id="bReset">Zurücksetzen</button><button id="bLab">Beschriftung aus</button></div>
+  <div class="reg"><label>Tempo <input type="range" id="tempo" min="0.2" max="1.5" step="0.1" value="1"><span id="tempoW">1,0×</span></label>`;
+  S.regler.forEach(r => {
+    if (r.opts) h += `<label>${r.t} <select id="r_${r.k}">${r.opts.map(o => `<option value="${o[0]}"${o[0] === r.w ? " selected" : ""}>${o[1]}</option>`).join("")}</select></label>`;
+    else h += `<label>${r.t} <input type="range" id="r_${r.k}" min="${r.min}" max="${r.max}" step="${r.st}" value="${r.w}"><span id="w_${r.k}"></span></label>`;
+  });
+  h += `</div><p class="hinweis">Rot = Körper A bzw. Stuhl 1, blau = Körper B bzw. Stuhl 2. Die Pfeile zeigen den Impuls (Länge und Richtung). Reibung ist weggelassen.${art === "autoscooter" ? " Scooter-Masse ca. 150 kg und Tempo ca. 8 km/h sind Schätzwerte." : ""}</p>`;
+  box.innerHTML = h;
+  aktAnim = new Anim(art, S);
+}
+function Anim(art, S) {
+  const cv = document.getElementById("cv"), c = cv.getContext("2d"), W = 960, H = 540;
+  let t = 0, lauf = true, tempo = 1, lab = true, last = null, raf = 0, z, tc, tEnd, nachher, fade = 0;
+  const par = () => { const p = {}; S.regler.forEach(r => { const el = document.getElementById("r_" + r.k); p[r.k] = r.opts ? el.value : +el.value;
+      if (!r.opts) document.getElementById("w_" + r.k).textContent = fmt(+el.value, r.st < 1 ? (r.st < 0.1 ? 2 : 1) : 0) + " " + r.e; }); return p; };
+  function neu() {
+    z = S.setup(par()); c._s = W / S.welt;
+    if (S.abstoss) { tc = 0.9; nachher = [-z.p / z.A.m, z.p / z.B.m]; }
+    else { const gap = z.B.x - (z.A.x + z.A.l); tc = gap / (z.A.v - z.B.v); nachher = stoss(z.A.m, z.A.v, z.B.m, z.B.v, z.e); }
+    const raus = [[z.A, z.A.v, nachher[0]], [z.B, z.B.v, nachher[1]]].map(([o, v0, v1]) => { const x = o.x + v0 * tc;
+      return v1 > 0.01 ? (S.welt - x) / v1 : v1 < -0.01 ? (x + o.l) / -v1 : 99; });
+    tEnd = tc + Math.min(3.2, Math.max(1.4, Math.min(...raus) + 0.2)); t = 0;
+  }
+  const pos = (o, v0, v1) => t < tc ? o.x + v0 * t : o.x + v0 * tc + v1 * (t - tc);
+  function frame(now) {
+    if (last === null) last = now; const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (lauf) { t += dt * tempo; if (t > tEnd) { fade = 1; neu(); } }
+    zeichnen(); raf = requestAnimationFrame(frame);
+  }
+  function zeichnen() {
+    const X = m => m * c._s, Y = H * (art === "ampel" ? 0.86 : art === "stuehle" ? 0.82 : 0.8);
+    c.clearRect(0, 0, W, H); S.hintergrund(c, W, H);
+    const nach = t >= tc, vA = nach ? nachher[0] : z.A.v, vB = nach ? nachher[1] : z.B.v;
+    const A = Object.assign({}, z.A, {x: pos(z.A, z.A.v, nachher[0])}), B = Object.assign({}, z.B, {x: pos(z.B, z.B.v, nachher[1])});
+    c._A = A; S.zeichne(c, A, X, Y, "#C0392B", "A"); S.zeichne(c, B, X, Y, "#1F5FA8", "B");
+    const schmal = cv.clientWidth < 600;
+    werteHTML(A, vA, B, vB, nach);
+    if (lab && schmal) {
+      const py = H * 0.3;
+      [[A, vA, "#C0392B", art === "stuehle" ? "1" : "A"], [B, vB, "#1F5FA8", art === "stuehle" ? "2" : "B"]].forEach(([o, v, col, n], i) => {
+        const cx = X(o.x + o.l / 2); pfeil(c, cx, py + i * 90 + 20, o.m * v * z.pS * 100, col);
+        txt(c, n, Math.min(W - 30, Math.max(30, cx)), py + i * 90 - 14, col, 48, "center", true, art === "autoscooter" ? "rgba(20,10,40,.9)" : "rgba(255,255,255,.9)"); });
+    }
+    if (lab && !schmal) {
+      const dunkel = art === "autoscooter", tc1 = dunkel ? "#fff" : "#222";
+      const py = art === "ampel" ? H * 0.36 : art === "autoscooter" ? H * 0.34 : art === "stuehle" ? H * 0.30 : H * 0.36;
+      const rand = dunkel ? "rgba(20,10,40,.9)" : "rgba(255,255,255,.9)";
+      [[A, vA, dunkel ? "#FF8A80" : "#C0392B", art === "stuehle" ? "Stuhl 1" : (A.name || "A")], [B, vB, dunkel ? "#90CAF9" : "#1F5FA8", art === "stuehle" ? "Stuhl 2" : (B.name || "B")]].forEach(([o, v, col, n], i) => {
+        const cx = X(o.x + o.l / 2), p = o.m * v, len = p * z.pS * 100, y0 = py + i * 92, lx = Math.min(W - 150, Math.max(150, cx));
+        pfeil(c, cx, y0 + 18, len, col);
+        const v2 = S.kmh ? fmt(v * 3.6, 1) + " km/h" : fmt(v) + " m/s", z1 = `${n}: m = ${fmt(o.m, o.m >= 100 ? 0 : 1)} kg   v = ${v2}`;
+        c.font = "bold 18px Arial"; const bw = c.measureText(z1).width / 2 + 12; const lx2 = Math.min(W - bw, Math.max(bw, cx));
+        txt(c, z1, lx2, y0 - 22, col, 18, "center", true, rand);
+        txt(c, `p = ${fmt(p, Math.abs(p) >= 100 ? 0 : 1)} kg·m/s`, lx2, y0, col, 18, "center", true, rand);
+      });
+      const pv = z.A.m * z.A.v + z.B.m * z.B.v, pn = z.A.m * nachher[0] + z.B.m * nachher[1];
+      const d = Math.abs(pv) >= 100 ? 0 : 1;
+      c.fillStyle = dunkel ? "rgba(255,255,255,.92)" : "rgba(232,240,234,.95)"; rr(c, 16, 58, 400, 66, 10); c.fill();
+      txt(c, `Gesamtimpuls vorher:  ${fmt(pv, d)} kg·m/s`, 32, 84, "#1E5B34", 19, "left");
+      txt(c, nach ? `Gesamtimpuls nachher: ${fmt(pn, d)} kg·m/s` : "Gesamtimpuls nachher: …", 32, 112, "#1E5B34", 19, "left");
+      const ph = t < tc - 0.05 ? "vorher" : t < tc + 0.25 ? (S.abstoss ? "Abstoßen!" : "Stoß!") : "nachher";
+      txt(c, ph, 20, H - 20, dunkel ? "#fff" : "#1E5B34", 24, "left", true, dunkel ? "rgba(20,10,40,.9)" : "rgba(255,255,255,.9)");
+    }
+    if (fade > 0) { c.fillStyle = `rgba(255,255,255,${fade})`; c.fillRect(0, 0, W, H); fade = Math.max(0, fade - 0.06); }
+  }
+  const wEl = document.getElementById("werte");
+  function werteHTML(A, vA, B, vB, nach) {
+    const n1 = art === "stuehle" ? "Stuhl 1" : (A.name || "A"), n2 = art === "stuehle" ? "Stuhl 2" : (B.name || "B");
+    const vv = v => S.kmh ? fmt(v * 3.6, 1) + " km/h" : fmt(v) + " m/s", pp = p => fmt(p, Math.abs(p) >= 100 ? 0 : 1) + " kg·m/s";
+    const pv = z.A.m * z.A.v + z.B.m * z.B.v, pn = z.A.m * nachher[0] + z.B.m * nachher[1];
+    const h = `<div style="border-left:5px solid #C0392B"><b>${n1}</b><br>m = ${fmt(A.m, A.m >= 100 ? 0 : 1)} kg<br>v = ${vv(vA)}<br>p = ${pp(A.m * vA)}</div>` +
+      `<div style="border-left:5px solid #1F5FA8"><b>${n2}</b><br>m = ${fmt(B.m, B.m >= 100 ? 0 : 1)} kg<br>v = ${vv(vB)}<br>p = ${pp(B.m * vB)}</div>` +
+      `<div class="ges">Gesamtimpuls vorher: ${pp(pv)}<br>Gesamtimpuls nachher: ${nach ? pp(pn) : "…"}</div>`;
+    if (wEl._h !== h) { wEl.innerHTML = lab ? h : "<div class='ges'>Beschriftung ist aus. Was zeigen die Werte? Schalte sie wieder ein.</div>"; wEl._h = h; }
+  }
+  const bS = document.getElementById("bStart");
+  bS.onclick = () => { lauf = !lauf; bS.textContent = lauf ? "Pause" : "Start"; };
+  document.getElementById("bSchritt").onclick = () => { lauf = false; bS.textContent = "Start";
+    const marken = [tc - 0.6, tc + 0.02, tc + 1.4]; const nx = marken.find(m => m > t + 0.01); t = nx !== undefined ? nx : (neu(), Math.max(0, tc - 0.6)); };
+  document.getElementById("bReset").onclick = () => { neu(); };
+  const bL = document.getElementById("bLab"); bL.onclick = () => { lab = !lab; bL.textContent = lab ? "Beschriftung aus" : "Beschriftung ein"; bL.classList.toggle("aus", !lab); wEl._h = null; };
+  const te = document.getElementById("tempo"); te.oninput = () => { tempo = +te.value; document.getElementById("tempoW").textContent = fmt(tempo, 1) + "×"; };
+  S.regler.forEach(r => { document.getElementById("r_" + r.k).oninput = () => neu(); });
+  this._key = e => { if (e.code === "Space" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); bS.click(); } };
+  document.addEventListener("keydown", this._key);
+  neu(); raf = requestAnimationFrame(frame);
+  this.stop = () => { cancelAnimationFrame(raf); document.removeEventListener("keydown", this._key); };
+  this.debug = (tt, l) => { t = tt < 0 ? tEnd + tt : tt; lauf = false; if (l !== undefined) lab = l; zeichnen(); };
+}
+
+const start = location.hash.slice(1);
+zeige(TEILE.some(x => x.id === start) || start === "wort" ? start : "a1");
+</script>
+</body></html>
