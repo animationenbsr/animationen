@@ -65,6 +65,8 @@ const WORT = `<dl class="wort">
 const TEILE = [
  {id:"a1", name:"Arbeitsauftrag 1", titel:"Bewegung weitergeben", station:"Station 1: Murmelreihe",
   auftrag:"Bearbeite Arbeitsauftrag 1 auf dem Arbeitsblatt. Hier findest du Hilfen.",
+  material:["1 Lineal (30 cm) mit Rille in der Mitte, oder 2 Lineale mit 1 cm Abstand, mit Kreppband festgeklebt","6 gleiche Murmeln","1 große Murmel","1 Buch als Anschlag"],
+  aufbau:["Legt das Lineal flach auf den Tisch. Es darf nicht wackeln.","Legt das Buch quer ans Ende der Rille.","Legt 5 Murmeln dicht hintereinander in die Rille. Sie müssen sich berühren."],
   lese:"Beobachten heißt: genau beschreiben, was du siehst. Du erklärst noch nicht, warum es passiert.",
   tipps:["Achte nur auf die erste und die letzte Murmel. Was macht jede von ihnen direkt nach dem Stoß?",
          "Schreibe zwei Sätze: „Die anrollende Murmel …“ und „Die letzte Murmel der Reihe …“.",
@@ -72,39 +74,46 @@ const TEILE = [
   experte:"Lasst die große Murmel gegen die Reihe aus kleinen Murmeln rollen. Wie viele kleine Murmeln rollen weg, und wie schnell? Notiert eine Vermutung, warum das so ist. In Kapitel 2 könnt ihr sie prüfen."},
  {id:"a2", name:"Arbeitsauftrag 2", titel:"Masse und Tempo vergleichen", station:"Station 2: Mäppchen-Stoß",
   auftrag:"Bearbeite Arbeitsauftrag 2 auf dem Arbeitsblatt. Hier findest du Hilfen.",
+  material:["1 Ordner als Rampe","3 Bücher als Unterlage","1 Tischtennisball und 1 Tennisball","1 leeres Federmäppchen","1 Lineal, Kreppband"],
+  aufbau:["Legt den Ordner schräg auf 1 Buch (niedrig) oder 3 Bücher (hoch).","Klebt am Fuß der Rampe eine Kreppband-Markierung auf den Tisch.","Legt das Mäppchen immer genau an die Markierung."],
   lese:"Je höher der Ball auf der Rampe startet, desto schneller ist er unten. Die Starthöhe steht also für die Geschwindigkeit.",
   tipps:["Ändere immer nur eine Sache: entweder den Ball oder die Starthöhe.",
          "Vergleiche die Zeilen paarweise. Erst: gleicher Ball, andere Höhe. Dann: gleiche Höhe, anderer Ball.",
          "Satzanfang für c): Das Mäppchen rutscht weiter, wenn der Ball … ist und wenn er … ist. Die Wucht hängt also von … und von … ab."],
   experte:"Nach dem Merksatz: Ein Tennisball hat 58 g, ein Tischtennisball 2,7 g. Wie schnell müsste der Tischtennisball sein, damit er denselben Impuls hat wie ein Tennisball mit 1 m/s?"},
- {id:"a3", name:"Arbeitsauftrag 3", titel:"Den Crash messen", station:"Station 3: Rollbrett-Crash",
-  auftrag:"Bearbeite Arbeitsauftrag 3 auf dem Arbeitsblatt. Hier stehen die Messanleitung und Hilfen. Die Animation öffnest du erst nach eurer Messung.",
+ {id:"a3", name:"Arbeitsauftrag 3", titel:"Den Crash messen", station:"Station 3: Stuhl-Crash",
+  auftrag:"Bearbeite Arbeitsauftrag 3 auf dem Arbeitsblatt. Hier stehen Material, Messanleitung und Hilfen. Die Animation öffnest du erst nach eurer Messung.",
+  material:["2 Bürostühle mit Rollen (ohne Person!)","2 Schultaschen","1 Personenwaage","Malerkrepp","Kreppband und 1 Maßband","2 Handys mit Stoppuhr"],
+  aufbau:["Sucht eine freie, glatte Fläche (ca. 4 m), z. B. hinten im Raum oder im Flur.","Klebt mit Kreppband zwei Strecken von je 0,5 m direkt hintereinander auf den Boden.","Stellt Stuhl B an den Anfang von Strecke 2. Klebt ein Malerkrepp-Röllchen (Klebeseite außen) vorn an die Sitzfläche von B.","Stellt die beiden Schultaschen auf den Sitz von Stuhl A."],
   info:`<h3>Messanleitung</h3><ol>
-<li>Wiegt Rollbrett A mit Schultasche und Rollbrett B einzeln auf der Küchenwaage.</li>
-<li>Auf dem Boden sind zwei Strecken mit Kreppband markiert: Strecke 1 (1 m) und direkt dahinter Strecke 2 (1 m). B steht am Anfang von Strecke 2.</li>
-<li>Eine Person schiebt A an und lässt es vor Strecke 1 los. Nicht nachschieben!</li>
+<li>Wiegt Stuhl A mit beiden Taschen und Stuhl B einzeln: Stellt den Stuhl auf die Personenwaage.</li>
+<li>Eine Person schiebt Stuhl A an und lässt ihn vor Strecke 1 los. Nicht nachschieben! A trifft B, beide kleben aneinander und rollen zusammen weiter.</li>
 <li>Person 1 stoppt die Zeit für Strecke 1 (A allein). Person 2 stoppt die Zeit für Strecke 2 (A und B zusammen).</li>
 <li>Macht drei Durchgänge und nehmt den Mittelwert.</li>
-<li>Berechnet v = s / t und dann m · v.</li></ol>`,
+<li>Berechnet v = s / t mit s = 0,5 m und dann m · v.</li></ol>`,
   tipps:["Rechne für jede Zeile der Tabelle m · v aus. Vergleiche dann den Wert vor und nach dem Stoß.",
-         "Vor dem Stoß bewegt sich nur A, der Impuls von B ist 0. Nach dem Stoß fahren A und B zusammen: Rechne mit der Masse m_A + m_B.",
-         "Beispiel mit anderen Zahlen: A hat 3,0 kg und 1,0 m/s, also 3,0 kg·m/s. Danach fahren 5,0 kg mit 0,58 m/s, also 2,9 kg·m/s. Der Wert bleibt fast gleich."],
+         "Vor dem Stoß bewegt sich nur A, der Impuls von B ist 0. Nach dem Stoß rollen A und B zusammen: Rechne mit der Masse m_A + m_B.",
+         "Beispiel mit anderen Zahlen: A hat 20 kg und 0,50 m/s, also 10 kg·m/s. Danach rollen 32 kg mit 0,29 m/s, also 9,3 kg·m/s. Der Wert bleibt fast gleich."],
   experte:"Stellt in der Animation „abprallen“ ein. Bleibt der Gesamtimpuls auch dann gleich? Vergleicht mit euren Messwerten: Warum ist euer Wert nach dem Stoß etwas kleiner?",
   anim:"rollbrett"},
  {id:"a4", name:"Arbeitsauftrag 4", titel:"Abstoßen", station:"Station 4: Bürostühle",
-  auftrag:"Bearbeite Arbeitsauftrag 4 auf dem Arbeitsblatt. Hier findest du Hilfen. Die Animation öffnest du erst nach dem Versuch.",
+  auftrag:"Bearbeite Arbeitsauftrag 4 auf dem Arbeitsblatt. Hier findest du Material und Hilfen. Die Animation öffnest du erst nach dem Versuch.",
+  material:["2 Bürostühle mit Rollen","2 Schultaschen","Kreppband, 1 Maßband"],
+  aufbau:["Stellt die Stühle auf eine freie Fläche, hinter jedem Stuhl mindestens 2 m Platz.","Markiert die Startposition der Stühle mit Kreppband.","Je eine Person sichert hinter jedem Stuhl."],
   lese:"Sicherheit: Nur abstoßen, nicht ziehen. Füße erst nach dem Abstoßen anheben. Hinter jedem Stuhl ist Platz.",
   tipps:["Vor dem Abstoßen bewegt sich niemand. Wie groß ist dann m · v für beide Stühle zusammen?",
          "Nach rechts zählt plus, nach links minus. Nach dem Abstoßen muss die Summe der Impulse wieder 0 sein.",
          "Für d): 0 = 90 kg · v₁ + 60 kg · 1,2 m/s. Stelle nach v₁ um. Das Minus zeigt die Richtung."],
   experte:"Warum rollen die Stühle trotzdem nicht ewig weiter? Was bedeutet das für die Idee des abgeschlossenen Systems?",
   anim:"stuehle"},
- {id:"z1", name:"Zusatzaufgabe 1", titel:"Ballon-Rakete", station:"Station 5 (Wahl): Ballon-Rakete",
-  auftrag:"Bearbeite Zusatzaufgabe 1 auf dem Arbeitsblatt. Hier findest du Hilfen.",
-  tipps:["Die Luft im Ballon hat auch eine Masse.",
-         "Vorher ruhen Ballon und Luft: Der Gesamtimpuls ist 0. Die Luft strömt nach hinten aus …",
-         "Satzanfang: Die Luft bekommt einen Impuls nach hinten. Deshalb bekommt der Ballon … Eine Rakete braucht also keine Luft draußen, weil …"],
-  experte:"Klebt zwei Ballons an den Strohhalm. Was ändert sich? Erklärt mit dem Impuls."},
+ {id:"z1", name:"Zusatzaufgabe 1", titel:"Rückstoß", station:"Station 5 (Wahl): Rückstoß",
+  auftrag:"Bearbeite Zusatzaufgabe 1 auf dem Arbeitsblatt. Hier findest du Material und Hilfen.",
+  material:["1 Bürostuhl mit Rollen","1 Ball (z. B. Basketball oder Fußball)","1 Schultasche","Kreppband"],
+  aufbau:["Stellt den Stuhl auf eine freie Fläche. Hinter dem Stuhl ist Platz, vor dem Stuhl fängt jemand.","Markiert die Startposition mit Kreppband.","Geworfen wird nur nach vorn zur fangenden Person, nicht fest."],
+  tipps:["Vorher ruhen du, der Stuhl und der Ball. Wie groß ist der Gesamtimpuls?",
+         "Der Ball bekommt Impuls nach vorn. Was muss dann mit dir und dem Stuhl passieren, damit die Summe gleich bleibt?",
+         "Satzanfang für b): Bei der Rakete strömt das Gas nach hinten. Deshalb bekommt die Rakete … Sie braucht keine Luft draußen, weil …"],
+  experte:"Werft einmal den Ball und einmal die Schultasche gleich fest. Wann rollt der Stuhl weiter? Erklärt mit p = m · v."},
  {id:"a5", name:"Arbeitsauftrag 5", titel:"Crash an der Ampel", station:"Vorhersagen",
   auftrag:"Bearbeite Arbeitsauftrag 5 auf dem Arbeitsblatt. Mach erst deine Vorhersage, dann die Rechnung. Danach kannst du mit der Animation prüfen.",
   tipps:["Rechne zuerst 18 km/h in m/s um: Teile durch 3,6.",
@@ -146,7 +155,7 @@ const QUIZ = [
   e:"Die Impulsänderung ist für beide gleich groß. Bei der kleineren Masse führt sie zu einer größeren Geschwindigkeitsänderung. Der Pin fliegt schnell weg, die Kugel rollt fast ungebremst weiter."},
  {f:"Feuerwehrleute halten einen dicken Schlauch zu zweit fest. Warum?",
   o:["Das Wasser schiebt den Schlauch nach vorn.","Der Schlauch will nach hinten, weil das Wasser Impuls nach vorn mitnimmt.","Der Schlauch ist einfach zu schwer."], r:1,
-  t:"Denk an die Ballon-Rakete.",
+  t:"Denk an Station 5: Werfen vom Bürostuhl.",
   e:"Das Wasser strömt mit großem Impuls nach vorn. Der Schlauch bekommt gleich viel Impuls nach hinten. Das ist der Rückstoß."},
  {f:"Am Federsee springst du aus einem kleinen Ruderboot auf den Steg. Was macht das Boot?",
   o:["Es bleibt liegen.","Es fährt mit dir zum Steg.","Es fährt vom Steg weg."], r:2,
@@ -175,6 +184,7 @@ function zeige(id) {
   if (id === "wort") { main.innerHTML = `<div class="card"><h2>Wortspeicher</h2>${WORT}</div>`; return; }
   const t = TEILE.find(x => x.id === id);
   let h = `<div class="card"><h2>${t.name}</h2><p class="sub"><b>${t.titel}</b> · ${t.station}</p><p style="margin:0">${t.auftrag}</p></div>`;
+  if (t.material) h += `<div class="card"><h3>Station aufbauen</h3><p style="margin:0 0 4px">Ihr baut die Station selbst auf. Fragt nach dem Material, das ihr nicht findet.</p><b>Material</b><ul>${t.material.map(m => `<li>${m}</li>`).join("")}</ul><b>Aufbau</b><ol>${t.aufbau.map(m => `<li>${m}</li>`).join("")}</ol></div>`;
   if (t.lese && N <= 2) h += `<div class="card"><h3>Lesehilfe</h3>${t.lese}</div>`;
   if (t.info) h += `<div class="card">${t.info}</div>`;
   if (t.quiz) h += quizHTML();
@@ -194,7 +204,7 @@ function zeige(id) {
   window.scrollTo(0, 0);
 }
 const ANIMTEXT = {
-  rollbrett: {sperre: "Erst öffnen, wenn ihr an Station 3 gemessen habt.", sit: "Wie an Station 3: Rollbrett A mit Schultasche rollt auf Rollbrett B."},
+  rollbrett: {sperre: "Erst öffnen, wenn ihr an Station 3 gemessen habt.", sit: "Wie an Station 3: Stuhl A mit zwei Schultaschen rollt auf den leeren Stuhl B."},
   stuehle: {sperre: "Erst öffnen, wenn ihr euch an Station 4 auf den Bürostühlen abgestoßen habt.", sit: "Wie an Station 4: Zwei Bürostühle, Hand an Hand, dann abstoßen."},
   ampel: {sperre: "Erst öffnen, wenn du deine Vorhersage aufgeschrieben hast.", sit: "An der Ampel: Ein Auto fährt auf das stehende Auto auf. Beide verhaken sich."},
   autoscooter: {sperre: "Erst öffnen, wenn du an deinen eigenen Autoscooter-Crash gedacht hast.", sit: "Auf dem Rummel: Scooter A rammt Scooter B von hinten oder frontal."}
@@ -233,15 +243,15 @@ function stoss(m1, v1, m2, v2, e) {
 const SZENEN = {
   rollbrett: {
     welt: 5, regler: [
-      {k: "mA", t: "Masse A (mit Tasche)", min: 2, max: 8, st: 0.5, w: 4, e: "kg"},
-      {k: "mB", t: "Masse B", min: 1, max: 6, st: 0.5, w: 2, e: "kg"},
-      {k: "vA", t: "Geschwindigkeit A", min: 0.4, max: 1.2, st: 0.05, w: 0.8, e: "m/s"},
+      {k: "mA", t: "Masse Stuhl A (mit Taschen)", min: 10, max: 25, st: 0.5, w: 16, e: "kg"},
+      {k: "mB", t: "Masse Stuhl B", min: 8, max: 20, st: 0.5, w: 12, e: "kg"},
+      {k: "vA", t: "Geschwindigkeit A", min: 0.3, max: 1.0, st: 0.05, w: 0.6, e: "m/s"},
       {k: "art", t: "Stoß", opts: [["0", "zusammenkleben (Malerkrepp)"], ["1", "abprallen"]], w: "0"}],
-    setup(p) { return {A: {m: p.mA, v: p.vA, x: 0.3, l: 0.45}, B: {m: p.mB, v: 0, x: 2.6, l: 0.45}, e: +p.art, pS: 0.3}; },
+    setup(p) { return {A: {m: p.mA, v: p.vA, x: 0.3, l: 0.42}, B: {m: p.mB, v: 0, x: 2.4, l: 0.42}, e: +p.art, pS: 0.12}; },
     hintergrund(c, W, H) { c.fillStyle = "#EDE6D8"; c.fillRect(0, H * 0.72, W, H * 0.28); c.strokeStyle = "#D6CCB8"; c.lineWidth = 2;
       for (let x = 0; x < W; x += 80) { c.beginPath(); c.moveTo(x, H * 0.72); c.lineTo(x - 40, H); c.stroke(); }
       c.fillStyle = "#F2C14E"; [0.3, 1.3, 2.3, 3.3].forEach(m => c.fillRect(m * W / 5 - 2, H * 0.72, 6, 12)); },
-    zeichne(c, o, X, Y, col, wer) { rollbrett(c, X(o.x), Y, o.l * c._s, col, wer === "A"); }
+    zeichne(c, o, X, Y, col, wer) { leerstuhl(c, X(o.x), Y, o.l * c._s, col, wer === "A"); }
   },
   stuehle: {
     welt: 6, regler: [
@@ -285,6 +295,14 @@ const SZENEN = {
   }
 };
 
+function leerstuhl(c, x, y, w, col, taschen) {
+  const cx = x + w / 2;
+  c.strokeStyle = "#444"; c.lineWidth = 5; c.beginPath(); c.moveTo(cx - 30, y - 8); c.lineTo(cx + 30, y - 8); c.moveTo(cx, y - 8); c.lineTo(cx, y - 50); c.stroke();
+  c.fillStyle = "#222"; [-30, 0, 30].forEach(d => { c.beginPath(); c.arc(cx + d, y - 5, 5, 0, 7); c.fill(); });
+  c.fillStyle = col; rr(c, cx - 32, y - 62, 64, 14, 5); c.fill(); rr(c, cx - 40, y - 120, 12, 64, 5); c.fill();
+  c.fillStyle = "#F2E6B3"; c.fillRect(cx + 30, y - 62, 6, 14);
+  if (taschen) { c.fillStyle = "#3F6E8C"; rr(c, cx - 26, y - 104, 26, 42, 8); c.fill(); c.fillStyle = "#6B4E2E"; rr(c, cx + 2, y - 98, 26, 36, 8); c.fill(); }
+}
 function rollbrett(c, x, y, w, col, tasche) {
   c.fillStyle = "#333"; [0.15, 0.85].forEach(f => { c.beginPath(); c.arc(x + w * f, y - 7, 7, 0, 7); c.fill(); });
   c.fillStyle = col; c.fillRect(x, y - 22, w, 10); c.fillStyle = "#555"; c.fillRect(x + w - 6, y - 26, 6, 18);
