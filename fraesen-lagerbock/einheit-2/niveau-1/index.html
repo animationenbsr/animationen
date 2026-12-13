@@ -15,6 +15,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--hg);positio
 nav button{flex:1 1 140px;min-height:44px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:10px;font-size:15px;font-weight:bold;padding:6px;cursor:pointer}
 nav button.on{background:var(--g);color:#fff}
 main{max-width:1000px;margin:0 auto;padding:12px}
+.fortschritt{display:flex;gap:4px;margin:8px 0}.fortschritt span{flex:1;height:10px;border-radius:5px;background:#d5e3d9;cursor:pointer}.fortschritt span.fertig{background:#7fa98b}.fortschritt span.jetzt{background:#1E5B34}
 section{display:none}section.on{display:block}
 h2{color:var(--g);font-size:21px;margin:6px 0 10px}h3{color:var(--g);margin:6px 0}
 .card{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -76,8 +77,8 @@ table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffe
 <section id="aa1">
 <h2>Arbeitsauftrag 1: Animation Fertigungsverfahren</h2>
 <div class="card">
-<p>Wähle ein Formelement. Die Animation zeigt, wie es am Lagerbock entsteht. Die Ansicht entspricht dem Schnitt A–A der Zeichnung FB-600-LB20.</p>
-<div class="teil" id="fe"></div>
+<p>Die Animation zeigt nacheinander, wie der Lagerbock aus dem Rohteil entsteht. Die Ansicht entspricht dem Schnitt A–A der Zeichnung FB-600-LB20.</p>
+<div class="fortschritt" id="fe"></div>
 <div class="svgwrap"><svg class="anim" id="sv" viewBox="0 0 1000 560" aria-label="Lagerbock im Schnitt mit Werkzeug"></svg></div><p class="hint mobil">Tipp: Bild seitlich wischen oder das Handy quer halten.</p>
 <div class="txt" id="schritttext"></div>
 <div class="ctrl">
@@ -155,6 +156,8 @@ const FE=[
  {id:'A',name:'Grundfläche A',schritte:[
   {t:'Der Messerkopf fräst die Grundfläche A eben. Die Schneiden sitzen an der Stirnseite des Fräsers. In der Maschine liegt das Teil umgedreht, hier ist es in Einbaulage gezeichnet.',v:'Stirnfräsen (Planfräsen)',an:'plan'},
   {t:'Anforderung aus der Zeichnung: Ebenheit 0,03 mm und Ra 3,2 µm. Das gelingt mit einem Schlichtschnitt.',v:'Stirnfräsen (Planfräsen), Schlichten',an:'plan'}]},
+ {id:'aus',name:'Übrige Außenflächen',schritte:[
+  {t:'Die Seitenflächen und die Oberseite werden auf das Fertigmaß 120 × 60 gefräst. Ebene Flächen fräst der Messerkopf mit der Stirn, Seitenflächen ein Fräser mit dem Umfang.',v:'Stirnfräsen und Umfangsfräsen',an:'aussen'}]},
  {id:'abs',name:'Absätze',schritte:[
   {t:'Ein Schaftfräser fräst die Absätze links und rechts. Er schneidet mit dem Umfang und mit der Stirn.',v:'Stirn-Umfangsfräsen (Eckfräsen)',an:'eck'}]},
  {id:'nut',name:'Nut 12H8',schritte:[
@@ -164,15 +167,20 @@ const FE=[
   {t:'Ein Flachsenker mit Führungszapfen senkt Ø18, 11 mm tief. Darin sitzt später der Kopf der Zylinderschraube M10.',v:'Senken (Flachsenken)',an:'senk'}]},
  {id:'d20',name:'Bohrung Ø20H7',schritte:[
   {t:'Zuerst wird mit einem kleineren Spiralbohrer vorgebohrt. Die Bohrung ist noch zu klein und rau.',v:'Bohren (Vorbohren)',an:'b20',d:0.55},
-  {t:'Ein größerer Bohrer bohrt auf. Für die Reibahle bleibt nur eine kleine Zugabe stehen.',v:'Aufbohren',an:'b20',d:0.9},
+  {t:'Ein größerer Bohrer erweitert die vorhandene Bohrung. Seine Querschneide schneidet nicht mehr mit. Er läuft deshalb ruhiger und die Bohrung wird runder. Für die Reibahle bleibt nur eine kleine Zugabe stehen.',v:'Aufbohren',an:'b20',d:0.9},
   {t:'Die Reibahle nimmt die kleine Zugabe ab. Erst jetzt stimmen Ø20H7 und Ra 1,6 µm.',v:'Reiben',an:'b20',d:1}]},
  {id:'kant',name:'Kanten',schritte:[
   {t:'Alle nicht bemaßten Kanten werden gebrochen, 0,5 × 45°. So verletzt sich niemand und das Teil liegt sauber an.',v:'Entgraten, Kanten brechen',an:'kante'}]}
 ];
-let fe=FE[1],si=0,laeuft=false,tau=0,last=0,tempo=1;
+const ST=[];FE.forEach(f=>f.schritte.forEach(x=>ST.push(Object.assign({fe:f},x))));
+let gi=0,laeuft=false,tau=0,last=0,tempo=1,fe=ST[0].fe,si=0;
 const feBox=document.getElementById('fe');
-FE.forEach(f=>{const b=document.createElement('button');b.className='btn alt';b.textContent=f.name;b.onclick=()=>{fe=f;si=0;tau=0;laeuft=true;feBox.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));zeichne();};feBox.appendChild(b);});
-feBox.children[1].classList.add('sel');
+ST.forEach((x,i)=>{const b=document.createElement('span');b.title=x.fe.name;b.onclick=()=>{gehe(i);tau=1;stopp();};feBox.appendChild(b);});
+function gehe(i){gi=Math.max(0,Math.min(i,ST.length-1));fe=ST[gi].fe;si=fe.schritte.indexOf(fe.schritte.find(y=>y.t===ST[gi].t));tau=0;
+ [...feBox.children].forEach((b,j)=>b.className=j<gi?'fertig':(j===gi?'jetzt':''));}
+function stopp(){laeuft=false;document.getElementById('play').textContent='▶ Start';}
+function fertig(id){const j=ST.findIndex(x=>x.fe.id===id);return j>=0&&j<=gi;}
+gehe(0);
 function sch(){return fe.schritte[si];}
 function zeichne(){
  const s=sch(),k=Math.min(tau,1);const besch=document.getElementById('besch').checked;
@@ -183,15 +191,22 @@ function zeichne(){
  el('rect',{x:X(-2.5),y:Y(62.5),width:125*SC,height:65*SC,fill:'none',stroke:'#aaa','stroke-dasharray':'8 6','stroke-width':2},sv);
  if(besch)el('text',{x:X(-2),y:Y(64),'font-size':18,fill:'#888'},sv).textContent='Rohteil 125 × 65';
  // Teil (grau, Schnitt)
- const fertigKontur= s.an!=='saege';
- if(fertigKontur){el('path',{d:kontur(),fill:'#d9dde2',stroke:'#333','stroke-width':3},sv);el('path',{d:kontur(),fill:'url(#sch)',stroke:'none'},sv);}
- else{el('rect',{x:X(-2.5),y:Y(62.5),width:125*SC,height:65*SC,fill:'#d9dde2',stroke:'#333','stroke-width':3},sv);}
+ const fertigKontur=fertig('abs');
+ const flaeche=d=>{el('path',{d,fill:'#d9dde2',stroke:'#333','stroke-width':3},sv);el('path',{d,fill:'url(#sch)',stroke:'none'},sv);};
+ const re=(x0,y0,x1,y1)=>`M${X(x0)},${Y(y0)} L${X(x1)},${Y(y0)} L${X(x1)},${Y(y1)} L${X(x0)},${Y(y1)} Z`;
+ if(fertigKontur)flaeche(kontur());
+ else if(fertig('aus'))flaeche(re(0,0,120,60));
+ else if(fertig('A'))flaeche(re(-2.5,0,122.5,62.5));
+ else flaeche(re(-2.5,-2.5,122.5,62.5));
  // Formelemente ausgeschnitten
  const weiss=(x,y,w,h)=>el('rect',{x:X(x),y:Y(y+h),width:w*SC,height:h*SC,fill:'#fff',stroke:'#333','stroke-width':2.5},sv);
  if(fertigKontur){
-  weiss(54,0,12,5);
-  P.lx.forEach(x=>{weiss(x-5.5,0,11,9);weiss(x-9,9,18,11);});
-  el('circle',{cx:X(60),cy:Y(38),r:10*SC,fill:'#fff',stroke:'#333','stroke-width':2.5},sv);
+  if(fertig('nut'))weiss(54,0,12,5);
+  if(fertig('d11'))P.lx.forEach(x=>{const tief=t=>Math.max(0,Math.min(t,(-60+k*(t*SC+60))/SC));
+   if(s.an==='bohr11'){const d=tief(20);if(d>0)weiss(x-5.5,20-d,11,d);}
+   else if(s.an==='senk'){weiss(x-5.5,0,11,9);const d=tief(11);weiss(x-5.5,9,11,11);if(d>0)weiss(x-9,20-d,18,d);}
+   else{weiss(x-5.5,0,11,9);weiss(x-9,9,18,11);}});
+  if(fertig('d20')&&s.an!=='b20')el('circle',{cx:X(60),cy:Y(38),r:10*SC,fill:'#fff',stroke:'#333','stroke-width':2.5},sv);
   el('line',{x1:X(60),y1:Y(46),x2:X(60),y2:Y(-4),stroke:'#555','stroke-dasharray':'14 4 3 4'},sv);
   el('line',{x1:X(48),y1:Y(38),x2:X(72),y2:Y(38),stroke:'#555','stroke-dasharray':'14 4 3 4'},sv);
  }
@@ -212,11 +227,17 @@ function zeichne(){
  if(s.an==='plan'){ // Messerkopf Ø63 von unten (Teil liegt in der Spannung umgedreht gedacht)
   hl(`M${X(0)},${Y(0)} L${X(120)},${Y(0)}`);
   const cx=X(-40)+k*(200*SC), top=Y(0)+4;
+  const xr=Math.max(X(-2.5),Math.min(cx,X(122.5)));if(xr<X(122.5))el('rect',{x:xr,y:Y(0),width:X(122.5)-xr,height:2.5*SC,fill:OR,opacity:.35,stroke:OR},sv);
   wz(cx-31.5*SC,top,63*SC,30);
   el('rect',{x:cx-12,y:top+30,width:24,height:40,fill:'#999'},sv);
   for(let i=0;i<5;i++){const xx=cx-31.5*SC+8+i*((63*SC-16)/4);el('rect',{x:xx-5,y:top-2,width:10,height:8,fill:'#ffd54f'},sv);}
   el('path',{d:`M${cx+40},${top+55} l30,0 m-8,-6 l8,6 l-8,6`,stroke:'#333','stroke-width':3,fill:'none'},sv);
   lab=[cx-31.5*SC,top+105,'Messerkopf Ø63'];
+ }
+ if(s.an==='aussen'){
+  hl(`M${X(0)},${Y(0)} L${X(0)},${Y(60)} L${X(120)},${Y(60)} L${X(120)},${Y(0)}`);
+  const rest=1-k;if(rest>0){el('path',{d:`M${X(-2.5)},${Y(0)} L${X(-2.5)},${Y(62.5)} L${X(122.5)},${Y(62.5)} L${X(122.5)},${Y(0)} L${X(120)},${Y(0)} L${X(120)},${Y(60)} L${X(0)},${Y(60)} L${X(0)},${Y(0)} Z`,fill:OR,opacity:.35*rest+.05,stroke:OR},sv);}
+  lab=[X(122.5)+12,Y(62),'Fräser'];
  }
  if(s.an==='eck'){
   hl(`M${X(0)},${Y(20)} L${X(30)},${Y(20)} L${X(30)},${Y(60)}`);hl(`M${X(90)},${Y(60)} L${X(90)},${Y(20)} L${X(120)},${Y(20)}`);
@@ -244,7 +265,7 @@ function zeichne(){
    if(s.an==='bohr11'){el('path',{d:`M${X(x-5.5)},${ytip} L${X(x)},${ytip+16} L${X(x+5.5)},${ytip} Z`,fill:ROT},sv);}
    else{el('rect',{x:X(x-5.5),y:ytip,width:11*SC,height:20,fill:'#999'},sv);}
   });
-  lab=[X(105)+55,Y(40),s.an==='bohr11'?'Spiralbohrer Ø11':'Flachsenker Ø18 mit Zapfen'];
+  lab=[X(90)+12,Y(52),s.an==='bohr11'?'Spiralbohrer Ø11':'Flachsenker Ø18 mit Zapfen'];
  }
  if(s.an==='b20'){
   const dz=s.d, r=10*SC*dz;
@@ -266,16 +287,16 @@ function zeichne(){
  if(besch){el('rect',{x:10,y:10,width:980,height:48,rx:10,fill:'#E8F0EA'},sv);
   el('text',{x:24,y:44,'font-size':26,'font-weight':'bold',fill:'#1E5B34'},sv).textContent=fe.name+': '+s.v;}
  else{el('text',{x:24,y:44,'font-size':24,fill:'#555'},sv).textContent=fe.name+': Wie heißt das Verfahren?';}
- el('text',{x:990,y:548,'font-size':16,fill:'#777','text-anchor':'end'},sv).textContent=`Schritt ${si+1} von ${fe.schritte.length}`;
+ el('text',{x:990,y:548,'font-size':16,fill:'#777','text-anchor':'end'},sv).textContent=`Schritt ${gi+1} von ${ST.length}`;
  document.getElementById('schritttext').innerHTML=(besch?`<b>${s.v}.</b> `:'')+s.t;
 }
 function loop(ts){const dt=last?(ts-last)/1000:0;last=ts;
- if(laeuft){tau+=dt*tempo/3.2;if(tau>=1.25){if(si<fe.schritte.length-1){si++;tau=0;}else{tau=0;}}}
+ if(laeuft){tau+=dt*tempo/3.2;if(tau>=1.25){if(gi<ST.length-1){gehe(gi+1);}else{tau=1;stopp();}}}
  zeichne();requestAnimationFrame(loop);}
-document.getElementById('play').onclick=e=>{laeuft=!laeuft;e.target.textContent=laeuft?'⏸ Pause':'▶ Start';};
-document.getElementById('vor').onclick=()=>{si=Math.min(si+1,fe.schritte.length-1);tau=1;laeuft=false;document.getElementById('play').textContent='▶ Start';};
-document.getElementById('zur').onclick=()=>{si=Math.max(si-1,0);tau=1;laeuft=false;document.getElementById('play').textContent='▶ Start';};
-document.getElementById('reset').onclick=()=>{si=0;tau=0;};
+document.getElementById('play').onclick=e=>{if(!laeuft&&gi===ST.length-1&&tau>=1)gehe(0);laeuft=!laeuft;e.target.textContent=laeuft?'⏸ Pause':'▶ Start';};
+document.getElementById('vor').onclick=()=>{gehe(gi+1);tau=1;stopp();};
+document.getElementById('zur').onclick=()=>{gehe(gi-1);tau=1;stopp();};
+document.getElementById('reset').onclick=()=>{gehe(0);};
 document.getElementById('tempo').oninput=e=>tempo=+e.target.value;
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.getElementById('aa1').classList.contains('on')){e.preventDefault();document.getElementById('play').click();}});
 laeuft=true;document.getElementById('play').textContent='⏸ Pause';
