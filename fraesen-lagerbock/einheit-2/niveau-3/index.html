@@ -65,7 +65,7 @@ table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffe
 <nav>
 <button data-s="start" class="on">Start</button>
 <button data-s="aa1">Arbeitsauftrag 1: Animation Fertigungsverfahren</button>
-<button data-s="aa5">Arbeitsauftrag 3 b: Arbeitsplan prüfen</button>
+<button data-s="aa5">Arbeitsauftrag 2 b: Arbeitsplan prüfen</button>
 <button data-s="hilfen">Hilfen</button>
 <button data-s="zusatz">Zusatzaufgaben</button>
 </nav>
@@ -75,7 +75,7 @@ table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffe
 <div class="card"><p>Auftrag 26-0417: Ihr fertigt 25 Lagerböcke LB-20 für das Förderband FB-600 der Brauerei in Ehingen. Bevor die Fräsmaschine belegt wird, will M. Häberle aus der Ausbildungsleitung euren <b>Arbeitsplan</b> sehen.</p>
 <p>Arbeite mit deinem Arbeitsblatt. In dieser Anwendung findest du die Teile, die das Arbeitsblatt nennt:</p>
 <ul><li><b>Arbeitsauftrag 1: Animation Fertigungsverfahren</b>: Wie entsteht welches Formelement? Die Lehrkraft zeigt sie euch, ihr könnt sie hier wiederholen.</li>
-<li><b>Arbeitsauftrag 3 b: Arbeitsplan prüfen</b>: Reihenfolge deines Arbeitsplans prüfen und als Animation abspielen.</li>
+<li><b>Arbeitsauftrag 2 b: Arbeitsplan prüfen</b>: Reihenfolge deines Arbeitsplans prüfen und als Animation abspielen.</li>
 <li><b>Hilfen</b>: Auf Niveau 3 keine Tipps, dafür Expertenrolle.</li>
 <li><b>Zusatzaufgaben</b>: Fehler im Arbeitsplan von Jonas finden, Training „Welches Verfahren schafft das?“</li></ul>
 <p>Formeln, Normen und Tabellenwerte holst du dir aus dem <b>Tabellenbuch</b>. Die Anwendung ersetzt das Tabellenbuch nicht.</p></div>
@@ -102,7 +102,7 @@ table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffe
 </section>
 
 <section id="aa5">
-<h2>Arbeitsauftrag 3 b: Arbeitsplan prüfen</h2>
+<h2>Arbeitsauftrag 2 b: Arbeitsplan prüfen</h2>
 <div class="card"><h3>Reihenfolge prüfen</h3>
 <p><b>So geht’s:</b> Tippe die Arbeitsschritte in der Reihenfolge deines Arbeitsplans an. Sie wandern nach unten in „Mein Arbeitsplan“ und bekommen eine Nummer. Verschieben: am Griff ☰ ziehen. Zurücklegen: ✕ antippen. Es gibt mehrere richtige Reihenfolgen.</p>
 <h4 class="sorth">Arbeitsschritte (noch nicht eingeplant)</h4>
@@ -362,7 +362,7 @@ document.getElementById('sortpruef').onclick=()=>{
 };
 document.getElementById('sortmisch').onclick=mischen;mischen();
 const K2FE={saeg:'roh',A:'A',ueb:'aus',abs:'abs',nut:'nut',d11:'d11',d20:'d20',ent:'kant'};
-document.getElementById('sortanim').onclick=()=>{baueST(ord.map(i=>K2FE[SCHR[i].k]).filter(Boolean));baueLeiste();gehe(0);
+document.getElementById('sortanim').onclick=()=>{if(!ord.length){document.getElementById('sortfb').innerHTML='<p class="fb">Plane zuerst Arbeitsschritte ein. Dann kannst du sie abspielen.</p>';return;}baueST(ord.map(i=>K2FE[SCHR[i].k]).filter(Boolean));baueLeiste();gehe(0);
  document.querySelector('nav button[data-s="aa1"]').click();laeuft=true;document.getElementById('play').textContent='⏸ Pause';
  document.getElementById('planhinweis').style.display='block';};
 
@@ -426,8 +426,7 @@ zeigeQuiz();
 // ================= Hilfen =================
 const HILFEN=[
  ['Arbeitsauftrag 1',['Suche im Tabellenbuch nach „Fräsen“ oder „Fertigungsverfahren“. Dort sind die Verfahren mit Bild dargestellt.','Ebene Flächen entstehen durch Fräsen, runde Löcher durch Bohren. Die Senkung für den Schraubenkopf entsteht durch Senken.','Beispiel: Grundfläche A: Stirnfräsen (Planfräsen).']],
- ['Arbeitsauftrag 2',['Suche im Tabellenbuch eine Tabelle „Rauheit“ oder „erreichbare Oberflächengüte“. Sie zeigt für jedes Verfahren den Bereich von Ra.','Vergleiche mit den Oberflächenangaben der Zeichnung: Ra 3,2 an A, Ra 6,3 allgemein, Ra 1,6 in der Bohrung.','Die Bohrung hat zusätzlich die Toleranz H7. Welches Verfahren schafft IT7 und Ra 1,6?']],
- ['Arbeitsauftrag 3',['Beginne mit dem Rohteil. Entgraten kannst du zwischendurch oder am Ende einplanen.','Zuerst grob (schruppen), dann fein (schlichten). Die Bezugsfläche A kommt vor allen anderen Feinbearbeitungen.','Mehrere Lösungen sind richtig. Prüfe deinen Plan im Teil „Arbeitsauftrag 3 b“ und spiele ihn als Animation ab.']],
+ ['Arbeitsauftrag 2',['Beginne mit dem Rohteil. Entgraten kannst du zwischendurch oder am Ende einplanen.','Zuerst grob (schruppen), dann fein (schlichten). Die Bezugsfläche A kommt vor allen anderen Feinbearbeitungen.','Mehrere Lösungen sind richtig. Prüfe deinen Plan im Teil „Arbeitsauftrag 2 b“ und spiele ihn als Animation ab.']],
  ['Zusatzaufgabe 1',['Achte auf die Bohrung Ø20H7 und darauf, ob jedes Formelement der Zeichnung vorkommt.','Ein Fehler steckt in Zeile 20.','Vergleiche Jonas’ Plan mit deinem geprüften Arbeitsplan.']]];
 const anz=NIVEAU===1?3:(NIVEAU===2?2:0);
 const hb=document.getElementById('hilfenbox');

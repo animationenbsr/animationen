@@ -61,8 +61,8 @@ select{font-size:16px;min-height:44px;border:2px solid #999;border-radius:8px;pa
 <header><h1>Einheit 3: Fräsverfahren und Spannmittel festlegen</h1><a class="badge" href="../">Niveau 1 ★</a></header>
 <nav>
 <button data-s="start" class="on">Start</button>
-<button data-s="aa2">Arbeitsauftrag 2 und 5: Animation</button>
-<button data-s="aa4">Arbeitsauftrag 4: Spannmittel</button>
+<button data-s="aa2">Animation und Arbeitsauftrag 4</button>
+<button data-s="aa4">Arbeitsauftrag 3: Spannmittel</button>
 <button data-s="hilfen">Hilfen</button>
 <button data-s="zusatz">Zusatzaufgabe: Spielfreie Spindel</button>
 </nav>
@@ -72,16 +72,16 @@ select{font-size:16px;min-height:44px;border:2px solid #999;border-radius:8px;pa
 <h2>Lagerböcke für das Förderband fräsen</h2>
 <p>Der Arbeitsplan für den Lagerbock LB-20 steht. Jetzt legt ihr fest, mit welchem Fräsverfahren, in welcher Fräsrichtung und mit welchen Spannmitteln auf der Universalfräsmaschine UF 3 gefräst wird.</p>
 <p>Ein Kollege schreibt: <i>„Ich fräse immer im Gleichlauf, das gibt die schönere Oberfläche.“</i> Die Tischspindel der UF 3 hat aber Spiel.</p>
-<ul><li><b>Arbeitsauftrag 2 und 5: Animation</b>: Fräsrichtung vergleichen und deine Entscheidung in der Simulation prüfen.</li>
-<li><b>Arbeitsauftrag 4: Spannmittel</b>: Teil a Spannmittel zuordnen, Teil b Training mit Prüfungsfragen.</li>
+<ul><li><b>Animation und Arbeitsauftrag 4</b>: Fräsrichtung vergleichen und deine Entscheidung in der Simulation prüfen.</li>
+<li><b>Arbeitsauftrag 3: Spannmittel</b>: Teil a Spannmittel zuordnen, Teil b Training mit Prüfungsfragen.</li>
 <li><b>Hilfen</b>: Bis zu drei Tipps je Arbeitsauftrag.</li>
 <li><b>Zusatzaufgabe: Spielfreie Spindel</b>: Warum CNC-Maschinen im Gleichlauf fräsen dürfen.</li></ul>
-<p class="hint">Das Tabellenbuch brauchst du bei Arbeitsauftrag 1 und 4. Es liegt neben dir.</p>
+<p class="hint">Das Tabellenbuch brauchst du bei Arbeitsauftrag 1 und 3. Es liegt neben dir.</p>
 </div>
 </section>
 
 <section id="aa2">
-<h2>Arbeitsauftrag 2 und 5: Animation</h2>
+<h2>Animation und Arbeitsauftrag 4</h2>
 <div class="card">
 <p>Ein Walzenfräser fräst die Oberseite. Der Tisch mit dem Werkstück bewegt sich nach links. Er wird von einer Gewindespindel angetrieben.</p>
 <div class="teil"><b style="align-self:center">Fräsrichtung:</b><button class="btn alt" id="rGeg">Gegenlauf</button><button class="btn alt" id="rGl">Gleichlauf</button></div>
@@ -93,13 +93,13 @@ select{font-size:16px;min-height:44px;border:2px solid #999;border-radius:8px;pa
 <label>Tempo <input type="range" id="tempo" min="0.25" max="1.5" step="0.25" value="0.75"></label>
 <label><input type="checkbox" id="besch" checked> Beschriftung</label></div>
 </div>
-<div class="card"><h3>Arbeitsauftrag 5: Entscheidung prüfen</h3>
+<div class="card"><h3>Arbeitsauftrag 4: Entscheidung prüfen</h3>
 <p>Stelle in der Animation jeweils die Maschine und die Fräsrichtung ein. Beantworte dann die Fragen.</p>
 <div id="pruefbox"></div><div class="erg" id="perg"></div></div>
 </section>
 
 <section id="aa4">
-<h2>Arbeitsauftrag 4: Spannmittel</h2>
+<h2>Arbeitsauftrag 3: Spannmittel</h2>
 <div class="card"><h3>Teil a: Spannmittel zuordnen</h3>
 <p>Wähle für jedes Werkstück und Werkzeug das passende Spannmittel. Dann tippe auf „Prüfen“. Übertrage das Ergebnis in den Arbeitsplan im Arbeitsblatt.</p>
 <div id="zuord"></div>
@@ -342,14 +342,13 @@ mc(document.getElementById('quizbox'),[
 // ================= Hilfen =================
 const HILFEN=[
  ['Arbeitsauftrag 1',['Sieh dir an, welche Schneiden die Fläche erzeugen: am Umfang, an der Stirn oder beide.','Im Tabellenbuch stehen die Fräsverfahren beim Fräsen. Achte auf die Lage der Fräserachse zur Fläche.','Messerkopf auf der Fläche: Stirnfräsen. Walzenfräser: Umfangsfräsen.']],
- ['Arbeitsauftrag 2',['Wähle in der Animation „1 Bewegung“. Vergleiche die Drehrichtung unten am Fräser mit der Bewegung des Tisches.','Schalte dann „2 Spandicke“ und „3 Kraft“ ein. Wo beginnt der Span, wohin zeigt die Kraft?','Gleichlauf: Span beginnt dick, Kraft zieht in Vorschubrichtung. Gegenlauf: Span beginnt bei null, Kraft wirkt gegen den Vorschub und hebt an.']],
- ['Arbeitsauftrag 3',['Gib dem Kollegen zuerst recht, wo er recht hat.','Erkläre dann mit „4 Spindelspiel“, was an der UF 3 passiert.','Satzanfang: „Du hast recht, die Oberfläche wird im Gleichlauf besser. An der UF 3 …“']],
- ['Arbeitsauftrag 4 (Spannmittel)',['Unterscheide: Was hält das Werkstück, was hält das Werkzeug?','Achte beim Werkzeug auf den Schaft: Zylinderschaft, Morsekegel oder eine Bohrung.','Werkstück: Schraubstock mit Parallelunterlagen. Messerkopf: Aufsteckfräserdorn.']],
- ['Arbeitsauftrag 4 (Arbeitsplan)',['Die Zeilen kommen aus deinem Arbeitsplan aus Einheit 2.','Die Fräsrichtung ist für alle Fräsarbeiten auf der UF 3 gleich. Beim Bohren gibt es keine Fräsrichtung.','Zeile 30: Stirnfräsen, Gegenlauf, Schraubstock mit Parallelunterlagen, Messerkopf auf Aufsteckfräserdorn.']],
- ['Arbeitsauftrag 5',['Beantworte die Fragen unter der Animation der Reihe nach.','Stelle zuerst „UF 3“ und „Gleichlauf“ ein, dann „CNC-Maschine“.','Für die UF 3 gilt Gegenlauf. Gleichlauf geht nur an spielfreien Maschinen.']]];
+ ['Arbeitsauftrag 2',['Gib dem Kollegen zuerst recht, wo er recht hat.','Erkläre dann mit „4 Spindelspiel“, was an der UF 3 passiert.','Satzanfang: „Du hast recht, die Oberfläche wird im Gleichlauf besser. An der UF 3 …“']],
+ ['Arbeitsauftrag 3 (Spannmittel)',['Unterscheide: Was hält das Werkstück, was hält das Werkzeug?','Achte beim Werkzeug auf den Schaft: Zylinderschaft, Morsekegel oder eine Bohrung.','Werkstück: Schraubstock mit Parallelunterlagen. Messerkopf: Aufsteckfräserdorn.']],
+ ['Arbeitsauftrag 3 (Arbeitsplan)',['Die Zeilen kommen aus deinem Arbeitsplan aus Einheit 2.','Die Fräsrichtung ist für alle Fräsarbeiten auf der UF 3 gleich. Beim Bohren gibt es keine Fräsrichtung.','Zeile 30: Stirnfräsen, Gegenlauf, Schraubstock mit Parallelunterlagen, Messerkopf auf Aufsteckfräserdorn.']],
+ ['Arbeitsauftrag 4',['Beantworte die Fragen unter der Animation der Reihe nach.','Stelle zuerst „UF 3“ und „Gleichlauf“ ein, dann „CNC-Maschine“.','Für die UF 3 gilt Gegenlauf. Gleichlauf geht nur an spielfreien Maschinen.']]];
 const anz=NIVEAU===1?3:(NIVEAU===2?2:0);
 const hb=document.getElementById('hilfenbox');
-if(anz===0)hb.innerHTML='<div class="card"><p>Auf Niveau 3 arbeitest du ohne Tipps. Wenn du fertig bist: Hilf als Expertin oder Experte anderen, ohne die Lösung zu verraten. Dann das Training in Arbeitsauftrag 4 Teil b und die Zusatzaufgabe.</p></div>';
+if(anz===0)hb.innerHTML='<div class="card"><p>Auf Niveau 3 arbeitest du ohne Tipps. Wenn du fertig bist: Hilf als Expertin oder Experte anderen, ohne die Lösung zu verraten. Dann das Training in Arbeitsauftrag 3 Teil b und die Zusatzaufgabe.</p></div>';
 else hb.innerHTML=HILFEN.map(([a,t],i)=>`<details class="aa"><summary>${a}</summary>${t.slice(0,anz).map((x,j)=>`<button class="btn alt" onclick="document.getElementById('t${i}_${j}').classList.add('zeigen')">Tipp ${j+1}</button><div class="tipp" id="t${i}_${j}">${x}</div>`).join('')}</details>`).join('');
 
 // ================= Zusatz: Kugelgewindetrieb =================
