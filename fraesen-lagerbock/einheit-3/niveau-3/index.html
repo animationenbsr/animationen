@@ -55,6 +55,7 @@ select{font-size:16px;min-height:44px;border:2px solid #999;border-radius:8px;pa
 .zrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:2px solid #999;border-radius:10px;padding:8px;margin:6px 0}.zrow span{flex:1 1 220px}
 .zrow.ok{border-color:#2e7d32;background:#e8f5e9}.zrow.falsch{border-color:var(--rot);background:#ffebee}
 .btn.an{background:var(--g);color:#fff}
+.kette{margin:4px 0 0;padding-left:22px}.kette li{margin:3px 0;padding:4px 6px;border-radius:6px;color:#555}.kette li.jetzt{background:#ffebee;color:#000;font-weight:bold;border-left:5px solid #c62828}
 </style>
 </head>
 <body>
@@ -86,7 +87,6 @@ select{font-size:16px;min-height:44px;border:2px solid #999;border-radius:8px;pa
 <p>Ein Walzenfräser fräst die Oberseite. Der Tisch mit dem Werkstück bewegt sich nach links. Er wird von einer Gewindespindel angetrieben.</p>
 <div class="teil"><b style="align-self:center">Fräsrichtung:</b><button class="btn alt" id="rGeg">Gegenlauf</button><button class="btn alt" id="rGl">Gleichlauf</button></div>
 <div class="teil"><b style="align-self:center">Maschine:</b><button class="btn alt" id="mUF">UF 3 (Spindel mit Spiel)</button><button class="btn alt" id="mCNC">CNC-Maschine (spielfrei)</button></div>
-<div class="teil"><b style="align-self:center">Erklärung:</b><button class="btn alt" data-f="1">1 Bewegung</button><button class="btn alt" data-f="2">2 Spandicke</button><button class="btn alt" data-f="3">3 Kraft</button><button class="btn alt" data-f="4">4 Spindelspiel</button><button class="btn alt" data-f="0">Alles</button></div>
 <div class="svgwrap"><svg class="anim" id="sv" viewBox="0 0 1000 600" aria-label="Walzenfräser fräst Werkstück, Tisch mit Spindel"></svg></div><p class="hint mobil">Tipp: Bild seitlich wischen oder das Handy quer halten.</p>
 <div class="txt" id="atext"></div>
 <div class="ctrl"><button class="btn" id="play">⏸ Pause</button>
@@ -146,7 +146,7 @@ const A1=Math.PI/2;
 const XE=C.x+Math.sqrt(R*R-(YU-C.y)**2);
 let dir=-1, spiel=true, fokus=0, laeuft=true, tempo=0.75;
 let phi=0, sp=0, lead=0, X0=C.x-30, ruck=0, last=0;
-const OMEGA=2*Math.PI*0.15, V=40, S=10;
+const OMEGA=2*Math.PI*0.15, V=40, S=26; let ziel=0, fxNow=0, anl=0;
 const ROT='#c62828',OR='#ff8c00',BL='#1565c0',G='#1E5B34';
 function wink(a){a%=2*Math.PI;if(a<0)a+=2*Math.PI;return a;}
 function eingriff(){const z=[];for(let k=0;k<Z;k++){const a=wink(phi+k*2*Math.PI/Z);if(a>=A0&&a<=A1)z.push({k,a,h:(A1-a)/(A1-A0)});}return z;}
@@ -156,8 +156,11 @@ function schritt(dt){
  const z=eingriff();
  const fx=z.reduce((s,t)=>s+dir*(-Math.sin(t.a))*t.h,0); // <0: Kraft nach links = in Vorschubrichtung
  const s=spiel?S:0;
- if(fx<-0.12&&s>0){if(lead<s-0.5){ruck=0.5;}lead=s;}
- else{lead=Math.max(0,lead-V*dt);}
+ fxNow=fx;
+ anl=lead===0?anl+dt:0;
+ if(fx<-0.12&&s>0){if(ziel<s-0.5&&lead===0&&anl>1.4){ruck=1.0;ziel=s;}}
+ if(ziel>0&&lead<ziel){lead=Math.min(ziel,lead+V*5*dt);}
+ else if(ruck<=0){ziel=0;lead=Math.max(0,lead-V*0.6*dt);}
  ruck=Math.max(0,ruck-dt);
  if(X0-sp-lead<C.x-1300){sp=0;lead=0;}
 }
@@ -166,7 +169,7 @@ function zeichne(){
  const f=n=>fokus===0||fokus===n;
  sv.innerHTML='';
  const xw=X0-sp-lead; // linke Kante Werkstück
- const shake=ruck>0?Math.sin(ruck*80)*3:0;
+ const shake=ruck>0?Math.sin(ruck*80)*6:0;
  // Tisch
  el('rect',{x:xw-60,y:YT,width:1500,height:34,fill:'#8d99a6',stroke:'#444','stroke-width':2},sv);
  for(let i=0;i<30;i++)el('rect',{x:xw-40+i*50,y:YT+8,width:24,height:18,fill:'#6f7b88'},sv);
@@ -236,20 +239,29 @@ function zeichne(){
  }
  // 4 Spindelspiel (Lupe)
  if(f(4)){
-  const bx=600,by=492;
-  el('rect',{x:bx,y:by,width:380,height:102,rx:10,fill:'#fff',stroke:'#444','stroke-width':2},sv);
-  txt(sv,bx+10,by+20,'Lupe: Spindel und Mutter',{'font-size':16,'font-weight':'bold'});
-  const vor=spiel&&lead>S*0.6;
-  txt(sv,bx+10,by+40,!spiel?'Kein Spiel: Mutter sitzt fest.':(vor?'Tisch vorgesprungen: Mutter an der anderen Flanke':'Mutter liegt an der treibenden Flanke'),{'font-size':15,fill:vor?ROT:(spiel?'#333':G)});
-  const yz=by+94, z1=bx+100, z2=bx+230; // Spindelzähne
-  [z1,z2].forEach(x=>el('path',{d:`M${x},${yz} L${x+40},${yz-44} L${x+80},${yz} Z`,fill:'#b0b8c0',stroke:'#444','stroke-width':2},sv));
-  // Mutterzahn zwischen den Spindelzähnen: Lücke oben von z1+60 bis z2+20
-  const breite=spiel?30:0, rechts=z2+20-28, tip=rechts-(spiel?lead/S*breite:0);
-  el('path',{d:`M${tip-28},${yz-44} L${tip},${yz} L${tip+28},${yz-44} Z`,fill:'#e0b44c',stroke:'#444','stroke-width':2},sv);
+  const bx=560,by=486;
+  el('rect',{x:bx,y:by,width:430,height:110,rx:10,fill:'#fff',stroke:'#444','stroke-width':2},sv);
+  txt(sv,bx+10,by+20,'Lupe: Gewindespindel und Mutter',{'font-size':16,'font-weight':'bold'});
+  const vor=spiel&&lead>S*0.5;
+  txt(sv,bx+10,by+40,!spiel?'Kein Spiel: Mutter sitzt fest.':(vor?'Mutter an der anderen Flanke: Tisch ist vorgesprungen!':'Spindel schiebt die Mutter (treibende Flanke liegt an)'),{'font-size':15,fill:vor?ROT:(spiel?'#333':G),'font-weight':vor?'bold':'normal'});
+  const yz=by+104, z1=bx+90, z2=bx+250, hz=52; // Spindelzähne
+  [z1,z2].forEach(x=>el('path',{d:`M${x},${yz} L${x+50},${yz-hz} L${x+100},${yz} Z`,fill:'#b0b8c0',stroke:'#444','stroke-width':2},sv));
+  // Mutterzahn: rechts = an der treibenden Flanke (z2 links), links = vorgesprungen (an z1 rechts)
+  const breite=spiel?44:0, k=spiel?Math.min(lead/S,1):0;
+  const tipR=z2+50-30, tip=tipR-k*breite;
+  el('path',{d:`M${tip-30},${yz-hz} L${tip},${yz} L${tip+30},${yz-hz} Z`,fill:'#e0b44c',stroke:'#444','stroke-width':2},sv);
+  if(spiel){
+   // Spalt markieren
+   const gx1=vor?tip+15:z1+75, gx2=vor?z2+25:tip-15, gy=yz-hz/2;
+   el('line',{x1:gx1,y1:gy,x2:gx2,y2:gy,stroke:ROT,'stroke-width':3},sv);
+   txt(sv,(gx1+gx2)/2,gy-8,'Spiel',{'font-size':14,fill:ROT,'text-anchor':'middle','font-weight':'bold'});
+   if(dir>0&&fxNow<-0.12)pfeil(sv,tip+40,yz-hz-6,tip-20,yz-hz-6,ROT,4);
+  }
+  txt(sv,bx+420,by+20,'Spiel stark vergrößert',{'font-size':12,fill:'#777','text-anchor':'end'});
  }
  if(ruck>0){el('rect',{x:300,y:300-30,width:0,height:0},sv);
-  el('rect',{x:250,y:YT+44,width:420,height:40,rx:8,fill:ROT,opacity:.9},sv);
-  txt(sv,460,YT+71,'Ruck! Der Tisch springt um das Spiel vor.',{'font-size':19,fill:'#fff','text-anchor':'middle','font-weight':'bold'});}
+  el('rect',{x:190,y:YT+44,width:540,height:40,rx:8,fill:ROT,opacity:.9},sv);
+  txt(sv,460,YT+71,'Ruck! Der Tisch springt um das Spiel nach vorn.',{'font-size':19,fill:'#fff','text-anchor':'middle','font-weight':'bold'});}
  // Titel
  el('rect',{x:240,y:6,width:520,height:40,rx:10,fill:'#E8F0EA'},sv);
  txt(sv,500,34,besch||NIVEAU<3?(dir>0?'Gleichlauffräsen':'Gegenlauffräsen')+' · '+(spiel?'UF 3 mit Spindelspiel':'CNC spielfrei'):'Welche Fräsrichtung ist das?',{'font-size':22,'font-weight':'bold',fill:G,'text-anchor':'middle'});
@@ -262,23 +274,27 @@ const TX={
    '-1':'<b>Spandicke:</b> Die Schneide tritt unten auf der fertigen Fläche ein. Der Span beginnt bei null. Die Schneide rutscht erst und reibt. Das erhöht den Verschleiß.'},
  3:{1:'<b>Kraft:</b> Die Schnittkraft zieht das Werkstück in Vorschubrichtung und drückt es auf den Tisch.',
    '-1':'<b>Kraft:</b> Die Schnittkraft wirkt gegen den Vorschub und hebt das Werkstück an. Es muss deshalb fest gespannt sein.'},
- 4:{'1s':'<b>Spindelspiel:</b> Die Kraft zieht den Tisch nach vorn. Die Mutter springt über das Spiel an die andere Flanke. Der Fräser hakt ein, es rattert. Werkzeug und Werkstück können brechen.',
+ 4:{'1s':'<b>Spindelspiel:</b> Zwischen Spindel und Mutter ist Spiel. Im Gleichlauf zieht die Kraft den Tisch über dieses Spiel nach vorn. Achte auf die Lupe unten rechts.',
    '-1s':'<b>Spindelspiel:</b> Die Kraft drückt den Tisch gegen den Vorschub. Die Mutter bleibt an der treibenden Flanke. Das Spiel bleibt geschlossen, der Tisch läuft ruhig.',
    '1c':'<b>Spielfreie Spindel:</b> Die Kraft zieht in Vorschubrichtung, aber es gibt kein Spiel. Der Tisch kann nicht springen. Gleichlauf ist hier möglich.',
    '-1c':'<b>Spielfreie Spindel:</b> Kein Spiel vorhanden. Der Tisch läuft ruhig.'}};
 let altT='';
+const KETTE=['Die Schneide tritt oben dick ein. Die Schnittkraft zieht das Werkstück und den Tisch nach links, also in Vorschubrichtung.',
+ 'Die Kraft zieht stärker, als die Spindel den Tisch schiebt. Die Mutter hebt von der treibenden Flanke ab.',
+ 'Nichts hält den Tisch mehr fest. Er springt um das Spiel nach vorn.',
+ 'Der Fräser bekommt plötzlich einen viel zu dicken Span. Er hakt ein, der Tisch ruckt. Schneiden oder Fräser können brechen.',
+ 'Die Spindel holt das Spiel langsam wieder auf. Dann beginnt alles von vorn. So entsteht das Rattern.'];
+function phase(){if(ruck>0.6||(ziel>0&&lead<ziel))return 2;if(ruck>0)return 3;if(lead>0.5)return 4;return anl<0.7?0:1;}
 function erklaere(){const besch=document.getElementById('besch').checked;let h;
  const k4=TX[4][dir+(spiel?'s':'c')];
- if(fokus===0)h=[TX[1][dir],TX[2][dir],TX[3][dir],k4].join(' ');
- else if(fokus===4)h=k4;else h=TX[fokus][dir];
+ h='<p>'+[TX[1][dir],TX[2][dir],TX[3][dir]].join(' ')+'</p><p>'+k4+'</p>';
+ if(dir>0&&spiel){const ph=phase();h+='<p><b>Warum ruckelt es? Schritt für Schritt:</b></p><ol class="kette">'+KETTE.map((t,i)=>`<li${i===ph?' class="jetzt"':''}>${t}</li>`).join('')+'</ol>';}
  if(!besch&&NIVEAU===3)h='Beobachte Drehrichtung, Spandicke, Kraft und Tisch. Wie heißt die Fräsrichtung? Schalte die Beschriftung ein, um dich zu prüfen.';
  if(h!==altT){document.getElementById('atext').innerHTML=h;altT=h;}}
 function setR(d){dir=d;document.getElementById('rGl').classList.toggle('sel',d>0);document.getElementById('rGeg').classList.toggle('sel',d<0);lead=0;}
 function setM(s){spiel=s;document.getElementById('mUF').classList.toggle('sel',s);document.getElementById('mCNC').classList.toggle('sel',!s);lead=0;}
 document.getElementById('rGl').onclick=()=>setR(1);document.getElementById('rGeg').onclick=()=>setR(-1);
 document.getElementById('mUF').onclick=()=>setM(true);document.getElementById('mCNC').onclick=()=>setM(false);
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fokus=+b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('sel',x===b));});
-document.querySelector('[data-f="0"]').classList.add('sel');
 setR(-1);setM(true);
 document.getElementById('play').onclick=e=>{laeuft=!laeuft;e.target.textContent=laeuft?'⏸ Pause':'▶ Start';};
 document.getElementById('tempo').oninput=e=>tempo=+e.target.value;
@@ -342,7 +358,7 @@ mc(document.getElementById('quizbox'),[
 // ================= Hilfen =================
 const HILFEN=[
  ['Arbeitsauftrag 1',['Sieh dir an, welche Schneiden die Fläche erzeugen: am Umfang, an der Stirn oder beide.','Im Tabellenbuch stehen die Fräsverfahren beim Fräsen. Achte auf die Lage der Fräserachse zur Fläche.','Messerkopf auf der Fläche: Stirnfräsen. Walzenfräser: Umfangsfräsen.']],
- ['Arbeitsauftrag 2',['Gib dem Kollegen zuerst recht, wo er recht hat.','Erkläre dann mit „4 Spindelspiel“, was an der UF 3 passiert.','Satzanfang: „Du hast recht, die Oberfläche wird im Gleichlauf besser. An der UF 3 …“']],
+ ['Arbeitsauftrag 2',['Gib dem Kollegen zuerst recht, wo er recht hat.','Stelle in der Animation UF 3 und Gleichlauf ein. Lies die Schritte unter „Warum ruckelt es?“ und schau in die Lupe.','Satzanfang: „Du hast recht, die Oberfläche wird im Gleichlauf besser. An der UF 3 …“']],
  ['Arbeitsauftrag 3 (Spannmittel)',['Unterscheide: Was hält das Werkstück, was hält das Werkzeug?','Achte beim Werkzeug auf den Schaft: Zylinderschaft, Morsekegel oder eine Bohrung.','Werkstück: Schraubstock mit Parallelunterlagen. Messerkopf: Aufsteckfräserdorn.']],
  ['Arbeitsauftrag 3 (Arbeitsplan)',['Die Zeilen kommen aus deinem Arbeitsplan aus Einheit 2.','Die Fräsrichtung ist für alle Fräsarbeiten auf der UF 3 gleich. Beim Bohren gibt es keine Fräsrichtung.','Zeile 30: Stirnfräsen, Gegenlauf, Schraubstock mit Parallelunterlagen, Messerkopf auf Aufsteckfräserdorn.']],
  ['Arbeitsauftrag 4',['Beantworte die Fragen unter der Animation der Reihe nach.','Stelle zuerst „UF 3“ und „Gleichlauf“ ein, dann „CNC-Maschine“.','Für die UF 3 gilt Gegenlauf. Gleichlauf geht nur an spielfreien Maschinen.']]];
