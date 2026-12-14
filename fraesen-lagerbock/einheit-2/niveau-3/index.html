@@ -58,19 +58,19 @@ table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffe
 <nav>
 <button data-s="start" class="on">Start</button>
 <button data-s="aa1">Arbeitsauftrag 1: Animation Fertigungsverfahren</button>
-<button data-s="aa5">Arbeitsauftrag 5: Arbeitsplan prüfen</button>
+<button data-s="aa5">Arbeitsauftrag 3 b: Arbeitsplan prüfen</button>
 <button data-s="hilfen">Hilfen</button>
-<button data-s="zusatz">Zusatzaufgabe: Reiben oder Feinbohren</button>
+<button data-s="zusatz">Zusatzaufgaben</button>
 </nav>
 <main>
 <section id="start" class="on">
 <h2>Willkommen</h2>
 <div class="card"><p>Auftrag 26-0417: Ihr fertigt 25 Lagerböcke LB-20 für das Förderband FB-600 der Brauerei in Ehingen. Bevor die Fräsmaschine belegt wird, will M. Häberle aus der Ausbildungsleitung euren <b>Arbeitsplan</b> sehen.</p>
 <p>Arbeite mit deinem Arbeitsblatt. In dieser Anwendung findest du die Teile, die das Arbeitsblatt nennt:</p>
-<ul><li><b>Arbeitsauftrag 1: Animation Fertigungsverfahren</b>: Wie entsteht welches Formelement?</li>
-<li><b>Arbeitsauftrag 5: Arbeitsplan prüfen</b>: Teil a Reihenfolge prüfen, Teil b Fehler im Arbeitsplan von Jonas finden, Teil c Training „Welches Verfahren schafft das?“</li>
+<ul><li><b>Arbeitsauftrag 1: Animation Fertigungsverfahren</b>: Wie entsteht welches Formelement? Die Lehrkraft zeigt sie euch, ihr könnt sie hier wiederholen.</li>
+<li><b>Arbeitsauftrag 3 b: Arbeitsplan prüfen</b>: Reihenfolge deines Arbeitsplans prüfen und als Animation abspielen.</li>
 <li><b>Hilfen</b>: Auf Niveau 3 keine Tipps, dafür Expertenrolle.</li>
-<li><b>Zusatzaufgabe: Reiben oder Feinbohren</b></li></ul>
+<li><b>Zusatzaufgaben</b>: Fehler im Arbeitsplan von Jonas finden, Training „Welches Verfahren schafft das?“</li></ul>
 <p>Formeln, Normen und Tabellenwerte holst du dir aus dem <b>Tabellenbuch</b>. Die Anwendung ersetzt das Tabellenbuch nicht.</p></div>
 </section>
 
@@ -78,6 +78,7 @@ table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffe
 <h2>Arbeitsauftrag 1: Animation Fertigungsverfahren</h2>
 <div class="card">
 <p>Die Animation zeigt nacheinander, wie der Lagerbock aus dem Rohteil entsteht. Die Ansicht entspricht dem Schnitt A–A der Zeichnung FB-600-LB20.</p>
+<p class="hint" id="planhinweis" style="display:none"><b>Dein Arbeitsplan wird abgespielt.</b> <button class="btn alt" onclick="baueST();baueLeiste();gehe(0);this.parentNode.style.display='none'">Normale Reihenfolge</button></p>
 <div class="fortschritt" id="fe"></div>
 <div class="svgwrap"><svg class="anim" id="sv" viewBox="0 0 1000 560" aria-label="Lagerbock im Schnitt mit Werkzeug"></svg></div><p class="hint mobil">Tipp: Bild seitlich wischen oder das Handy quer halten.</p>
 <div class="txt" id="schritttext"></div>
@@ -94,43 +95,33 @@ table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffe
 </section>
 
 <section id="aa5">
-<h2>Arbeitsauftrag 5: Arbeitsplan prüfen</h2>
-<div class="card"><h3>Teil a: Reihenfolge prüfen</h3>
-<p>Bringe die Arbeitsschritte in die Reihenfolge aus deinem Arbeitsplan. Tippe auf ▲ oder ▼. Dann tippe auf „Prüfen“.</p>
+<h2>Arbeitsauftrag 3 b: Arbeitsplan prüfen</h2>
+<div class="card"><h3>Reihenfolge prüfen</h3>
+<p>Bringe die Arbeitsschritte in die Reihenfolge aus deinem Arbeitsplan. Tippe auf ▲ oder ▼. Dann tippe auf „Prüfen“. Es gibt mehrere richtige Reihenfolgen. Mit „Als Animation abspielen“ siehst du, wie der Lagerbock nach deinem Plan entsteht.</p>
 <ul class="liste" id="sortliste"></ul>
-<div class="ctrl"><button class="btn" id="sortpruef">Prüfen</button><button class="btn alt" id="sortmisch">Neu mischen</button></div>
+<div class="ctrl"><button class="btn" id="sortpruef">Prüfen</button><button class="btn" id="sortanim">▶ Als Animation abspielen</button><button class="btn alt" id="sortmisch">Neu mischen</button></div>
 <div id="sortfb"></div></div>
 
-<div class="card"><h3>Teil b: Fehler im Arbeitsplan von Jonas finden</h3>
+</section>
+
+<section id="hilfen"><h2>Hilfen</h2><div id="hilfenbox"></div></section>
+
+<section id="zusatz">
+<h2>Zusatzaufgaben</h2>
+<div class="card"><h3>Zusatzaufgabe 1: Fehler im Arbeitsplan von Jonas finden</h3>
 <p>Jonas aus dem 1. Lehrjahr hat diesen Arbeitsplan geschrieben. Er enthält <b>drei Fehler</b>. Tippe die fehlerhaften Zeilen an. Bei einem Fehler, der eine Zeile betrifft, die fehlt, tippe auf „Es fehlt ein Schritt“.</p>
 <table class="ap" id="jonas"></table>
 <div class="ctrl"><button class="btn alt" id="fehlt">Es fehlt ein Schritt</button><button class="btn" id="jpruef">Prüfen</button><button class="btn alt" id="jreset">Zurücksetzen</button></div>
 <div id="jfb"></div>
 <div id="jgrund"></div></div>
 
-<div class="card"><h3>Teil c: Training „Welches Verfahren schafft das?“</h3>
-<p>Für alle, die fertig sind: 10 Fragen zu Toleranzen, Oberflächen und Verfahren. Nutze dein Tabellenbuch.</p>
+<div class="card"><h3>Zusatzaufgabe 2: Arbeitsplan für die Führungsleiste</h3>
+<p>Diese Aufgabe steht auf deinem Arbeitsblatt. Die Führungsleiste Pos. 5 (12h9 × 8 × 40, S235JR) sitzt in der Nut 12H8 des Lagerbocks. Erstelle für sie einen eigenen Arbeitsplan. Gehe vor wie beim Lagerbock: Rohteil, schruppen, Bezugsfläche zuerst schlichten, Passmaß 12h9 zum Schluss.</p></div>
+<div class="card"><h3>Zusatzaufgabe 3: Training „Welches Verfahren schafft das?“</h3>
+<p>10 Fragen zu Toleranzen, Oberflächen und Verfahren. Nutze dein Tabellenbuch.</p>
 <div id="quizbox"></div><div class="erg" id="qerg"></div></div>
-</section>
 
-<section id="hilfen"><h2>Hilfen</h2><div id="hilfenbox"></div></section>
 
-<section id="zusatz">
-<h2>Zusatzaufgabe: Reiben oder Feinbohren</h2>
-<div class="card">
-<p>Ein Kollege schlägt vor, die Bohrung Ø20H7 nicht zu reiben, sondern mit einem <b>Feinbohrkopf (Ausdrehkopf)</b> fertig zu bohren.</p>
-<svg class="anim" viewBox="0 0 1000 380" id="zsv"></svg>
-<h3>Reiben</h3>
-<ul><li>Die Reibahle hat viele Schneiden und nimmt nur eine kleine Zugabe ab.</li>
-<li>Der Durchmesser kommt vom Werkzeug. Für Ø20H7 braucht man eine Reibahle Ø20H7.</li>
-<li>Die Reibahle folgt der vorgebohrten Bohrung. Sie korrigiert die Lage und die Richtung der Bohrung nicht.</li>
-<li>Schnell und einfach, auch auf einer Universalfräsmaschine.</li></ul>
-<h3>Feinbohren</h3>
-<ul><li>Eine einzelne Schneide sitzt in einem verstellbaren Bohrkopf. Der Durchmesser wird an einer Skala eingestellt.</li>
-<li>Die Schneide läuft um die Spindelachse. So wird die Bohrung auch in der Lage und Richtung korrigiert.</li>
-<li>Jeder Durchmesser ist möglich, aber das Einstellen und Probebohren kostet Zeit.</li></ul>
-<p class="hint">Denke an die Parallelität 0,02 mm der Bohrungsachse zur Bezugsfläche A. Welches Verfahren hilft dabei mehr?</p>
-</div>
 </section>
 </main>
 <script>
@@ -172,10 +163,10 @@ const FE=[
  {id:'kant',name:'Kanten',schritte:[
   {t:'Alle nicht bemaßten Kanten werden gebrochen, 0,5 × 45°. So verletzt sich niemand und das Teil liegt sauber an.',v:'Entgraten, Kanten brechen',an:'kante'}]}
 ];
-const ST=[];FE.forEach(f=>f.schritte.forEach(x=>ST.push(Object.assign({fe:f},x))));
+const ST=[];function baueST(ids){ST.length=0;(ids||FE.map(f=>f.id)).forEach(id=>{const f=FE.find(g=>g.id===id);if(f)f.schritte.forEach(x=>ST.push(Object.assign({fe:f},x)));});}baueST();
 let gi=0,laeuft=false,tau=0,last=0,tempo=1,fe=ST[0].fe,si=0;
 const feBox=document.getElementById('fe');
-ST.forEach((x,i)=>{const b=document.createElement('span');b.title=x.fe.name;b.onclick=()=>{gehe(i);tau=1;stopp();};feBox.appendChild(b);});
+function baueLeiste(){feBox.innerHTML='';ST.forEach((x,i)=>{const b=document.createElement('span');b.title=x.fe.name;b.onclick=()=>{gehe(i);tau=1;stopp();};feBox.appendChild(b);});}baueLeiste();
 function gehe(i){gi=Math.max(0,Math.min(i,ST.length-1));fe=ST[gi].fe;si=fe.schritte.indexOf(fe.schritte.find(y=>y.t===ST[gi].t));tau=0;
  [...feBox.children].forEach((b,j)=>b.className=j<gi?'fertig':(j===gi?'jetzt':''));}
 function stopp(){laeuft=false;document.getElementById('play').textContent='▶ Start';}
@@ -328,8 +319,8 @@ const REGELN=[
  {vor:'A',nach:['ueb','abs','nut','d11','d20','ent'],m:'Die Grundfläche A ist die Bezugsfläche. Parallelität und Rechtwinkligkeit beziehen sich auf A. Beim Spannen liegt das Teil auf A auf. Deshalb wird A zuerst geschlichtet.'},
  {vor:'ueb',nach:['abs','d11','d20','ent'],m:'Erst die Außenflächen schlichten. Von ihnen aus werden Absätze und Bohrungen gemessen und angerissen.'},
  {vor:'abs',nach:['d11','ent'],m:'Die Senkung Ø18 liegt auf der Oberseite des Fußes. Diese Fläche entsteht erst beim Fräsen der Absätze.'},
- {vor:'nut',nach:['d20','ent'],m:'Die Passbohrung Ø20H7 kommt zum Schluss. Spätere Fräsarbeiten könnten sie beschädigen oder verziehen.'},
- {vor:'abs',nach:['d20'],m:'Die Passbohrung Ø20H7 kommt nach allen Fräsarbeiten.'},
+ {vor:'nut',nach:['ent'],m:'Entgraten kommt ganz am Ende, wenn alle Grate entstanden sind.'},
+ {vor:'ueb',nach:['d20'],m:'Die Passbohrung Ø20H7 bezieht sich auf die fertigen Flächen. Sie kommt nach dem Schlichten der Außenflächen.'},
  {vor:'d11',nach:['ent'],m:'Entgraten kommt ganz am Ende, wenn alle Grate entstanden sind.'},
  {vor:'d20',nach:['ent'],m:'Entgraten kommt ganz am Ende, wenn alle Grate entstanden sind.'}];
 document.getElementById('sortpruef').onclick=()=>{
@@ -338,11 +329,15 @@ document.getElementById('sortpruef').onclick=()=>{
   nach.forEach(n=>{if(pos[r.vor]>pos[n]){if(!fehler.includes(r.m))fehler.push(r.m);falsch.add(pos[r.vor]);falsch.add(pos[n]);}});});
  zeigeListe(falsch);
  const fb=document.getElementById('sortfb');
- if(!fehler.length){fb.innerHTML='<p class="fb gut"><b>Richtig!</b> Die Reihenfolge ist fachlich begründet. Kleine Abweichungen (zum Beispiel Nut vor den Absätzen) sind auch erlaubt. Übertrage Korrekturen in deinen Arbeitsplan.</p>';}
+ if(!fehler.length){fb.innerHTML='<p class="fb gut"><b>Richtig!</b> Die Reihenfolge ist fachlich begründet. Es gibt mehrere richtige Lösungen, zum Beispiel Nut vor oder nach der Passbohrung. Übertrage Korrekturen in deinen Arbeitsplan.</p>';}
  else{const zeig=NIVEAU===3?fehler.slice(0,1).map(()=>'Noch nicht richtig. Prüfe die rot markierten Schritte. Welche Regel ist verletzt?'):fehler.slice(0,NIVEAU===1?3:1);
   fb.innerHTML=zeig.map(m=>`<p class="fb">${m}</p>`).join('');}
 };
 document.getElementById('sortmisch').onclick=mischen;mischen();
+const K2FE={saeg:'roh',A:'A',ueb:'aus',abs:'abs',nut:'nut',d11:'d11',d20:'d20',ent:'kant'};
+document.getElementById('sortanim').onclick=()=>{baueST(ord.map(i=>K2FE[SCHR[i].k]).filter(Boolean));baueLeiste();gehe(0);
+ document.querySelector('nav button[data-s="aa1"]').click();laeuft=true;document.getElementById('play').textContent='⏸ Pause';
+ document.getElementById('planhinweis').style.display='block';};
 
 // ================= Teil b: Jonas =================
 const J=[
@@ -403,34 +398,15 @@ zeigeQuiz();
 
 // ================= Hilfen =================
 const HILFEN=[
- ['Arbeitsauftrag 1',['Schau dir in der Animation jedes Formelement an. Der Name des Verfahrens steht oben im grünen Feld.','Ebene Flächen entstehen durch Fräsen, runde Löcher durch Bohren. Eine enge Toleranz wie H7 braucht mehr als ein Werkzeug.','Beispiel: Grundfläche A, Ebenheit 0,03 und Ra 3,2 µm, Verfahren: Stirnfräsen (Planfräsen).']],
- ['Arbeitsauftrag 2',['Suche im Sachwortverzeichnis des Tabellenbuchs nach „Fertigungsverfahren“ oder „DIN 8580“.','Es gibt sechs Hauptgruppen: Urformen, Umformen, Trennen, Fügen, Beschichten, Stoffeigenschaft ändern.','Spanende Verfahren mit Schneiden, deren Form man kennt, heißen „Spanen mit geometrisch bestimmten Schneiden“.']],
- ['Arbeitsauftrag 3',['H7: Der Buchstabe gibt die Lage des Toleranzfelds an, die Zahl den Toleranzgrad IT7.','Suche im Tabellenbuch eine Tabelle, die für jedes Verfahren die erreichbaren ISO-Toleranzgrade zeigt (oft bei Oberflächen oder Passungen).','Vergleiche: Welches Verfahren erreicht IT7? Wenn Bohren das nicht schafft, braucht man ein weiteres Verfahren.']],
- ['Arbeitsauftrag 4',['Beginne mit dem Rohteil und ende mit dem Entgraten.','Zuerst grob (schruppen), dann fein (schlichten). Die Bezugsfläche A kommt vor allen anderen Feinbearbeitungen. Die Passbohrung kommt zum Schluss.','Die ersten drei Schritte: 10 Sägen, 20 Alle Flächen schruppen, 30 Grundfläche A schlichten.']],
- ['Arbeitsauftrag 5 a und b',['Nutze im Teil a die Rückmeldungen. Sie nennen die Regel, die verletzt ist.','Im Teil b: Achte auf die Bohrung Ø20H7 und darauf, ob jedes Formelement der Zeichnung vorkommt.','Ein Fehler steckt in Zeile 20.']],
- ['Arbeitsauftrag 5 c',['Lies in der Merkmalsliste aus Einheit 1 nach: Worauf beziehen sich Parallelität und Rechtwinkligkeit?','Denke auch an das Spannen: Auf welcher Fläche liegt das Teil im Schraubstock?','Satzanfang: „Die Grundfläche A ist die Bezugsfläche für …“']]];
+ ['Arbeitsauftrag 1',['Suche im Tabellenbuch nach „Fräsen“ oder „Fertigungsverfahren“. Dort sind die Verfahren mit Bild dargestellt.','Ebene Flächen entstehen durch Fräsen, runde Löcher durch Bohren. Die Senkung für den Schraubenkopf entsteht durch Senken.','Beispiel: Grundfläche A: Stirnfräsen (Planfräsen).']],
+ ['Arbeitsauftrag 2',['Suche im Tabellenbuch eine Tabelle „Rauheit“ oder „erreichbare Oberflächengüte“. Sie zeigt für jedes Verfahren den Bereich von Ra.','Vergleiche mit den Oberflächenangaben der Zeichnung: Ra 3,2 an A, Ra 6,3 allgemein, Ra 1,6 in der Bohrung.','Die Bohrung hat zusätzlich die Toleranz H7. Welches Verfahren schafft IT7 und Ra 1,6?']],
+ ['Arbeitsauftrag 3',['Beginne mit dem Rohteil und ende mit dem Entgraten.','Zuerst grob (schruppen), dann fein (schlichten). Die Bezugsfläche A kommt vor allen anderen Feinbearbeitungen.','Mehrere Lösungen sind richtig. Prüfe deinen Plan im Teil „Arbeitsauftrag 3 b“ und spiele ihn als Animation ab.']],
+ ['Zusatzaufgabe 1',['Achte auf die Bohrung Ø20H7 und darauf, ob jedes Formelement der Zeichnung vorkommt.','Ein Fehler steckt in Zeile 20.','Vergleiche Jonas’ Plan mit deinem geprüften Arbeitsplan.']]];
 const anz=NIVEAU===1?3:(NIVEAU===2?2:0);
 const hb=document.getElementById('hilfenbox');
-if(anz===0)hb.innerHTML='<div class="card"><p>Auf Niveau 3 arbeitest du ohne Tipps. Wenn du fertig bist: Hilf als Expertin oder Experte anderen, ohne die Lösung zu verraten. Dann Teil c im Arbeitsauftrag 5 und die Zusatzaufgabe.</p></div>';
+if(anz===0)hb.innerHTML='<div class="card"><p>Auf Niveau 3 arbeitest du ohne Tipps. Wenn du fertig bist: Hilf als Expertin oder Experte anderen, ohne die Lösung zu verraten. Dann die Zusatzaufgaben.</p></div>';
 else hb.innerHTML=HILFEN.map(([a,t],i)=>`<details class="aa"><summary>${a}</summary>${t.slice(0,anz).map((x,j)=>`<button class="btn alt" onclick="document.getElementById('t${i}_${j}').classList.add('zeigen')">Tipp ${j+1}</button><div class="tipp" id="t${i}_${j}">${x}</div>`).join('')}</details>`).join('');
 
-// ================= Zusatz: Skizze Reiben/Feinbohren =================
-(function(){const z=document.getElementById('zsv');
- const t=(x,y,s,c,w)=>{const e=el('text',{x,y,'font-size':s||20,fill:c||'#222','font-weight':w||'normal'},z);return e;};
- t(40,40,24,'#1E5B34','bold').textContent='Reibahle';t(540,40,24,'#1E5B34','bold').textContent='Feinbohrkopf';
- // Reibahle: viele Schneiden
- el('rect',{x:200,y:60,width:60,height:250,fill:'#c62828',rx:4},z);
- for(let i=0;i<9;i++)el('line',{x1:200,y1:80+i*25,x2:260,y2:95+i*25,stroke:'#fff','stroke-width':3},z);
- t(280,200,18).textContent='viele Schneiden, Ø fest';
- t(280,230,18).textContent='folgt der Vorbohrung';
- // Feinbohrkopf
- el('rect',{x:680,y:60,width:80,height:110,fill:'#888',rx:6},z);
- el('rect',{x:705,y:170,width:30,height:140,fill:'#c62828'},z);
- el('rect',{x:735,y:285,width:40,height:14,fill:'#ffd54f'},z);
- t(785,300,18).textContent='eine Schneide, Ø einstellbar';
- t(785,150,18).textContent='Skala zum Verstellen';
- for(let i=0;i<6;i++)el('line',{x1:740,y1:80+i*12,x2:756,y2:80+i*12,stroke:'#fff','stroke-width':2},z);
-})();
 </script>
 </body>
 </html>
