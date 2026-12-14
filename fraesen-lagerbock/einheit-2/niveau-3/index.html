@@ -161,7 +161,7 @@ const FE=[
  {id:'aus',name:'Übrige Außenflächen',schritte:[
   {t:'Die Seitenflächen und die Oberseite werden auf das Fertigmaß 120 × 60 gefräst. Ebene Flächen fräst der Messerkopf mit der Stirn, Seitenflächen ein Fräser mit dem Umfang.',v:'Stirnfräsen und Umfangsfräsen',an:'aussen'}]},
  {id:'abs',name:'Absätze',schritte:[
-  {t:'Ein Schaftfräser fräst die Absätze links und rechts. Er schneidet mit dem Umfang und mit der Stirn.',v:'Stirn-Umfangsfräsen (Eckfräsen)',an:'eck'}]},
+  {t:'Ein Schaftfräser fräst die Absätze links und rechts. Er steht auf voller Tiefe und wird von außen seitlich zugestellt. Die Hauptarbeit macht der Umfang (gelb): Er erzeugt die Wand. Die Stirn glättet nur den Boden. Der Vorschub ⊙ läuft in Blickrichtung.',v:'Stirn-Umfangsfräsen (Eckfräsen)',an:'eck'}]},
  {id:'nut',name:'Nut 12H8',schritte:[
   {t:'Ein Schaftfräser Ø12 fräst die Nut in die Grundfläche. Der Vorschub läuft in Blickrichtung durch das ganze Teil.',v:'Nutfräsen',an:'nut'}]},
  {id:'d11',name:'2 × Ø11 mit Senkung',schritte:[
@@ -244,12 +244,18 @@ function zeichne(){
  if(s.an==='eck'){
   hl(`M${X(0)},${Y(20)} L${X(30)},${Y(20)} L${X(30)},${Y(60)}`);hl(`M${X(90)},${Y(60)} L${X(90)},${Y(20)} L${X(120)},${Y(20)}`);
   const seite=k<0.5?0:1, kk=Math.min((k%0.5)*2.2,1);
-  // noch abzunehmender Werkstoff
-  [[0,0],[90,1]].forEach(([x0,sd])=>{const rest=sd<seite?0:(sd>seite?1:1-kk);
-   if(rest>0)el('rect',{x:X(x0),y:Y(20+40*rest),width:30*SC,height:40*rest*SC,fill:OR,opacity:.35,stroke:OR},sv);});
-  const xt=seite?X(90):X(30)-16*SC;
-  wz(xt,Y(20+40*(1-kk))-130,16*SC,130);
-  lab=[seite?X(120)+12:22,Y(45),'Schaftfräser'];
+  // Fräser steht auf voller Tiefe und wird seitlich zugestellt: der Umfang erzeugt die Wand
+  [[0,0],[90,1]].forEach(([x0,sd])=>{const ab=sd<seite?1:(sd>seite?0:kk);const w=30*(1-ab);
+   if(w>0)el('rect',{x:sd?X(90):X(30*ab),y:Y(60),width:w*SC,height:40*SC,fill:OR,opacity:.35,stroke:OR},sv);});
+  const cut=seite?120-30*kk:30*kk; const D=16;
+  const xl=seite?X(cut):X(cut-D);
+  wz(xl,Y(20)-40*SC-28,D*SC,40*SC+28);
+  // Schneiden am Umfang und an der Stirn hervorheben
+  const xu=seite?xl:xl+D*SC;
+  el('line',{x1:xu,y1:Y(60),x2:xu,y2:Y(20),stroke:'#ffd400','stroke-width':7},sv);
+  el('line',{x1:xl,y1:Y(20),x2:xl+D*SC,y2:Y(20),stroke:'#ffd400','stroke-width':3,'stroke-dasharray':'6 4'},sv);
+  el('text',{x:xl+D*SC/2,y:Y(20)+22,'text-anchor':'middle','font-size':18,fill:'#1E5B34'},sv).textContent='⊙';
+  lab=[X(50),Y(-9),'Schaftfräser: Umfang (gelb) fräst die Wand'];
  }
  if(s.an==='nut'){
   hl(`M${X(54)},${Y(0)} L${X(54)},${Y(5)} L${X(66)},${Y(5)} L${X(66)},${Y(0)}`);
