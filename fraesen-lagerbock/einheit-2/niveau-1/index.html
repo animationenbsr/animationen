@@ -33,10 +33,17 @@ svg.anim{width:100%;height:auto;background:#fff;border-radius:10px;display:block
 details.aa{background:#fff;border-radius:10px;margin:8px 0;padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:40px;display:flex;align-items:center}
 .liste{list-style:none;padding:0;margin:0}
-.liste li{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #999;border-radius:10px;margin:6px 0;padding:6px 8px;font-size:16px}
+.liste li{user-select:none;-webkit-user-select:none;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #999;border-radius:10px;margin:6px 0;padding:6px 8px;font-size:16px}
 .liste li .nr{font-weight:bold;color:var(--g);min-width:34px}
 .liste li .t{flex:1}
 .liste li.ok{border-color:#2e7d32;background:#e8f5e9}.liste li.falsch{border-color:var(--rot);background:#ffebee}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.pool button{border:2px dashed var(--g);background:#fff;color:#222;border-radius:10px;padding:10px 12px;font-size:15px;cursor:pointer;text-align:left;min-height:44px}
+.pool button:active{background:#e8f5e9}
+.sorth{margin:14px 0 2px;color:var(--g);font-size:15px}
+.leer{color:#777;font-style:italic;margin:4px 0}
+.liste li .griff{touch-action:none;cursor:grab;font-size:22px;padding:4px 8px;color:var(--g);user-select:none}
+.liste li.zieh{opacity:.85;box-shadow:0 4px 12px rgba(0,0,0,.25);position:relative;z-index:5}
 .liste li button{min-width:44px;min-height:44px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:8px;font-size:18px;cursor:pointer}
 .erg{font-weight:bold;font-size:17px;margin-top:8px}
 .fb{color:var(--rot);font-size:15px;margin:4px 0}
@@ -97,9 +104,13 @@ table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffe
 <section id="aa5">
 <h2>Arbeitsauftrag 3 b: Arbeitsplan prüfen</h2>
 <div class="card"><h3>Reihenfolge prüfen</h3>
-<p>Bringe die Arbeitsschritte in die Reihenfolge aus deinem Arbeitsplan. Tippe auf ▲ oder ▼. Dann tippe auf „Prüfen“. Es gibt mehrere richtige Reihenfolgen. Mit „Als Animation abspielen“ siehst du, wie der Lagerbock nach deinem Plan entsteht.</p>
+<p><b>So geht’s:</b> Tippe die Arbeitsschritte in der Reihenfolge deines Arbeitsplans an. Sie wandern nach unten in „Mein Arbeitsplan“ und bekommen eine Nummer. Verschieben: am Griff ☰ ziehen. Zurücklegen: ✕ antippen. Es gibt mehrere richtige Reihenfolgen.</p>
+<h4 class="sorth">Arbeitsschritte (noch nicht eingeplant)</h4>
+<div class="pool" id="sortpool"></div>
+<h4 class="sorth">Mein Arbeitsplan</h4>
 <ul class="liste" id="sortliste"></ul>
-<div class="ctrl"><button class="btn" id="sortpruef">Prüfen</button><button class="btn" id="sortanim">▶ Als Animation abspielen</button><button class="btn alt" id="sortmisch">Neu mischen</button></div>
+<p class="leer" id="sortleer">Noch leer. Tippe oben den ersten Arbeitsschritt an.</p>
+<div class="ctrl"><button class="btn" id="sortpruef">Prüfen</button><button class="btn" id="sortanim">▶ Als Animation abspielen</button><button class="btn alt" id="sortmisch">Neu beginnen</button></div>
 <div id="sortfb"></div></div>
 
 </section>
@@ -305,31 +316,41 @@ const SCHR=[
  {k:'d11',t:'2 × Ø11 bohren und Ø18 senken'},
  {k:'d20',t:'Ø20H7 vorbohren, aufbohren und reiben'},
  {k:'ent',t:'Entgraten, Kanten brechen 0,5 × 45°'}];
-let ord=[];
-function mischen(){ord=SCHR.map((_,i)=>i);do{for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}}while(ord[0]===0);zeigeListe();document.getElementById('sortfb').innerHTML='';}
-function zeigeListe(markF){const ul=document.getElementById('sortliste');ul.innerHTML='';
+let ord=[];let pool=[];
+function mischen(){pool=SCHR.map((_,i)=>i);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}ord=[];zeigeListe();document.getElementById('sortfb').innerHTML='';}
+function zeigeListe(markF){
+ const pd=document.getElementById('sortpool');pd.innerHTML='';
+ pool.forEach(i=>{const b=document.createElement('button');b.textContent=SCHR[i].t;b.onclick=()=>{pool=pool.filter(x=>x!==i);ord.push(i);zeigeListe();document.getElementById('sortfb').innerHTML='';};pd.appendChild(b);});
+ if(!pool.length)pd.innerHTML='<p class="leer">Alle Schritte sind eingeplant. Tippe auf „Prüfen“.</p>';
+ document.getElementById('sortleer').style.display=ord.length?'none':'block';
+ const ul=document.getElementById('sortliste');ul.innerHTML='';
  ord.forEach((i,p)=>{const li=document.createElement('li');if(markF)li.className=markF.has(p)?'falsch':'ok';
-  li.innerHTML=`<span class="nr">${(p+1)*10}</span><span class="t">${SCHR[i].t}</span>`;
-  const up=document.createElement('button');up.textContent='▲';up.onclick=()=>{if(p>0){[ord[p-1],ord[p]]=[ord[p],ord[p-1]];zeigeListe();}};
-  const dn=document.createElement('button');dn.textContent='▼';dn.onclick=()=>{if(p<ord.length-1){[ord[p+1],ord[p]]=[ord[p],ord[p+1]];zeigeListe();}};
-  li.append(up,dn);ul.appendChild(li);});}
+  li.innerHTML=`<span class="griff" title="Ziehen zum Verschieben">☰</span><span class="nr">${(p+1)*10}</span><span class="t">${SCHR[i].t}</span>`;
+  const x=document.createElement('button');x.textContent='✕';x.title='Zurücklegen';x.onclick=()=>{ord.splice(p,1);pool.push(i);zeigeListe();document.getElementById('sortfb').innerHTML='';};
+  li.append(x);ul.appendChild(li);ziehbar(li.querySelector('.griff'),li,p);});}
+function ziehbar(h,li,p){
+ h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);const y0=e.clientY;const items=[...li.parentNode.children];const hoehe=li.offsetHeight+12;let ziel=p;li.classList.add('zieh');
+  const mv=ev=>{const dy=ev.clientY-y0;li.style.transform=`translateY(${dy}px)`;ziel=Math.max(0,Math.min(items.length-1,p+Math.round(dy/hoehe)));
+   items.forEach((it,k)=>{if(it===li)return;let v=0;if(ziel>p&&k>p&&k<=ziel)v=-hoehe;if(ziel<p&&k<p&&k>=ziel)v=hoehe;it.style.transform=v?`translateY(${v}px)`:'';it.style.transition='transform .15s';});};
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);
+   const [el]=ord.splice(p,1);ord.splice(ziel,0,el);zeigeListe();document.getElementById('sortfb').innerHTML='';};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);});}
 const REGELN=[
  {vor:'saeg',nach:'*',m:'Ohne Rohteil keine Bearbeitung: Sägen kommt zuerst.'},
- {vor:'schr',nach:['A','ueb','abs','nut','d11','d20','ent'],m:'Erst schruppen, dann schlichten. Beim Schruppen entstehen große Kräfte und Wärme. Das würde fertige Flächen wieder verderben.'},
- {vor:'A',nach:['ueb','abs','nut','d11','d20','ent'],m:'Die Grundfläche A ist die Bezugsfläche. Parallelität und Rechtwinkligkeit beziehen sich auf A. Beim Spannen liegt das Teil auf A auf. Deshalb wird A zuerst geschlichtet.'},
- {vor:'ueb',nach:['abs','d11','d20','ent'],m:'Erst die Außenflächen schlichten. Von ihnen aus werden Absätze und Bohrungen gemessen und angerissen.'},
- {vor:'abs',nach:['d11','ent'],m:'Die Senkung Ø18 liegt auf der Oberseite des Fußes. Diese Fläche entsteht erst beim Fräsen der Absätze.'},
- {vor:'nut',nach:['ent'],m:'Entgraten kommt ganz am Ende, wenn alle Grate entstanden sind.'},
+ {vor:'schr',nach:['A','ueb','abs','nut','d11','d20'],m:'Erst schruppen, dann schlichten. Beim Schruppen entstehen große Kräfte und Wärme. Das würde fertige Flächen wieder verderben.'},
+ {vor:'A',nach:['ueb','abs','nut','d11','d20'],m:'Die Grundfläche A ist die Bezugsfläche. Parallelität und Rechtwinkligkeit beziehen sich auf A. Beim Spannen liegt das Teil auf A auf. Deshalb wird A zuerst geschlichtet.'},
+ {vor:'ueb',nach:['abs','d11','d20'],m:'Erst die Außenflächen schlichten. Von ihnen aus werden Absätze und Bohrungen gemessen und angerissen.'},
+ {vor:'abs',nach:['d11'],m:'Die Senkung Ø18 liegt auf der Oberseite des Fußes. Diese Fläche entsteht erst beim Fräsen der Absätze.'},
  {vor:'ueb',nach:['d20'],m:'Die Passbohrung Ø20H7 bezieht sich auf die fertigen Flächen. Sie kommt nach dem Schlichten der Außenflächen.'},
- {vor:'d11',nach:['ent'],m:'Entgraten kommt ganz am Ende, wenn alle Grate entstanden sind.'},
- {vor:'d20',nach:['ent'],m:'Entgraten kommt ganz am Ende, wenn alle Grate entstanden sind.'}];
+ ];
 document.getElementById('sortpruef').onclick=()=>{
+ if(pool.length){document.getElementById('sortfb').innerHTML='<p class="fb">Plane zuerst alle Arbeitsschritte ein. Es fehlen noch '+pool.length+'.</p>';return;}
  const pos={};ord.forEach((i,p)=>pos[SCHR[i].k]=p);const fehler=[];const falsch=new Set();
  REGELN.forEach(r=>{const nach=r.nach==='*'?SCHR.map(s=>s.k).filter(k=>k!==r.vor):r.nach;
   nach.forEach(n=>{if(pos[r.vor]>pos[n]){if(!fehler.includes(r.m))fehler.push(r.m);falsch.add(pos[r.vor]);falsch.add(pos[n]);}});});
  zeigeListe(falsch);
  const fb=document.getElementById('sortfb');
- if(!fehler.length){fb.innerHTML='<p class="fb gut"><b>Richtig!</b> Die Reihenfolge ist fachlich begründet. Es gibt mehrere richtige Lösungen, zum Beispiel Nut vor oder nach der Passbohrung. Übertrage Korrekturen in deinen Arbeitsplan.</p>';}
+ if(!fehler.length){fb.innerHTML='<p class="fb gut"><b>Richtig!</b> Die Reihenfolge ist fachlich begründet. Es gibt mehrere richtige Lösungen, zum Beispiel Nut vor oder nach der Passbohrung. Entgraten darf zwischendurch oder am Ende stehen. Wichtig ist, dass am Ende alle Kanten gebrochen sind. Übertrage Korrekturen in deinen Arbeitsplan.</p>'+(pos.ent<ord.length-1?'<p class="fb"><b>Hinweis:</b> Nach deinem Entgraten folgen noch Arbeitsschritte. Dort entstehen neue Grate. Schreib in deinen Arbeitsplan, dass du diese Kanten danach auch entgratest.</p>':'');}
  else{const zeig=NIVEAU===3?fehler.slice(0,1).map(()=>'Noch nicht richtig. Prüfe die rot markierten Schritte. Welche Regel ist verletzt?'):fehler.slice(0,NIVEAU===1?3:1);
   fb.innerHTML=zeig.map(m=>`<p class="fb">${m}</p>`).join('');}
 };
@@ -400,7 +421,7 @@ zeigeQuiz();
 const HILFEN=[
  ['Arbeitsauftrag 1',['Suche im Tabellenbuch nach „Fräsen“ oder „Fertigungsverfahren“. Dort sind die Verfahren mit Bild dargestellt.','Ebene Flächen entstehen durch Fräsen, runde Löcher durch Bohren. Die Senkung für den Schraubenkopf entsteht durch Senken.','Beispiel: Grundfläche A: Stirnfräsen (Planfräsen).']],
  ['Arbeitsauftrag 2',['Suche im Tabellenbuch eine Tabelle „Rauheit“ oder „erreichbare Oberflächengüte“. Sie zeigt für jedes Verfahren den Bereich von Ra.','Vergleiche mit den Oberflächenangaben der Zeichnung: Ra 3,2 an A, Ra 6,3 allgemein, Ra 1,6 in der Bohrung.','Die Bohrung hat zusätzlich die Toleranz H7. Welches Verfahren schafft IT7 und Ra 1,6?']],
- ['Arbeitsauftrag 3',['Beginne mit dem Rohteil und ende mit dem Entgraten.','Zuerst grob (schruppen), dann fein (schlichten). Die Bezugsfläche A kommt vor allen anderen Feinbearbeitungen.','Mehrere Lösungen sind richtig. Prüfe deinen Plan im Teil „Arbeitsauftrag 3 b“ und spiele ihn als Animation ab.']],
+ ['Arbeitsauftrag 3',['Beginne mit dem Rohteil. Entgraten kannst du zwischendurch oder am Ende einplanen.','Zuerst grob (schruppen), dann fein (schlichten). Die Bezugsfläche A kommt vor allen anderen Feinbearbeitungen.','Mehrere Lösungen sind richtig. Prüfe deinen Plan im Teil „Arbeitsauftrag 3 b“ und spiele ihn als Animation ab.']],
  ['Zusatzaufgabe 1',['Achte auf die Bohrung Ø20H7 und darauf, ob jedes Formelement der Zeichnung vorkommt.','Ein Fehler steckt in Zeile 20.','Vergleiche Jonas’ Plan mit deinem geprüften Arbeitsplan.']]];
 const anz=NIVEAU===1?3:(NIVEAU===2?2:0);
 const hb=document.getElementById('hilfenbox');
