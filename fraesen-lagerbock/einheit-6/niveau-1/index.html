@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schnittkraft und Leistung · Niveau 1</title>
+<style>
+:root{--g:#1E5B34;--hg:#E8F0EA;--txt:#222;--or:#ff8c00;--rot:#c62828;--blau:#1565c0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--txt);background:#f6f7f6;font-size:17px;line-height:1.4}
+header{background:var(--g);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1}
+.badge{background:#fff;color:var(--g);border-radius:20px;padding:4px 12px;font-weight:bold;white-space:nowrap;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--hg);position:sticky;top:0;z-index:5}
+nav button{flex:1 1 140px;min-height:44px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:10px;font-size:15px;font-weight:bold;padding:6px;cursor:pointer}
+nav button.on{background:var(--g);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:12px}
+.fortschritt{display:flex;gap:4px;margin:8px 0}.fortschritt span{flex:1;height:10px;border-radius:5px;background:#d5e3d9;cursor:pointer}.fortschritt span.fertig{background:#7fa98b}.fortschritt span.jetzt{background:#1E5B34}
+section{display:none}section.on{display:block}
+h2{color:var(--g);font-size:21px;margin:6px 0 10px}h3{color:var(--g);margin:6px 0}
+.card{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn{min-height:44px;min-width:44px;border:none;border-radius:10px;background:var(--g);color:#fff;font-size:16px;font-weight:bold;padding:8px 14px;cursor:pointer;margin:3px}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn.sel{background:var(--or);border-color:var(--or);color:#fff}
+.hint{color:#555;font-style:italic;font-size:15px}
+svg.anim{width:100%;height:auto;background:#fff;border-radius:10px;display:block;border:1px solid #ddd}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.ctrl label{display:flex;align-items:center;gap:6px;margin-left:6px}
+.ctrl input[type=checkbox]{width:24px;height:24px}
+.txt{font-size:18px;min-height:78px;margin-top:6px}.txt b{color:var(--g)}
+.tipp{display:none;border-left:5px solid var(--or);background:#fff8ef;padding:8px 10px;margin:6px 0;border-radius:6px}
+.tipp.zeigen{display:block}
+details.aa{background:#fff;border-radius:10px;margin:8px 0;padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:40px;display:flex;align-items:center}
+.liste{list-style:none;padding:0;margin:0}
+.liste li{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #999;border-radius:10px;margin:6px 0;padding:6px 8px;font-size:16px}
+.liste li .nr{font-weight:bold;color:var(--g);min-width:34px}
+.liste li .t{flex:1}
+.liste li.ok{border-color:#2e7d32;background:#e8f5e9}.liste li.falsch{border-color:var(--rot);background:#ffebee}
+.liste li button{min-width:44px;min-height:44px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:8px;font-size:18px;cursor:pointer}
+.erg{font-weight:bold;font-size:17px;margin-top:8px}
+.fb{color:var(--rot);font-size:15px;margin:4px 0}
+.fb.gut{color:#2e7d32}
+table.ap{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+table.ap th,table.ap td{border:1px solid #bbb;padding:6px;text-align:left}
+table.ap th{background:var(--hg);color:var(--g)}
+table.ap tr.wahl{cursor:pointer}table.ap tr.markiert td{background:#fff3c4}
+table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffebee}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:5px 0;padding:8px 12px;border:2px solid #999;border-radius:10px;background:#fff;font-size:16px;cursor:pointer}
+.opt.ok{border-color:#2e7d32;background:#e8f5e9}.opt.falsch{border-color:var(--rot);background:#ffebee}
+.mobil{display:none}
+.teil{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+@media (max-width:600px){nav{position:static}.svgwrap{overflow-x:auto}.svgwrap svg{min-width:680px}.mobil{display:block}.txt{font-size:16px}header h1{font-size:17px}}
+select{font-size:16px;min-height:44px;border:2px solid #999;border-radius:8px;padding:4px;max-width:100%}
+.zrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:2px solid #999;border-radius:10px;padding:8px;margin:6px 0}.zrow span{flex:1 1 220px}
+.zrow.ok{border-color:#2e7d32;background:#e8f5e9}.zrow.falsch{border-color:var(--rot);background:#ffebee}
+.btn.an{background:var(--g);color:#fff}
+.kette{margin:4px 0 0;padding-left:22px}.kette li{margin:3px 0;padding:4px 6px;border-radius:6px;color:#555}.kette li.jetzt{background:#ffebee;color:#000;font-weight:bold;border-left:5px solid #c62828}
+</style>
+<body>
+<header><h1>Einheit 6: Schnittkraft und Leistung nachweisen</h1><a class="badge" href="../">Niveau 1 ★</a></header>
+<nav>
+<button data-s="start" class="on">Start</button>
+<button data-s="sim">Kapitel 1 und 2: Leistungssimulation</button>
+<button data-s="aa2">Arbeitsauftrag 2: Schnittaufteilung prüfen</button>
+<button data-s="hilfen">Hilfen</button>
+<button data-s="zusatz">Zusatzaufgabe: Training</button>
+</nav>
+<main>
+<section id="start" class="on">
+<div class="card">
+<h2>Lagerböcke für das Förderband fräsen</h2>
+<p>Die Grundfläche des Lagerbocks LB-20 wird mit dem Messerkopf Ø63 geschruppt. Es sind 4,5 mm abzunehmen.</p>
+<p>Ein Kollege sagt: <i>„Die 4,5 mm nehmen wir in einem Schnitt runter. Das spart Zeit.“</i> Der Motor der UF 3 hat 5,5 kW.</p>
+<ul><li><b>Kapitel 1 und 2: Leistungssimulation</b>: Wie hängen Schnitttiefe, Schnittkraft und Leistung zusammen? Die Lehrkraft zeigt die Simulation. Du kannst selbst mitprobieren.</li>
+<li><b>Arbeitsauftrag 2: Schnittaufteilung prüfen</b>: Gib deine Schnittaufteilung aus Arbeitsauftrag 1 ein und prüfe sie.</li>
+<li><b>Hilfen</b>: Bis zu drei Tipps je Arbeitsauftrag.</li>
+<li><b>Zusatzaufgabe: Training</b>: Leistung und größte Schnitttiefe mit neuen Werten berechnen.</li></ul>
+<p class="hint">Formeln und Tabellenwerte findest du im Tabellenbuch. Rechne Arbeitsauftrag 1 zuerst auf dem Arbeitsblatt. Die Anwendung nutzt du danach zum Prüfen.</p>
+</div>
+</section>
+
+<section id="sim">
+<h2>Kapitel 1 und 2: Leistungssimulation</h2>
+<div class="card">
+<p>Links siehst du den Messerkopf von oben (Ø63, z = 5, Fräsbreite ae = 45 mm). Rechts siehst du, wie die Leistung vom Motor zu den Schneiden fließt.</p>
+<div class="svgwrap"><svg class="anim" id="sv" viewBox="0 0 1000 560" aria-label="Messerkopf von oben und Leistungsfluss vom Motor zu den Schneiden"></svg></div><p class="hint mobil">Tipp: Bild seitlich wischen oder das Handy quer halten.</p>
+<div class="ctrl">
+<label>Schnitttiefe ap <input type="range" id="ap" min="0.5" max="5" step="0.1" value="2"> <b id="apw">2,0 mm</b></label>
+<label>Zahnvorschub fz <select id="fz"><option value="0.10">0,10 mm</option><option value="0.12">0,12 mm</option><option value="0.14" selected>0,14 mm</option></select></label>
+<button class="btn alt" id="play">⏸ Pause</button>
+</div>
+<p class="hint">Fest: C45 (kc1.1 = 1680 N/mm², mc = 0,26), vc = 175 m/min, C1 = 1,0, C2 = 1,3, η = 0,75. Werte wie im Arbeitsblatt.</p>
+</div>
+<div class="card"><h3>Von der Schnitttiefe zur Antriebsleistung: Schritt für Schritt</h3>
+<p class="hint">Ändere ap oder fz. Die Kette leuchtet dann Schritt für Schritt auf.</p>
+<ol class="kette" id="kette"></ol>
+<div class="txt" id="atext"></div>
+</div>
+</section>
+
+<section id="aa2">
+<h2>Arbeitsauftrag 2: Schnittaufteilung prüfen</h2>
+<div class="card">
+<p>Gib die Schnittaufteilung aus Arbeitsauftrag 1 ein. Insgesamt müssen <b>4,5 mm</b> abgenommen werden. Danach tippe auf „Prüfen“.</p>
+<div class="teil"><b style="align-self:center">Anzahl der Schnitte:</b><button class="btn alt" data-n="1">1</button><button class="btn alt" data-n="2">2</button><button class="btn alt" data-n="3">3</button><button class="btn alt" data-n="4">4</button></div>
+<div id="schnitte"></div>
+<div class="ctrl"><label>vc in m/min <input type="number" id="vc2" value="175" min="50" max="300" step="5" style="width:90px;font-size:16px;min-height:40px"></label>
+<label>fz <select id="fz2"><option value="0.10">0,10 mm</option><option value="0.12">0,12 mm</option><option value="0.14" selected>0,14 mm</option></select></label></div>
+<div class="ctrl"><button class="btn" id="pruef">Prüfen</button></div>
+<div class="svgwrap"><svg class="anim" id="bars" viewBox="0 0 1000 320" aria-label="Antriebsleistung je Schnitt im Vergleich mit 5,5 kW"></svg></div>
+<div id="fb2"></div>
+<p class="hint">Vergleicht danach eure Lösungen. Es gibt mehrere richtige Aufteilungen.</p>
+</div>
+</section>
+
+<section id="hilfen"><h2>Hilfen</h2><div id="hilfenbox"></div></section>
+
+<section id="zusatz">
+<h2>Zusatzaufgabe: Training</h2>
+<div class="card">
+<p>Rechne mit den Daten aus dem Arbeitsblatt (C45, Messerkopf Ø63, z = 5, ae = 45 mm, vc = 175 m/min, C1 = 1,0, C2 = 1,3, η = 0,75, UF 3 mit 5,5 kW). Nur ap oder fz ändern sich. Runde auf zwei Stellen nach dem Komma.</p>
+<div id="aufgabe" style="font-size:18px;margin:8px 0"></div>
+<div class="ctrl"><input type="number" id="antw" step="0.01" style="width:130px;font-size:18px;min-height:44px"> <span id="einh"></span>
+<button class="btn" id="tpruef">Prüfen</button><button class="btn alt" id="tneu">Neue Aufgabe</button></div>
+<div id="tfb"></div><div class="erg" id="tstand"></div>
+</div>
+</section>
+</main>
+<script>
+const NIVEAU=1;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+ window.scrollTo(0,0);});
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function txt(p,x,y,s,o){const e=el('text',Object.assign({x,y,'font-size':20,fill:'#222'},o||{}),p);e.textContent=s;return e;}
+function pfeil(p,x1,y1,x2,y2,c,w){const a=Math.atan2(y2-y1,x2-x1),L=16;
+ el('line',{x1,y1,x2:x2-Math.cos(a)*L*0.8,y2:y2-Math.sin(a)*L*0.8,stroke:c,'stroke-width':w||5},p);
+ el('path',{d:`M${x2},${y2} L${x2-L*Math.cos(a-0.45)},${y2-L*Math.sin(a-0.45)} L${x2-L*Math.cos(a+0.45)},${y2-L*Math.sin(a+0.45)} Z`,fill:c},p);}
+const ROT='#c62828',OR='#ff8c00',BL='#1565c0',G='#1E5B34';
+const f=(x,n)=>x.toFixed(n).replace('.',',');
+// ---------- Rechenmodell (Werte wie im Arbeitsblatt) ----------
+const KC11=1680,MC=0.26,C1=1.0,C2=1.3,ZE=1.26,ETA=0.75,PMOT=5.5,VC=175;
+function rechne(ap,fz,vc){vc=vc||VC;const h=fz,kc=KC11/Math.pow(h,MC),A=ap*fz,Fc=A*kc*C1*C2,Pc=Fc*ZE*vc/60000,P1=Pc/ETA;return{ap,fz,h,kc,A,Fc,Pc,P1,vc};}
+
+// ---------- Simulation ----------
+const sv=document.getElementById('sv');
+const SC=4, CX=230, CY=290, R=31.5*SC, AE=45*SC;
+let rot=0, laeuft=true, last=0, welle=0, wt=0, ap=2, fz=0.14;
+const PHI=2*Math.asin(22.5/31.5); // halber Eingriff symmetrisch
+function zeichne(){
+ sv.innerHTML='';
+ const r=rechne(ap,fz), ueber=r.P1>PMOT;
+ // ---- links: Draufsicht ----
+ txt(sv,230,34,'Messerkopf von oben',{'font-size':22,'font-weight':'bold',fill:G,'text-anchor':'middle'});
+ el('rect',{x:10,y:CY-AE/2,width:CX-10,height:AE,fill:'#dfe6e2',stroke:'#555','stroke-width':2},sv);
+ {const xe=CX+R*Math.cos(PHI/2);
+ el('path',{d:`M${xe},${CY-AE/2} A${R},${R} 0 0 1 ${xe},${CY+AE/2} L450,${CY+AE/2} L450,${CY-AE/2} Z`,fill:'#9fb3a7',stroke:'#555','stroke-width':2},sv);}
+ txt(sv,60,CY-AE/2-10,'gefräst',{'font-size':17,fill:'#555'});
+ txt(sv,330,CY-AE/2-10,'Aufmaß',{'font-size':17,fill:'#555'});
+ // Fräsbreite
+ el('line',{x1:440,y1:CY-AE/2,x2:440,y2:CY+AE/2,stroke:'#333','stroke-width':1.5},sv);
+ txt(sv,447,CY+6,'ae = 45',{'font-size':16,fill:'#333'});
+ // Vorschub
+ pfeil(sv,140,CY+AE/2+62,60,CY+AE/2+62,BL,4);txt(sv,150,CY+AE/2+68,'Tisch mit Werkstück',{'font-size':16,fill:BL});
+ // Eingriffsbogen
+ const a1=-PHI/2,a2=PHI/2;
+ el('path',{d:`M${CX},${CY} L${CX+R*Math.cos(a1)},${CY+R*Math.sin(a1)} A${R},${R} 0 0 1 ${CX+R*Math.cos(a2)},${CY+R*Math.sin(a2)} Z`,fill:'rgba(255,140,0,0.18)',stroke:OR,'stroke-width':2,'stroke-dasharray':'6 4'},sv);
+ el('path',{d:`M${CX+50*Math.cos(a1)},${CY+50*Math.sin(a1)} A50,50 0 0 1 ${CX+50*Math.cos(a2)},${CY+50*Math.sin(a2)}`,fill:'none',stroke:OR,'stroke-width':3},sv);
+ txt(sv,CX+58,CY+6,'φ ≈ 91°',{'font-size':18,'font-weight':'bold',fill:'#b25e00'});
+ // Fräserkörper
+ el('circle',{cx:CX,cy:CY,r:R,fill:'rgba(120,120,120,0.25)',stroke:'#444','stroke-width':3},sv);
+ el('circle',{cx:CX,cy:CY,r:14,fill:'#666'},sv);
+ let imEin=0;
+ for(let k=0;k<5;k++){
+  let a=rot+k*2*Math.PI/5; a=Math.atan2(Math.sin(a),Math.cos(a));
+  const ein=Math.abs(a)<=PHI/2; if(ein)imEin++;
+  const x=CX+R*Math.cos(a),y=CY+R*Math.sin(a);
+  el('line',{x1:CX+16*Math.cos(a),y1:CY+16*Math.sin(a),x2:x,y2:y,stroke:'#777','stroke-width':3},sv);
+  el('rect',{x:x-9,y:y-9,width:18,height:18,fill:ein?OR:'#ddd',stroke:'#333','stroke-width':2,transform:`rotate(${a*180/Math.PI} ${x} ${y})`},sv);
+ }
+ txt(sv,230,CY+AE/2+105,`Schneiden im Eingriff jetzt: ${imEin}`,{'font-size':19,'text-anchor':'middle',fill:'#b25e00','font-weight':'bold'});
+ txt(sv,230,CY+AE/2+132,'im Mittel: ze = φ · z / 360° = 1,26',{'font-size':18,'text-anchor':'middle'});
+ // ---- rechts: Leistungsfluss ----
+ txt(sv,720,34,'Leistungsfluss',{'font-size':22,'font-weight':'bold',fill:G,'text-anchor':'middle'});
+ const s=11, w1=Math.min(r.P1,12)*s, wc=Math.min(r.Pc,9)*s, xm=640;
+ // Motor
+ el('rect',{x:540,y:52,width:200,height:72,rx:10,fill:ueber?'#ffebee':'#e8f0ea',stroke:ueber?ROT:G,'stroke-width':3},sv);
+ txt(sv,640,82,'Motor',{'font-size':19,'text-anchor':'middle','font-weight':'bold'});
+ txt(sv,640,108,`P1 = ${f(r.P1,2)} kW`,{'font-size':19,'text-anchor':'middle',fill:ueber?ROT:'#222','font-weight':'bold'});
+ // Band Motor -> Getriebe
+ el('rect',{x:xm-w1/2,y:124,width:w1,height:70,fill:ueber?'rgba(198,40,40,0.55)':'rgba(30,91,52,0.55)'},sv);
+ // Getriebe
+ el('rect',{x:540,y:194,width:200,height:72,rx:10,fill:'#fff',stroke:'#555','stroke-width':3},sv);
+ txt(sv,640,224,'Getriebe, Spindellager',{'font-size':17,'text-anchor':'middle','font-weight':'bold'});
+ txt(sv,640,250,'η = 0,75',{'font-size':18,'text-anchor':'middle'});
+ // Verlust
+ const wv=w1-wc;
+ el('path',{d:`M740,${214} C800,214 820,180 840,150 L${840+wv*0.7},${150+wv*0.4} C${830},${214+wv} 800,${214+wv} 740,${214+wv}`,fill:'rgba(255,140,0,0.5)'},sv);
+ txt(sv,850,140,`Verlust ${f(r.P1-r.Pc,2)} kW`,{'font-size':17,fill:'#b25e00','font-weight':'bold'});
+ txt(sv,850,162,'wird zu Wärme',{'font-size':16,fill:'#b25e00'});
+ // Band -> Schneiden
+ el('rect',{x:xm-wc/2,y:266,width:wc,height:70,fill:'rgba(21,101,192,0.5)'},sv);
+ el('rect',{x:540,y:336,width:200,height:72,rx:10,fill:'#fff3e0',stroke:OR,'stroke-width':3},sv);
+ txt(sv,640,366,'Schneiden',{'font-size':19,'text-anchor':'middle','font-weight':'bold'});
+ txt(sv,640,392,`Pc = ${f(r.Pc,2)} kW`,{'font-size':19,'text-anchor':'middle','font-weight':'bold'});
+ // Balken P1 gegen 5,5 kW
+ const bx=900,by0=520,bh=26;
+ el('rect',{x:bx,y:by0-12*bh,width:50,height:12*bh,fill:'#f2f2f2',stroke:'#999'},sv);
+ el('rect',{x:bx,y:by0-Math.min(r.P1,12)*bh,width:50,height:Math.min(r.P1,12)*bh,fill:ueber?ROT:'#2e7d32'},sv);
+ el('line',{x1:bx-20,y1:by0-PMOT*bh,x2:bx+70,y2:by0-PMOT*bh,stroke:'#000','stroke-width':3,'stroke-dasharray':'8 5'},sv);
+ txt(sv,bx-24,by0-PMOT*bh-8,'5,5 kW Motor',{'font-size':16,'text-anchor':'end','font-weight':'bold'});
+ txt(sv,bx+25,by0+24,'P1',{'font-size':17,'text-anchor':'middle','font-weight':'bold'});
+ // Ergebniszeile
+ txt(sv,640,452,ueber?`Überlast! ${f(r.P1,1)} kW > 5,5 kW`:`Passt: ${f(r.P1,1)} kW ≤ 5,5 kW`,{'font-size':22,'text-anchor':'middle','font-weight':'bold',fill:ueber?ROT:'#2e7d32'});
+ if(ueber)txt(sv,640,480,'Drehzahl bricht ein, Motorschutz schaltet ab',{'font-size':17,'text-anchor':'middle',fill:ROT});
+}
+const KETTE=[
+ r=>`<b>Spanungsquerschnitt</b>: A = ap · fz = ${f(r.ap,1)} mm · ${f(r.fz,2)} mm = <b>${f(r.A,2)} mm²</b>`,
+ r=>`<b>Spezifische Schnittkraft</b>: Spanungsdicke h = fz = ${f(r.h,2)} mm (κ = 90°); kc = kc1.1 / h<sup>mc</sup> = <b>${f(r.kc,0)} N/mm²</b>. Kleiner Span ergibt größeres kc.`,
+ r=>`<b>Schnittkraft je Schneide</b>: Fc = A · kc · C1 · C2 = ${f(r.A,2)} · ${f(r.kc,0)} · 1,0 · 1,3 = <b>${f(r.Fc,0)} N</b>`,
+ r=>`<b>Schneiden im Eingriff</b>: ze = φ · z / 360° = 91° · 5 / 360° = <b>1,26</b> (ändert sich nicht mit ap)`,
+ r=>`<b>Schnittleistung an den Schneiden</b>: Pc = Fc · ze · vc / 60 000 = <b>${f(r.Pc,2)} kW</b>`,
+ r=>`<b>Antriebsleistung am Motor</b>: P1 = Pc / η = ${f(r.Pc,2)} kW / 0,75 = <b>${f(r.P1,2)} kW</b> ${r.P1>PMOT?'<span style="color:#c62828">&gt; 5,5 kW: zu viel!</span>':'≤ 5,5 kW: passt.'}`];
+function kette(){const r=rechne(ap,fz);
+ document.getElementById('kette').innerHTML=KETTE.map((k,i)=>`<li class="${i===welle?'jetzt':''}">${k(r)}</li>`).join('');
+ document.getElementById('atext').innerHTML=`Nur <b>75 %</b> der Motorleistung kommen an den Schneiden an. Der Rest wird in Getriebe und Lagern zu <b>Wärme</b>. Deshalb gilt <b>P1 = Pc / η</b>. P1 ist immer größer als Pc. Mit P1 vergleichst du die Motorleistung der UF 3.`;}
+function neu(){welle=0;wt=0;kette();zeichne();}
+const apEl=document.getElementById('ap'),fzEl=document.getElementById('fz');
+apEl.oninput=()=>{ap=+apEl.value;document.getElementById('apw').textContent=f(ap,1)+' mm';neu();};
+fzEl.onchange=()=>{fz=+fzEl.value;neu();};
+document.getElementById('play').onclick=e=>{laeuft=!laeuft;e.target.textContent=laeuft?'⏸ Pause':'▶ Weiter';};
+function loop(t){const dt=Math.min(0.05,(t-last)/1000||0);last=t;
+ const r=rechne(ap,fz);
+ if(laeuft){const om=r.P1>PMOT?(0.5+0.5*Math.abs(Math.sin(t/180)))*0.6:1.6;rot+=om*dt;}
+ if(welle<KETTE.length-1){wt+=dt;if(wt>1.1){wt=0;welle++;kette();}}
+ zeichne();requestAnimationFrame(loop);}
+neu();requestAnimationFrame(loop);
+
+// ---------- Arbeitsauftrag 2 ----------
+let anz=0;
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{anz=+b.dataset.n;
+ document.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('sel',x===b));
+ document.getElementById('schnitte').innerHTML=Array.from({length:anz},(_,i)=>`<div class="zrow"><span>Schnitt ${i+1}: ap in mm</span><input type="number" class="apin" step="0.1" min="0.1" max="5" style="width:100px;font-size:18px;min-height:44px"></div>`).join('');
+ document.getElementById('fb2').innerHTML='';document.getElementById('bars').innerHTML='';});
+document.getElementById('pruef').onclick=()=>{
+ const fb=document.getElementById('fb2'),bs=document.getElementById('bars');bs.innerHTML='';
+ if(!anz){fb.innerHTML='<p class="fb">Wähle zuerst die Anzahl der Schnitte.</p>';return;}
+ const aps=[...document.querySelectorAll('.apin')].map(x=>parseFloat(String(x.value).replace(',','.')));
+ if(aps.some(x=>!(x>0))){fb.innerHTML='<p class="fb">Trage für jeden Schnitt eine Schnitttiefe ein.</p>';return;}
+ const vc=+document.getElementById('vc2').value||175, fz2=+document.getElementById('fz2').value;
+ const rs=aps.map(a=>rechne(a,fz2,vc)), sum=aps.reduce((a,b)=>a+b,0);
+ // Balken
+ const bh=24, y0=290, bw=Math.min(140,700/anz);
+ el('line',{x1:60,y1:y0-PMOT*bh,x2:960,y2:y0-PMOT*bh,stroke:'#000','stroke-width':3,'stroke-dasharray':'8 5'},bs);
+ txt(bs,960,y0-PMOT*bh-8,'5,5 kW Motorleistung UF 3',{'font-size':17,'text-anchor':'end','font-weight':'bold'});
+ el('line',{x1:60,y1:y0,x2:960,y2:y0,stroke:'#555','stroke-width':2},bs);
+ rs.forEach((r,i)=>{const x=120+i*(bw+60),h=Math.min(r.P1,11.5)*bh,ok=r.P1<=PMOT+1e-9;
+  el('rect',{x,y:y0-h,width:bw,height:h,fill:ok?'#2e7d32':ROT},bs);
+  txt(bs,x+bw/2,y0-h-8,f(r.P1,2)+' kW',{'font-size':18,'text-anchor':'middle','font-weight':'bold',fill:ok?'#2e7d32':ROT});
+  txt(bs,x+bw/2,y0+22,`Schnitt ${i+1}: ${f(r.ap,1)} mm`,{'font-size':16,'text-anchor':'middle'});});
+ const m=[];
+ if(Math.abs(sum-4.5)>0.04)m.push(`<p class="fb">Summe der Schnitttiefen: ${f(sum,1)} mm. Es müssen genau 4,5 mm sein (Schruppen bis zum Schlichtaufmaß 0,5 mm).</p>`);
+ const zu=rs.filter(r=>r.P1>PMOT+1e-9);
+ if(zu.length)m.push(`<p class="fb">${zu.length} Schnitt${zu.length>1?'e brauchen':' braucht'} mehr als 5,5 kW. Der Motor wäre überlastet. Mach die Schnitte flacher oder plane einen Schnitt mehr.</p>`);
+ if(vc>175)m.push('<p class="fb">vc liegt über dem Wert aus dem Tabellenbuch (175 m/min). Begründe das oder nimm den TB-Wert.</p>');
+ if(!m.length){
+  const res=Math.min(...rs.map(r=>PMOT-r.P1));
+  m.push(`<p class="fb gut">Passt: ${anz} Schnitte, zusammen 4,5 mm, jeder Schnitt bleibt unter 5,5 kW (kleinste Reserve ${f(res,2)} kW).</p>`);
+  if(vc<175)m.push('<p class="fb gut">Du hast vc gesenkt. Das senkt die Leistung, aber die Bearbeitung dauert länger. Begründe deine Wahl im Leistungsnachweis.</p>');
+  m.push('<p class="hint">Vergleicht mit dem Partner: Wer braucht weniger Schnitte? Wer hat mehr Reserve? Begründet eure Entscheidung im Arbeitsblatt.</p>');}
+ fb.innerHTML=m.join('');};
+
+// ---------- Hilfen ----------
+const HILFEN=[
+ ['Arbeitsauftrag 1 a: Antriebsleistung für 4,5 mm',[
+  'Gehe den Rechenweg aus Kapitel 1 und 2 noch einmal durch. Nur die Schnitttiefe ap ändert sich.',
+  'kc bleibt gleich, weil die Spanungsdicke h = fz gleich bleibt. Neu ist A = 4,5 mm · 0,14 mm.',
+  'Du kannst auch mit dem Verhältnis rechnen: 4,5 mm ist das 2,25-Fache von 2,0 mm. Dann ist auch P1 das 2,25-Fache.']],
+ ['Arbeitsauftrag 1 b: größte Schnitttiefe',[
+  'P1 wächst im gleichen Verhältnis wie ap.',
+  'Wie viel kW braucht 1 mm Schnitttiefe? Teile P1 aus Kapitel 2 durch 2,0 mm.',
+  'ap max = 5,5 kW geteilt durch die Leistung für 1 mm Schnitttiefe.']],
+ ['Arbeitsauftrag 1 c: Schnittaufteilung',[
+  'Jeder Schnitt darf höchstens so tief sein wie ap max.',
+  'Teile 4,5 mm durch ap max. Runde die Anzahl der Schnitte auf eine ganze Zahl auf.',
+  'Verteile die 4,5 mm auf die Schnitte. Prüfe für jeden Schnitt, ob P1 unter 5,5 kW bleibt.']],
+ ['Arbeitsauftrag 2: prüfen und bewerten',[
+  'Gebt eure Aufteilung im Teil „Arbeitsauftrag 2: Schnittaufteilung prüfen“ ein.',
+  'Vergleicht: Wer braucht weniger Schnitte? Wer hat mehr Reserve bis 5,5 kW?',
+  'Ein guter Leistungsnachweis zeigt die Rechnung, den Vergleich mit 5,5 kW und eine Begründung.']]];
+const hb=document.getElementById('hilfenbox'),na=NIVEAU===1?3:(NIVEAU===2?2:0);
+if(!na)hb.innerHTML='<div class="card"><p>Auf Niveau 3 gibt es keine Tipps. Wenn du fertig bist, hilf als Expertin oder Experte anderen, ohne die Lösung zu verraten.</p><p>Wenn du doch Hilfe brauchst, wechsle oben über das Niveau-Feld auf Niveau 2.</p></div>';
+else hb.innerHTML=HILFEN.map(([a,t],i)=>`<details class="aa"><summary>${a}</summary>${t.slice(0,na).map((x,j)=>`<button class="btn alt" onclick="document.getElementById('t${i}_${j}').classList.add('zeigen')">Tipp ${j+1}</button><div class="tipp" id="t${i}_${j}">${x}</div>`).join('')}</details>`).join('');
+
+// ---------- Training ----------
+let auf=null,richtig=0,gesamt=0;
+function neueAufgabe(){
+ const fzs=[0.10,0.12,0.14],fzA=fzs[Math.floor(Math.random()*3)];
+ if(Math.random()<0.6){const apA=[1.0,1.5,2.5,3.0,3.5,4.0][Math.floor(Math.random()*6)],r=rechne(apA,fzA);
+  auf={typ:1,r,soll:r.P1,txt:`Berechne die Antriebsleistung P1 für <b>ap = ${f(apA,1)} mm</b> und <b>fz = ${f(fzA,2)} mm</b>. Reicht die UF 3?`,einh:'kW'};}
+ else{const r=rechne(1,fzA);auf={typ:2,r,soll:PMOT/r.P1,txt:`Berechne die größte Schnitttiefe ap max für die UF 3 bei <b>fz = ${f(fzA,2)} mm</b>.`,einh:'mm'};}
+ document.getElementById('aufgabe').innerHTML=auf.txt;document.getElementById('einh').textContent=auf.einh;
+ document.getElementById('antw').value='';document.getElementById('tfb').innerHTML='';}
+document.getElementById('tneu').onclick=neueAufgabe;
+document.getElementById('tpruef').onclick=()=>{
+ const v=parseFloat(String(document.getElementById('antw').value).replace(',','.'));if(!(v>0))return;
+ const ok=Math.abs(v-auf.soll)/auf.soll<=0.02;gesamt++;if(ok)richtig++;const r=auf.r;
+ const weg=`kc = 1680 / ${f(r.fz,2)}<sup>0,26</sup> = ${f(r.kc,0)} N/mm²; A = ${f(r.ap,1)} · ${f(r.fz,2)} = ${f(r.A,2)} mm²; Fc = ${f(r.A,2)} · ${f(r.kc,0)} · 1,0 · 1,3 = ${f(r.Fc,0)} N; Pc = ${f(r.Fc,0)} · 1,26 · 175 / 60 000 = ${f(r.Pc,2)} kW; P1 = ${f(r.Pc,2)} / 0,75 = ${f(r.P1,2)} kW`;
+ const loes=auf.typ===1?`${weg}. ${r.P1>PMOT?'Mehr als 5,5 kW: Die UF 3 schafft das nicht.':'Höchstens 5,5 kW: Die UF 3 schafft das.'}`:`Für ap = 1 mm: ${weg}. ap max = 5,5 kW / ${f(r.P1,2)} kW je mm = ${f(auf.soll,2)} mm`;
+ document.getElementById('tfb').innerHTML=`<p class="fb ${ok?'gut':''}">${ok?'Richtig!':'Noch nicht. Richtig wäre etwa '+f(auf.soll,2)+' '+auf.einh+'.'}</p><details class="aa"${ok?'':' open'}><summary>Lösungsweg</summary><p>${loes}</p></details>`;
+ document.getElementById('tstand').textContent=`Richtig: ${richtig} von ${gesamt}`;};
+neueAufgabe();
+</script>
+</body>
+</html>
