@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbeitsplan Lagerbock · Niveau 2</title>
+<style>
+:root{--g:#1E5B34;--hg:#E8F0EA;--txt:#222;--or:#ff8c00;--rot:#c62828;--blau:#1565c0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--txt);background:#f6f7f6;font-size:17px;line-height:1.4}
+header{background:var(--g);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1}
+.badge{background:#fff;color:var(--g);border-radius:20px;padding:4px 12px;font-weight:bold;white-space:nowrap;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--hg);position:sticky;top:0;z-index:5}
+nav button{flex:1 1 140px;min-height:44px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:10px;font-size:15px;font-weight:bold;padding:6px;cursor:pointer}
+nav button.on{background:var(--g);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:12px}
+.fortschritt{display:flex;gap:4px;margin:8px 0}.fortschritt span{flex:1;height:10px;border-radius:5px;background:#d5e3d9;cursor:pointer}.fortschritt span.fertig{background:#7fa98b}.fortschritt span.jetzt{background:#1E5B34}
+section{display:none}section.on{display:block}
+h2{color:var(--g);font-size:21px;margin:6px 0 10px}h3{color:var(--g);margin:6px 0}
+.card{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn{min-height:44px;min-width:44px;border:none;border-radius:10px;background:var(--g);color:#fff;font-size:16px;font-weight:bold;padding:8px 14px;cursor:pointer;margin:3px}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn.sel{background:var(--or);border-color:var(--or);color:#fff}
+.hint{color:#555;font-style:italic;font-size:15px}
+svg.anim{width:100%;height:auto;background:#fff;border-radius:10px;display:block;border:1px solid #ddd}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.ctrl label{display:flex;align-items:center;gap:6px;margin-left:6px}
+.ctrl input[type=checkbox]{width:24px;height:24px}
+.txt{font-size:18px;min-height:78px;margin-top:6px}.txt b{color:var(--g)}
+.tipp{display:none;border-left:5px solid var(--or);background:#fff8ef;padding:8px 10px;margin:6px 0;border-radius:6px}
+.tipp.zeigen{display:block}
+details.aa{background:#fff;border-radius:10px;margin:8px 0;padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+details.aa summary{font-weight:bold;color:var(--g);cursor:pointer;min-height:40px;display:flex;align-items:center}
+.liste{list-style:none;padding:0;margin:0}
+.liste li{user-select:none;-webkit-user-select:none;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #999;border-radius:10px;margin:6px 0;padding:6px 8px;font-size:16px}
+.liste li .nr{font-weight:bold;color:var(--g);min-width:34px}
+.liste li .t{flex:1}
+.liste li.ok{border-color:#2e7d32;background:#e8f5e9}.liste li.falsch{border-color:var(--rot);background:#ffebee}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.pool button{border:2px dashed var(--g);background:#fff;color:#222;border-radius:10px;padding:10px 12px;font-size:15px;cursor:pointer;text-align:left;min-height:44px}
+.pool button:active{background:#e8f5e9}
+.sorth{margin:14px 0 2px;color:var(--g);font-size:15px}
+.leer{color:#777;font-style:italic;margin:4px 0}
+.liste li .griff{touch-action:none;cursor:grab;font-size:22px;padding:4px 8px;color:var(--g);user-select:none}
+.liste li.zieh{opacity:.85;box-shadow:0 4px 12px rgba(0,0,0,.25);position:relative;z-index:5}
+.liste li button{min-width:44px;min-height:44px;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:8px;font-size:18px;cursor:pointer}
+.erg{font-weight:bold;font-size:17px;margin-top:8px}
+.fb{color:var(--rot);font-size:15px;margin:4px 0}
+.fb.gut{color:#2e7d32}
+table.ap{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+table.ap th,table.ap td{border:1px solid #bbb;padding:6px;text-align:left}
+table.ap th{background:var(--hg);color:var(--g)}
+table.ap tr.wahl{cursor:pointer}table.ap tr.markiert td{background:#fff3c4}
+table.ap tr.richtig td{background:#e8f5e9}table.ap tr.daneben td{background:#ffebee}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:5px 0;padding:8px 12px;border:2px solid #999;border-radius:10px;background:#fff;font-size:16px;cursor:pointer}
+.opt.ok{border-color:#2e7d32;background:#e8f5e9}.opt.falsch{border-color:var(--rot);background:#ffebee}
+.mobil{display:none}
+.teil{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+@media (max-width:600px){nav{position:static}.svgwrap{overflow-x:auto}.svgwrap svg{min-width:680px}.mobil{display:block}.txt{font-size:16px}header h1{font-size:17px}}
+select{font-size:16px;min-height:44px;border:2px solid #999;border-radius:8px;padding:4px;max-width:100%}
+.zrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:2px solid #999;border-radius:10px;padding:8px;margin:6px 0}.zrow span{flex:1 1 220px}
+.zrow.ok{border-color:#2e7d32;background:#e8f5e9}.zrow.falsch{border-color:var(--rot);background:#ffebee}
+.btn.an{background:var(--g);color:#fff}
+.kette{margin:4px 0 0;padding-left:22px}.kette li{margin:3px 0;padding:4px 6px;border-radius:6px;color:#555}.kette li.jetzt{background:#ffebee;color:#000;font-weight:bold;border-left:5px solid #c62828}
+</style>
+</head>
+<body>
+<header><h1>Einheit 2: Arbeitsplan erstellen</h1><a class="badge" href="../">Niveau 2 ★★</a></header>
+<nav>
+<button data-s="start" class="on">Start</button>
+<button data-s="aa1">Arbeitsauftrag 1: Animation Fertigungsverfahren</button>
+<button data-s="aa5">Arbeitsauftrag 2 b: Arbeitsplan abspielen</button>
+<button data-s="aa3f">Kapitel 3: Animation Gleich- und Gegenlauf</button>
+<button data-s="aa5f">Arbeitsauftrag 5: Spannmittel</button>
+<button data-s="hilfen">Hilfen</button>
+<button data-s="zusatz">Zusatzaufgaben</button>
+</nav>
+<main>
+<section id="start" class="on">
+<h2>Willkommen</h2>
+<div class="card"><p>Auftrag 26-0417: Ihr fertigt 25 Lagerböcke LB-20 für das Förderband FB-600 der Brauerei in Ehingen. M. Häberle aus der Ausbildungsleitung will euren vollständigen <b>Arbeitsplan LB-20</b> sehen: Arbeitsschritte, Verfahren, Maschine, Fräsrichtung, Spannmittel und Werkzeug.</p>
+<p>Arbeite mit deinem Arbeitsblatt und deinem Arbeitsplan LB-20. Hier findest du die Teile, die das Arbeitsblatt nennt:</p>
+<ul><li><b>Arbeitsauftrag 1: Animation Fertigungsverfahren</b>: Wie entsteht welches Formelement? Die Lehrkraft zeigt sie, du kannst sie hier wiederholen.</li>
+<li><b>Arbeitsauftrag 2 b: Arbeitsplan abspielen</b>: Reihenfolge deines Arbeitsplans prüfen und als Animation abspielen.</li>
+<li><b>Kapitel 3: Animation Gleich- und Gegenlauf</b>: Fräsrichtung an der UF 3 vergleichen. Darunter Arbeitsauftrag 6: Fräsrichtung prüfen.</li>
+<li><b>Arbeitsauftrag 5: Spannmittel</b>: Teil a Spannmittel zuordnen, Teil b Training mit Prüfungsfragen.</li>
+<li><b>Hilfen</b>: Zwei Tipps je Arbeitsauftrag.</li>
+<li><b>Zusatzaufgaben</b>: Fehler im Plan von Jonas, Führungsleiste, Training, Spielfreie Spindel.</li></ul>
+<p>Werte, Normen und Verfahren holst du dir aus dem <b>Tabellenbuch</b>. Die Anwendung ersetzt das Tabellenbuch nicht.</p></div>
+</section>
+
+<section id="aa1">
+<h2>Arbeitsauftrag 1: Animation Fertigungsverfahren</h2>
+<div class="card">
+<p>Die Animation zeigt nacheinander, wie der Lagerbock aus dem Rohteil entsteht. Die Ansicht entspricht dem Schnitt A–A der Zeichnung FB-600-LB20.</p>
+<p class="hint" id="planhinweis" style="display:none"><b>Dein Arbeitsplan wird abgespielt.</b> <button class="btn alt" onclick="baueST();baueLeiste();gehe(0);this.parentNode.style.display='none'">Normale Reihenfolge</button></p>
+<div class="fortschritt" id="fe"></div>
+<div class="svgwrap"><svg class="anim" id="sv" viewBox="0 0 1000 560" aria-label="Lagerbock im Schnitt mit Werkzeug"></svg></div><p class="hint mobil">Tipp: Bild seitlich wischen oder das Handy quer halten.</p>
+<div class="txt" id="schritttext"></div>
+<div class="ctrl">
+<button class="btn" id="play">▶ Start</button>
+<button class="btn alt" id="zur">◀ Schritt</button>
+<button class="btn alt" id="vor">Schritt ▶</button>
+<button class="btn alt" id="reset">↺ Zurück</button>
+<label>Tempo <input type="range" id="tempo" min="0.25" max="2" step="0.25" value="1"></label>
+<label><input type="checkbox" id="besch" checked> Beschriftung</label>
+</div>
+<p class="hint">Ohne Beschriftung kannst du dich selbst abfragen: Wie heißt das Verfahren?</p>
+</div>
+</section>
+
+<section id="aa5">
+<h2>Arbeitsauftrag 2 b: Arbeitsplan abspielen</h2>
+<div class="card"><h3>Reihenfolge prüfen</h3>
+<p><b>So geht’s:</b> Tippe die Arbeitsschritte in der Reihenfolge deines Arbeitsplans an. Sie wandern nach unten in „Mein Arbeitsplan“ und bekommen eine Nummer. Verschieben: am Griff ☰ ziehen. Zurücklegen: ✕ antippen. Es gibt mehrere richtige Reihenfolgen.</p>
+<h4 class="sorth">Arbeitsschritte (noch nicht eingeplant)</h4>
+<div class="pool" id="sortpool"></div>
+<h4 class="sorth">Mein Arbeitsplan</h4>
+<ul class="liste" id="sortliste"></ul>
+<p class="leer" id="sortleer">Noch leer. Tippe oben den ersten Arbeitsschritt an.</p>
+<div class="ctrl"><button class="btn" id="sortpruef">Prüfen</button><button class="btn" id="sortanim">▶ Als Animation abspielen</button><button class="btn alt" id="sortmisch">Neu beginnen</button></div>
+<div id="sortfb"></div></div>
+
+</section>
+
+<section id="aa3f">
+<h2>Kapitel 3: Animation Gleich- und Gegenlauf</h2>
+<div class="card">
+<p>Ein Walzenfräser fräst die Oberseite. Der Tisch mit dem Werkstück bewegt sich nach links. Er wird von einer Gewindespindel angetrieben.</p>
+<div class="teil"><b style="align-self:center">Fräsrichtung:</b><button class="btn alt" id="rGeg">Gegenlauf</button><button class="btn alt" id="rGl">Gleichlauf</button></div>
+<div class="teil"><b style="align-self:center">Maschine:</b><button class="btn alt" id="mUF">UF 3 (Spindel mit Spiel)</button><button class="btn alt" id="mCNC">CNC-Maschine (spielfrei)</button></div>
+<div class="svgwrap"><svg class="anim" id="fsv" viewBox="0 0 1000 600" aria-label="Walzenfräser fräst Werkstück, Tisch mit Spindel"></svg></div><p class="hint mobil">Tipp: Bild seitlich wischen oder das Handy quer halten.</p>
+<div class="txt" id="atext"></div>
+<div class="ctrl"><button class="btn" id="fplay">⏸ Pause</button>
+<label>Tempo <input type="range" id="ftempo" min="0.25" max="1.5" step="0.25" value="0.75"></label>
+<label><input type="checkbox" id="fbesch" checked> Beschriftung</label></div>
+</div>
+<div class="card"><h3>Arbeitsauftrag 6: Fräsrichtung prüfen</h3>
+<p>Stelle in der Animation jeweils die Maschine und die Fräsrichtung ein. Beantworte dann die Fragen.</p>
+<div id="pruefbox"></div><div class="erg" id="perg"></div></div>
+</section>
+
+<section id="aa5f">
+<h2>Arbeitsauftrag 5: Spannmittel</h2>
+<div class="card"><h3>Teil a: Spannmittel zuordnen</h3>
+<p>Wähle für jedes Werkstück und Werkzeug das passende Spannmittel. Dann tippe auf „Prüfen“. Übertrage das Ergebnis in deinen Arbeitsplan LB-20.</p>
+<div id="zuord"></div>
+<div class="ctrl"><button class="btn" id="zpruef">Prüfen</button><button class="btn alt" id="zreset">Zurücksetzen</button></div>
+<div id="zfb"></div></div>
+<div class="card"><h3>Teil b: Training mit Prüfungsfragen</h3>
+<p>Für alle, die fertig sind: 12 Fragen zu Fräsverfahren, Fräsrichtung und Spannmitteln, wie in der Abschlussprüfung.</p>
+<div id="fquizbox"></div><div class="erg" id="fqerg"></div></div>
+</section>
+
+<section id="hilfen"><h2>Hilfen</h2><h3>Kapitel 1 und 2</h3><div id="hilfenbox"></div><h3>Kapitel 3 bis 5</h3><div id="fhilfenbox"></div></section>
+
+<section id="zusatz">
+<h2>Zusatzaufgaben</h2>
+<div class="card"><h3>Zusatzaufgabe 1: Fehler im Arbeitsplan von Jonas finden</h3>
+<p>Jonas aus dem 1. Lehrjahr hat diesen Arbeitsplan geschrieben. Er enthält <b>drei Fehler</b>. Tippe die fehlerhaften Zeilen an. Bei einem Fehler, der eine Zeile betrifft, die fehlt, tippe auf „Es fehlt ein Schritt“.</p>
+<table class="ap" id="jonas"></table>
+<div class="ctrl"><button class="btn alt" id="fehlt">Es fehlt ein Schritt</button><button class="btn" id="jpruef">Prüfen</button><button class="btn alt" id="jreset">Zurücksetzen</button></div>
+<div id="jfb"></div>
+<div id="jgrund"></div></div>
+
+<div class="card"><h3>Zusatzaufgabe 2: Arbeitsplan für die Führungsleiste</h3>
+<p>Diese Aufgabe steht auf deinem Arbeitsblatt. Die Führungsleiste Pos. 5 (12h9 × 8 × 40, S235JR) sitzt in der Nut 12H8 des Lagerbocks. Erstelle für sie einen eigenen Arbeitsplan. Gehe vor wie beim Lagerbock: Rohteil, schruppen, Bezugsfläche zuerst schlichten, Passmaß 12h9 zum Schluss.</p></div>
+<div class="card"><h3>Zusatzaufgabe 3: Training „Welches Verfahren schafft das?“</h3>
+<p>10 Fragen zu Toleranzen, Oberflächen und Verfahren. Nutze dein Tabellenbuch.</p>
+<div id="quizbox"></div><div class="erg" id="qerg"></div></div>
+
+
+
+<div class="card"><h3>Zusatzaufgabe 4: Spielfreie Spindel</h3>
+<p>An CNC-Fräsmaschinen wird meist im <b>Gleichlauf</b> gefräst. Dort treibt ein <b>Kugelgewindetrieb</b> den Tisch an.</p>
+<svg class="anim" viewBox="0 0 1000 300" id="zsv"></svg>
+<ul><li>Zwischen Spindel und Mutter laufen Kugeln. Das gibt wenig Reibung.</li>
+<li>Die Mutter ist zweiteilig und gegeneinander verspannt (vorgespannt). Deshalb gibt es kein Spiel.</li>
+<li>Der Tisch kann nicht springen, auch wenn die Schnittkraft in Vorschubrichtung zieht.</li></ul>
+<p><b>Aufgabe:</b> Begründe, warum ein Betrieb mit CNC-Maschinen den Gleichlauf bevorzugt. Nenne zwei Vorteile für Werkzeug und Oberfläche.</p>
+<details class="aa"><summary>Lösung zum Vergleichen</summary><p>Im Gleichlauf beginnt der Span dick. Die Schneide reibt beim Eintritt nicht auf der Oberfläche. Das schont die Schneide (längere Standzeit) und gibt eine bessere Oberfläche. Die Schnittkraft drückt das Werkstück auf den Tisch. Weil der Kugelgewindetrieb spielfrei ist, springt der Tisch nicht.</p></details>
+</div>
+</section>
+</main>
+<script>
+(function(){
+const NIVEAU=2;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));
+ window.scrollTo(0,0);});
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+
+// ================= Animation =================
+// Geometrie aus Zeichnung FB-600-LB20 (mm). Ursprung: links unten (Grundfläche A).
+const SC=5.2, OX=190, OY=440;           // 1 mm = 5,2 px
+const X=x=>OX+x*SC, Y=y=>OY-y*SC;
+const sv=document.getElementById('sv');
+const P={rohB:125,rohH:65,B:120,H:60,fuss:20,o1:30,o2:90,bx:60,by:38,bd:20,nut:12,nt:5,lx:[15,105],d11:11,d18:18,ts:11};
+// Teilkontur (Schnitt A-A durch die Bohrungen Ø11)
+function kontur(){return `M${X(0)},${Y(0)} L${X(0)},${Y(20)} L${X(30)},${Y(20)} L${X(30)},${Y(60)} L${X(90)},${Y(60)} L${X(90)},${Y(20)} L${X(120)},${Y(20)} L${X(120)},${Y(0)} Z`;}
+const FE=[
+ {id:'roh',name:'Rohteil',schritte:[
+  {t:'Das Rohteil wird von der Stange Flachstahl 65 × 45 abgesägt. Länge 125 mm.',v:'Sägen',an:'saege'}]},
+ {id:'A',name:'Grundfläche A',schritte:[
+  {t:'Der Messerkopf fräst die Grundfläche A eben. Die Schneiden sitzen an der Stirnseite des Fräsers. In der Maschine liegt das Teil umgedreht, hier ist es in Einbaulage gezeichnet.',v:'Stirnfräsen (Planfräsen)',an:'plan'},
+  {t:'Anforderung aus der Zeichnung: Ebenheit 0,03 mm und Rₐ 3,2 µm. Das gelingt mit einem Schlichtschnitt.',v:'Stirnfräsen (Planfräsen), Schlichten',an:'plan'}]},
+ {id:'aus',name:'Übrige Außenflächen',schritte:[
+  {t:'Die Seitenflächen und die Oberseite werden auf das Fertigmaß 120 × 60 gefräst. Ebene Flächen fräst der Messerkopf mit der Stirn, Seitenflächen ein Fräser mit dem Umfang.',v:'Stirnfräsen und Umfangsfräsen',an:'aussen'}]},
+ {id:'abs',name:'Absätze',schritte:[
+  {t:'Ein Schaftfräser fräst die Absätze links und rechts. Er steht auf voller Tiefe und wird von außen seitlich zugestellt. Die Hauptarbeit macht der Umfang (gelb): Er erzeugt die Wand. Die Stirn glättet nur den Boden. Der Vorschub ⊙ läuft in Blickrichtung.',v:'Stirn-Umfangsfräsen (Eckfräsen)',an:'eck'}]},
+ {id:'nut',name:'Nut 12H8',schritte:[
+  {t:'Ein Schaftfräser Ø12 fräst die Nut in die Grundfläche. Der Vorschub läuft in Blickrichtung durch das ganze Teil.',v:'Nutfräsen',an:'nut'}]},
+ {id:'d11',name:'2 × Ø11 mit Senkung',schritte:[
+  {t:'Ein Spiralbohrer bohrt die Durchgangsbohrung Ø11.',v:'Bohren (ins Volle)',an:'bohr11'},
+  {t:'Ein Flachsenker mit Führungszapfen senkt Ø18, 11 mm tief. Darin sitzt später der Kopf der Zylinderschraube M10.',v:'Senken (Flachsenken)',an:'senk'}]},
+ {id:'d20',name:'Bohrung Ø20H7',schritte:[
+  {t:'Zuerst wird mit einem kleineren Spiralbohrer vorgebohrt. Die Bohrung ist noch zu klein und rau.',v:'Bohren (Vorbohren)',an:'b20',d:0.55},
+  {t:'Ein größerer Bohrer erweitert die vorhandene Bohrung. Seine Querschneide schneidet nicht mehr mit. Er läuft deshalb ruhiger und die Bohrung wird runder. Für die Reibahle bleibt nur eine kleine Zugabe stehen.',v:'Aufbohren',an:'b20',d:0.9},
+  {t:'Die Reibahle nimmt die kleine Zugabe ab. Erst jetzt stimmen Ø20H7 und Rₐ 1,6 µm.',v:'Reiben',an:'b20',d:1}]},
+ {id:'kant',name:'Kanten',schritte:[
+  {t:'Alle nicht bemaßten Kanten werden gebrochen, 0,5 × 45°. So verletzt sich niemand und das Teil liegt sauber an.',v:'Entgraten, Kanten brechen',an:'kante'}]}
+];
+const ST=[];function baueST(ids){ST.length=0;(ids||FE.map(f=>f.id)).forEach(id=>{const f=FE.find(g=>g.id===id);if(f)f.schritte.forEach(x=>ST.push(Object.assign({fe:f},x)));});}baueST();
+let gi=0,laeuft=false,tau=0,last=0,tempo=1,fe=ST[0].fe,si=0;
+const feBox=document.getElementById('fe');
+function baueLeiste(){feBox.innerHTML='';ST.forEach((x,i)=>{const b=document.createElement('span');b.title=x.fe.name;b.onclick=()=>{gehe(i);tau=1;stopp();};feBox.appendChild(b);});}baueLeiste();
+function gehe(i){gi=Math.max(0,Math.min(i,ST.length-1));fe=ST[gi].fe;si=fe.schritte.indexOf(fe.schritte.find(y=>y.t===ST[gi].t));tau=0;
+ [...feBox.children].forEach((b,j)=>b.className=j<gi?'fertig':(j===gi?'jetzt':''));}
+function stopp(){laeuft=false;document.getElementById('play').textContent='▶ Start';}
+function fertig(id){const j=ST.findIndex(x=>x.fe.id===id);return j>=0&&j<=gi;}
+gehe(0);
+function sch(){return fe.schritte[si];}
+function zeichne(){
+ const s=sch(),k=Math.min(tau,1);const besch=document.getElementById('besch').checked;
+ sv.innerHTML='';
+ const defs=el('defs',{},sv);
+ const pat=el('pattern',{id:'sch',width:10,height:10,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);el('line',{x1:0,y1:0,x2:0,y2:10,stroke:'#777','stroke-width':1.5},pat);
+ // Rohteil gestrichelt
+ el('rect',{x:X(-2.5),y:Y(62.5),width:125*SC,height:65*SC,fill:'none',stroke:'#aaa','stroke-dasharray':'8 6','stroke-width':2},sv);
+ if(besch)el('text',{x:X(-2),y:Y(64),'font-size':18,fill:'#888'},sv).textContent='Rohteil 125 × 65';
+ // Teil (grau, Schnitt)
+ const fertigKontur=fertig('abs');
+ const flaeche=d=>{el('path',{d,fill:'#d9dde2',stroke:'#333','stroke-width':3},sv);el('path',{d,fill:'url(#sch)',stroke:'none'},sv);};
+ const re=(x0,y0,x1,y1)=>`M${X(x0)},${Y(y0)} L${X(x1)},${Y(y0)} L${X(x1)},${Y(y1)} L${X(x0)},${Y(y1)} Z`;
+ if(fertigKontur)flaeche(kontur());
+ else if(fertig('aus'))flaeche(re(0,0,120,60));
+ else if(fertig('A'))flaeche(re(-2.5,0,122.5,62.5));
+ else flaeche(re(-2.5,-2.5,122.5,62.5));
+ // Formelemente ausgeschnitten
+ const weiss=(x,y,w,h)=>el('rect',{x:X(x),y:Y(y+h),width:w*SC,height:h*SC,fill:'#fff',stroke:'#333','stroke-width':2.5},sv);
+ if(fertigKontur){
+  if(fertig('nut'))weiss(54,0,12,5);
+  if(fertig('d11'))P.lx.forEach(x=>{const tief=t=>Math.max(0,Math.min(t,(-60+k*(t*SC+60))/SC));
+   if(s.an==='bohr11'){const d=tief(20);if(d>0)weiss(x-5.5,20-d,11,d);}
+   else if(s.an==='senk'){weiss(x-5.5,0,11,9);const d=tief(11);weiss(x-5.5,9,11,11);if(d>0)weiss(x-9,20-d,18,d);}
+   else{weiss(x-5.5,0,11,9);weiss(x-9,9,18,11);}});
+  if(fertig('d20')&&s.an!=='b20')el('circle',{cx:X(60),cy:Y(38),r:10*SC,fill:'#fff',stroke:'#333','stroke-width':2.5},sv);
+  el('line',{x1:X(60),y1:Y(46),x2:X(60),y2:Y(-4),stroke:'#555','stroke-dasharray':'14 4 3 4'},sv);
+  el('line',{x1:X(48),y1:Y(38),x2:X(72),y2:Y(38),stroke:'#555','stroke-dasharray':'14 4 3 4'},sv);
+ }
+ // Bezugsfläche A Dreieck
+ el('path',{d:`M${X(40)},${Y(0)} l-10,18 l20,0 Z`,fill:'#333'},sv);
+ if(besch)el('text',{x:X(40)-7,y:Y(0)+42,'font-size':20,'font-weight':'bold'},sv).textContent='A';
+ const ROT='#c62828',OR='#ff8c00';
+ const hl=(d)=>el('path',{d,fill:'none',stroke:OR,'stroke-width':7,'stroke-linecap':'round',opacity:.9},sv);
+ const wz=(x,y,w,h)=>el('rect',{x,y,width:w,height:h,fill:ROT,stroke:'#7a1010','stroke-width':2,rx:3},sv);
+ let lab=null;
+ if(s.an==='saege'){
+  const x=X(122.5)+20, y0=Y(70)-20, y=y0+k*(70*SC+60);
+  hl(`M${X(122.5)},${Y(62.5)} L${X(122.5)},${Y(-2.5)}`);
+  el('rect',{x:x-6,y:y-160,width:12,height:160,fill:ROT},sv);
+  for(let i=0;i<8;i++)el('path',{d:`M${x-6},${y-150+i*20} l-8,6 l8,6`,fill:ROT},sv);
+  lab=[x+20,Y(40),'Sägeblatt'];
+ }
+ if(s.an==='plan'){ // Messerkopf Ø63 von unten (Teil liegt in der Spannung umgedreht gedacht)
+  hl(`M${X(0)},${Y(0)} L${X(120)},${Y(0)}`);
+  const cx=X(-40)+k*(200*SC), top=Y(0)+4;
+  const xr=Math.max(X(-2.5),Math.min(cx,X(122.5)));if(xr<X(122.5))el('rect',{x:xr,y:Y(0),width:X(122.5)-xr,height:2.5*SC,fill:OR,opacity:.35,stroke:OR},sv);
+  wz(cx-31.5*SC,top,63*SC,30);
+  el('rect',{x:cx-12,y:top+30,width:24,height:40,fill:'#999'},sv);
+  for(let i=0;i<5;i++){const xx=cx-31.5*SC+8+i*((63*SC-16)/4);el('rect',{x:xx-5,y:top-2,width:10,height:8,fill:'#ffd54f'},sv);}
+  el('path',{d:`M${cx+40},${top+55} l30,0 m-8,-6 l8,6 l-8,6`,stroke:'#333','stroke-width':3,fill:'none'},sv);
+  lab=[cx-31.5*SC,top+105,'Messerkopf Ø63'];
+ }
+ if(s.an==='aussen'){
+  hl(`M${X(0)},${Y(0)} L${X(0)},${Y(60)} L${X(120)},${Y(60)} L${X(120)},${Y(0)}`);
+  const rest=1-k;if(rest>0){el('path',{d:`M${X(-2.5)},${Y(0)} L${X(-2.5)},${Y(62.5)} L${X(122.5)},${Y(62.5)} L${X(122.5)},${Y(0)} L${X(120)},${Y(0)} L${X(120)},${Y(60)} L${X(0)},${Y(60)} L${X(0)},${Y(0)} Z`,fill:OR,opacity:.35*rest+.05,stroke:OR},sv);}
+  lab=[X(122.5)+12,Y(62),'Fräser'];
+ }
+ if(s.an==='eck'){
+  hl(`M${X(0)},${Y(20)} L${X(30)},${Y(20)} L${X(30)},${Y(60)}`);hl(`M${X(90)},${Y(60)} L${X(90)},${Y(20)} L${X(120)},${Y(20)}`);
+  const seite=k<0.5?0:1, kk=Math.min((k%0.5)*2.2,1);
+  // Fräser steht auf voller Tiefe und wird seitlich zugestellt: der Umfang erzeugt die Wand
+  [[0,0],[90,1]].forEach(([x0,sd])=>{const ab=sd<seite?1:(sd>seite?0:kk);const w=30*(1-ab);
+   if(w>0)el('rect',{x:sd?X(90):X(30*ab),y:Y(60),width:w*SC,height:40*SC,fill:OR,opacity:.35,stroke:OR},sv);});
+  const cut=seite?120-30*kk:30*kk; const D=16;
+  const xl=seite?X(cut):X(cut-D);
+  wz(xl,Y(20)-40*SC-28,D*SC,40*SC+28);
+  // Schneiden am Umfang und an der Stirn hervorheben
+  const xu=seite?xl:xl+D*SC;
+  el('line',{x1:xu,y1:Y(60),x2:xu,y2:Y(20),stroke:'#ffd400','stroke-width':7},sv);
+  el('line',{x1:xl,y1:Y(20),x2:xl+D*SC,y2:Y(20),stroke:'#ffd400','stroke-width':3,'stroke-dasharray':'6 4'},sv);
+  el('text',{x:xl+D*SC/2,y:Y(20)+22,'text-anchor':'middle','font-size':18,fill:'#1E5B34'},sv).textContent='⊙';
+  lab=[X(50),Y(-9),'Schaftfräser: Umfang (gelb) fräst die Wand'];
+ }
+ if(s.an==='nut'){
+  hl(`M${X(54)},${Y(0)} L${X(54)},${Y(5)} L${X(66)},${Y(5)} L${X(66)},${Y(0)}`);
+  const op=0.35+0.65*Math.abs(Math.sin(k*Math.PI*3));
+  el('rect',{x:X(54),y:Y(5),width:12*SC,height:5*SC+90,fill:ROT,opacity:op,stroke:'#7a1010','stroke-width':2},sv);
+    lab=[X(66)+15,Y(0)+50,'Schaftfräser Ø12 (Vorschub ⊙)'];
+ }
+ if(s.an==='bohr11'||s.an==='senk'){
+  const dd=s.an==='bohr11'?11:18, tiefe=s.an==='bohr11'?20:11;
+  P.lx.forEach(x=>{
+   if(s.an==='bohr11')hl(`M${X(x-5.5)},${Y(0)} L${X(x-5.5)},${Y(9)} M${X(x+5.5)},${Y(0)} L${X(x+5.5)},${Y(9)}`);
+   else hl(`M${X(x-9)},${Y(20)} L${X(x-9)},${Y(9)} L${X(x+9)},${Y(9)} L${X(x+9)},${Y(20)}`);
+   const ytip=Y(20)-60+k*(tiefe*SC+60);
+   wz(X(x-dd/2),ytip-160,dd*SC,160);
+   if(s.an==='bohr11'){el('path',{d:`M${X(x-5.5)},${ytip} L${X(x)},${ytip+16} L${X(x+5.5)},${ytip} Z`,fill:ROT},sv);}
+   else{el('rect',{x:X(x-5.5),y:ytip,width:11*SC,height:20,fill:'#999'},sv);}
+  });
+  lab=[X(90)+12,Y(52),s.an==='bohr11'?'Spiralbohrer Ø11':'Flachsenker Ø18 mit Zapfen'];
+ }
+ if(s.an==='b20'){
+  const dz=s.d, r=10*SC*dz;
+  el('circle',{cx:X(60),cy:Y(38),r:10*SC,fill:'#d9dde2',stroke:'#999','stroke-width':1.5,'stroke-dasharray':'5 4'},sv);
+  el('circle',{cx:X(60),cy:Y(38),r:r*(0.85+0.15*k),fill:'#fff',stroke:dz===1?OR:'#333','stroke-width':dz===1?7:3},sv);
+  const rot=k*720;
+  const g=el('g',{transform:`rotate(${rot} ${X(60)} ${Y(38)})`},sv);
+  const n=dz===1?6:2;
+  for(let i=0;i<n;i++){const a=i*2*Math.PI/n;el('line',{x1:X(60),y1:Y(38),x2:X(60)+Math.cos(a)*r*0.95,y2:Y(38)+Math.sin(a)*r*0.95,stroke:ROT,'stroke-width':5},g);}
+  lab=[X(60)+10*SC+20,Y(52),dz===1?'Reibahle Ø20H7':(dz>0.8?'Bohrer zum Aufbohren':'Spiralbohrer zum Vorbohren')];
+ }
+ if(s.an==='kante'){
+  const pts=[[0,0],[0,20],[30,60],[90,60],[120,20],[120,0]];
+  pts.forEach(([x,y],i)=>{const on=(k*pts.length)>i;el('circle',{cx:X(x),cy:Y(y),r:on?11:7,fill:on?OR:'none',stroke:OR,'stroke-width':3},sv);});
+  lab=[X(120)+20,Y(5),'Kante 0,5 × 45°'];
+ }
+ if(besch&&lab){el('text',{x:lab[0],y:lab[1],'font-size':22,fill:ROT,'font-weight':'bold'},sv).textContent=lab[2];}
+ // Titel Verfahren
+ if(besch){el('rect',{x:10,y:10,width:980,height:48,rx:10,fill:'#E8F0EA'},sv);
+  el('text',{x:24,y:44,'font-size':26,'font-weight':'bold',fill:'#1E5B34'},sv).textContent=fe.name+': '+s.v;}
+ else{el('text',{x:24,y:44,'font-size':24,fill:'#555'},sv).textContent=fe.name+': Wie heißt das Verfahren?';}
+ el('text',{x:990,y:548,'font-size':16,fill:'#777','text-anchor':'end'},sv).textContent=`Schritt ${gi+1} von ${ST.length}`;
+ document.getElementById('schritttext').innerHTML=(besch?`<b>${s.v}.</b> `:'')+s.t;
+}
+function loop(ts){const dt=last?(ts-last)/1000:0;last=ts;
+ if(laeuft){tau+=dt*tempo/3.2;if(tau>=1.25){if(gi<ST.length-1){gehe(gi+1);}else{tau=1;stopp();}}}
+ zeichne();requestAnimationFrame(loop);}
+document.getElementById('play').onclick=e=>{if(!laeuft&&gi===ST.length-1&&tau>=1)gehe(0);laeuft=!laeuft;e.target.textContent=laeuft?'⏸ Pause':'▶ Start';};
+document.getElementById('vor').onclick=()=>{gehe(gi+1);tau=1;stopp();};
+document.getElementById('zur').onclick=()=>{gehe(gi-1);tau=1;stopp();};
+document.getElementById('reset').onclick=()=>{gehe(0);};
+document.getElementById('tempo').oninput=e=>tempo=+e.target.value;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.getElementById('aa1').classList.contains('on')){e.preventDefault();document.getElementById('play').click();}});
+laeuft=true;document.getElementById('play').textContent='⏸ Pause';
+if(NIVEAU===3)document.getElementById('besch').checked=false;
+requestAnimationFrame(loop);
+
+// ================= Teil a: Reihenfolge =================
+const SCHR=[
+ {k:'saeg',t:'Rohteil auf 125 mm sägen'},
+ {k:'schr',t:'Alle Flächen schruppen (0,5 mm Aufmaß)'},
+ {k:'A',t:'Grundfläche A schlichten'},
+ {k:'ueb',t:'Übrige Flächen schlichten'},
+ {k:'abs',t:'Absätze fräsen'},
+ {k:'nut',t:'Nut 12H8 fräsen'},
+ {k:'d11',t:'2 × Ø11 bohren und Ø18 senken'},
+ {k:'d20',t:'Ø20H7 vorbohren, aufbohren und reiben'},
+ {k:'ent',t:'Entgraten, Kanten brechen 0,5 × 45°'}];
+let ord=[];let pool=[];
+function mischen(){pool=SCHR.map((_,i)=>i);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}ord=[];zeigeListe();document.getElementById('sortfb').innerHTML='';}
+function zeigeListe(markF){
+ const pd=document.getElementById('sortpool');pd.innerHTML='';
+ pool.forEach(i=>{const b=document.createElement('button');b.textContent=SCHR[i].t;b.onclick=()=>{pool=pool.filter(x=>x!==i);ord.push(i);zeigeListe();document.getElementById('sortfb').innerHTML='';};pd.appendChild(b);});
+ if(!pool.length)pd.innerHTML='<p class="leer">Alle Schritte sind eingeplant. Tippe auf „Prüfen“.</p>';
+ document.getElementById('sortleer').style.display=ord.length?'none':'block';
+ const ul=document.getElementById('sortliste');ul.innerHTML='';
+ ord.forEach((i,p)=>{const li=document.createElement('li');if(markF)li.className=markF.has(p)?'falsch':'ok';
+  li.innerHTML=`<span class="griff" title="Ziehen zum Verschieben">☰</span><span class="nr">${(p+1)*10}</span><span class="t">${SCHR[i].t}</span>`;
+  const x=document.createElement('button');x.textContent='✕';x.title='Zurücklegen';x.onclick=()=>{ord.splice(p,1);pool.push(i);zeigeListe();document.getElementById('sortfb').innerHTML='';};
+  li.append(x);ul.appendChild(li);ziehbar(li.querySelector('.griff'),li,p);});}
+function ziehbar(h,li,p){
+ h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);const y0=e.clientY;const items=[...li.parentNode.children];const hoehe=li.offsetHeight+12;let ziel=p;li.classList.add('zieh');
+  const mv=ev=>{const dy=ev.clientY-y0;li.style.transform=`translateY(${dy}px)`;ziel=Math.max(0,Math.min(items.length-1,p+Math.round(dy/hoehe)));
+   items.forEach((it,k)=>{if(it===li)return;let v=0;if(ziel>p&&k>p&&k<=ziel)v=-hoehe;if(ziel<p&&k<p&&k>=ziel)v=hoehe;it.style.transform=v?`translateY(${v}px)`:'';it.style.transition='transform .15s';});};
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);
+   const [el]=ord.splice(p,1);ord.splice(ziel,0,el);zeigeListe();document.getElementById('sortfb').innerHTML='';};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);});}
+const REGELN=[
+ {vor:'saeg',nach:'*',m:'Ohne Rohteil keine Bearbeitung: Sägen kommt zuerst.'},
+ {vor:'schr',nach:['A','ueb','abs','nut','d11','d20'],m:'Erst schruppen, dann schlichten. Beim Schruppen entstehen große Kräfte und Wärme. Das würde fertige Flächen wieder verderben.'},
+ {vor:'A',nach:['ueb','abs','nut','d11','d20'],m:'Die Grundfläche A ist die Bezugsfläche. Parallelität und Rechtwinkligkeit beziehen sich auf A. Beim Spannen liegt das Teil auf A auf. Deshalb wird A zuerst geschlichtet.'},
+ {vor:'ueb',nach:['abs','d11','d20'],m:'Erst die Außenflächen schlichten. Von ihnen aus werden Absätze und Bohrungen gemessen und angerissen.'},
+ {vor:'abs',nach:['d11'],m:'Die Senkung Ø18 liegt auf der Oberseite des Fußes. Diese Fläche entsteht erst beim Fräsen der Absätze.'},
+ {vor:'ueb',nach:['d20'],m:'Die Passbohrung Ø20H7 bezieht sich auf die fertigen Flächen. Sie kommt nach dem Schlichten der Außenflächen.'},
+ ];
+document.getElementById('sortpruef').onclick=()=>{
+ if(pool.length){document.getElementById('sortfb').innerHTML='<p class="fb">Plane zuerst alle Arbeitsschritte ein. Es fehlen noch '+pool.length+'.</p>';return;}
+ const pos={};ord.forEach((i,p)=>pos[SCHR[i].k]=p);const fehler=[];const falsch=new Set();
+ REGELN.forEach(r=>{const nach=r.nach==='*'?SCHR.map(s=>s.k).filter(k=>k!==r.vor):r.nach;
+  nach.forEach(n=>{if(pos[r.vor]>pos[n]){if(!fehler.includes(r.m))fehler.push(r.m);falsch.add(pos[r.vor]);falsch.add(pos[n]);}});});
+ zeigeListe(falsch);
+ const fb=document.getElementById('sortfb');
+ if(!fehler.length){fb.innerHTML='<p class="fb gut"><b>Richtig!</b> Die Reihenfolge ist fachlich begründet. Es gibt mehrere richtige Lösungen, zum Beispiel Nut vor oder nach der Passbohrung. Entgraten darf zwischendurch oder am Ende stehen. Wichtig ist, dass am Ende alle Kanten gebrochen sind. Übertrage Korrekturen in deinen Arbeitsplan.</p>'+(pos.ent<ord.length-1?'<p class="fb"><b>Hinweis:</b> Nach deinem Entgraten folgen noch Arbeitsschritte. Dort entstehen neue Grate. Schreib in deinen Arbeitsplan, dass du diese Kanten danach auch entgratest.</p>':'');}
+ else{const zeig=NIVEAU===3?fehler.slice(0,1).map(()=>'Noch nicht richtig. Prüfe die rot markierten Schritte. Welche Regel ist verletzt?'):fehler.slice(0,NIVEAU===1?3:1);
+  fb.innerHTML=zeig.map(m=>`<p class="fb">${m}</p>`).join('');}
+};
+document.getElementById('sortmisch').onclick=mischen;mischen();
+const K2FE={saeg:'roh',A:'A',ueb:'aus',abs:'abs',nut:'nut',d11:'d11',d20:'d20',ent:'kant'};
+document.getElementById('sortanim').onclick=()=>{if(!ord.length){document.getElementById('sortfb').innerHTML='<p class="fb">Plane zuerst Arbeitsschritte ein. Dann kannst du sie abspielen.</p>';return;}baueST(ord.map(i=>K2FE[SCHR[i].k]).filter(Boolean));baueLeiste();gehe(0);
+ document.querySelector('nav button[data-s="aa1"]').click();laeuft=true;document.getElementById('play').textContent='⏸ Pause';
+ document.getElementById('planhinweis').style.display='block';};
+
+// ================= Teil b: Jonas =================
+const J=[
+ {nr:10,t:'Rohteil sägen auf 125 mm',v:'Sägen',f:false},
+ {nr:20,t:'Bohrung Ø20 bohren',v:'Bohren',f:true,g:'Die Bohrung Ø20H7 wird nur gebohrt. Bohren erreicht IT7 und Rₐ 1,6 µm nicht. Richtig: vorbohren, aufbohren, reiben. Außerdem kommt die Passbohrung zu früh: Sie muss nach dem Fräsen der Bezugsfläche A entstehen, sonst stimmen Maß 38 und Parallelität 0,02 zu A nicht.'},
+ {nr:30,t:'Alle Flächen schruppen',v:'Fräsen',f:false},
+ {nr:40,t:'Grundfläche A schlichten',v:'Stirnfräsen',f:false},
+ {nr:50,t:'Übrige Flächen schlichten',v:'Stirn- und Umfangsfräsen',f:false},
+ {nr:60,t:'Absätze fräsen',v:'Eckfräsen',f:false},
+ {nr:70,t:'2 × Ø11 bohren und Ø18 senken',v:'Bohren, Senken',f:false},
+ {nr:80,t:'Entgraten',v:'Entgraten',f:false}];
+let jm=new Set(),fehltGewaehlt=false;
+function zeigeJ(pruef){const t=document.getElementById('jonas');
+ t.innerHTML='<tr><th>Nr.</th><th>Arbeitsschritt</th><th>Verfahren</th></tr>'+J.map((z,i)=>{let c='wahl';if(jm.has(i))c+=' markiert';if(pruef)c+=z.f?' richtig':(jm.has(i)?' daneben':'');return `<tr class="${c}" data-i="${i}"><td>${z.nr}</td><td>${z.t}</td><td>${z.v}</td></tr>`;}).join('');
+ t.querySelectorAll('tr.wahl').forEach(r=>r.onclick=()=>{const i=+r.dataset.i;jm.has(i)?jm.delete(i):jm.add(i);zeigeJ();});
+ document.getElementById('fehlt').classList.toggle('sel',fehltGewaehlt);}
+document.getElementById('fehlt').onclick=()=>{fehltGewaehlt=!fehltGewaehlt;zeigeJ();};
+document.getElementById('jreset').onclick=()=>{jm.clear();fehltGewaehlt=false;document.getElementById('jfb').innerHTML='';document.getElementById('jgrund').innerHTML='';zeigeJ();};
+document.getElementById('jpruef').onclick=()=>{
+ const zeileOk=jm.has(1)&&jm.size===1; zeigeJ(true);
+ let txt=[];
+ if(zeileOk&&fehltGewaehlt)txt.push('<p class="fb gut"><b>Alle Fehler gefunden!</b> Wähle jetzt bei jedem Fehler die richtige Begründung.</p>');
+ else{ if(!jm.has(1))txt.push('<p class="fb">Eine fehlerhafte Zeile fehlt noch. Schau dir die Passbohrung genau an.</p>');
+  if(jm.size>(jm.has(1)?1:0))txt.push('<p class="fb">Mindestens eine markierte Zeile ist richtig. Vergleiche mit deinem Arbeitsplan.</p>');
+  if(!fehltGewaehlt)txt.push('<p class="fb">Es fehlt ein ganzer Arbeitsschritt. Vergleiche mit der Zeichnung: Welches Formelement kommt nicht vor?</p>');}
+ document.getElementById('jfb').innerHTML=txt.join('');
+ if(zeileOk&&fehltGewaehlt)begruendung();};
+function begruendung(){
+ const F=[
+  {q:'Fehler 1: Zeile 20 „Bohrung Ø20 bohren“. Was ist falsch?',o:['Bohren erreicht IT7 und Rₐ 1,6 µm nicht. Es fehlen Aufbohren und Reiben.','Der Bohrer ist zu klein.','Bohrungen dürfen nur auf der Bohrmaschine entstehen.'],r:0},
+  {q:'Fehler 2: Auch die Stelle von Zeile 20 ist falsch. Warum?',o:['Die Bohrung muss vor dem Schruppen entstehen.','Die Bohrung muss nach dem Schlichten der Bezugsfläche A entstehen, sonst stimmen Maß 38 und Parallelität 0,02 zu A nicht.','Die Bohrung muss nach dem Entgraten entstehen.'],r:1},
+  {q:'Fehler 3: Welcher Schritt fehlt?',o:['Rohteil richten','Nut 12H8 fräsen','Bohrung Ø11 reiben'],r:1}];
+ const box=document.getElementById('jgrund');box.innerHTML='';
+ F.forEach(f=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<b>${f.q}</b>`;
+  f.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{b.classList.add(i===f.r?'ok':'falsch');};d.appendChild(b);});box.appendChild(d);});}
+zeigeJ();
+
+// ================= Teil c: Quiz =================
+const Q=[
+ {q:'Die Bohrung soll Ø20H7 werden. Welche Verfahrensfolge ist richtig?',o:['Bohren','Bohren, Aufbohren, Reiben','Senken, Bohren'],r:1,e:'Bohren allein erreicht IT7 nicht. Die Reibahle braucht eine kleine, gleichmäßige Zugabe.'},
+ {q:'Wofür steht die 7 in H7?',o:['Für den Toleranzgrad IT7','Für 7 µm Rauheit','Für die Lage des Toleranzfelds'],r:0,e:'Der Buchstabe gibt die Lage an, die Zahl den Grundtoleranzgrad.'},
+ {q:'Wie groß ist die Toleranz von Ø20H7? Nutze das Tabellenbuch.',o:['0,013 mm','0,021 mm','0,033 mm'],r:1,e:'Ø20H7: 20,000 bis 20,021 mm. Die Toleranz beträgt 21 µm.'},
+ {q:'Mit welchem Verfahren fräst man eine große ebene Fläche wie die Grundfläche A wirtschaftlich?',o:['Stirnfräsen mit dem Messerkopf','Umfangsfräsen mit dem Schaftfräser Ø12','Nutfräsen'],r:0,e:'Der Messerkopf schneidet mit der Stirn und deckt in einem Durchgang fast die ganze Breite ab.'},
+ {q:'Die Grundfläche A hat Rₐ 3,2 µm. Was bedeutet das?',o:['Die mittlere Rauheit darf höchstens 3,2 µm betragen.','Die Fläche ist 3,2 mm dick.','Die Ebenheit beträgt 3,2 µm.'],r:0,e:'Rₐ ist der arithmetische Mittenrauwert. Die Ebenheit steht im Toleranzrahmen (0,03 mm).'},
+ {q:'Warum wird zuerst geschruppt und dann geschlichtet?',o:['Schruppen spart Werkzeug.','Beim Schruppen wird viel Werkstoff schnell abgenommen. Das Schlichten bringt danach Maß und Oberfläche.','Schlichten geht nur bei warmem Werkstück.'],r:1,e:'Schruppen: großes Spanvolumen. Schlichten: kleine Zugabe, gute Oberfläche, genaues Maß.'},
+ {q:'Zu welcher Hauptgruppe nach DIN 8580 gehört das Fräsen?',o:['Umformen','Trennen','Fügen'],r:1,e:'Fräsen, Bohren, Senken, Reiben und Sägen gehören zum Trennen, Gruppe Spanen mit geometrisch bestimmten Schneiden.'},
+ {q:'Wie ist der Flachstahl 65 × 45 entstanden?',o:['Durch Walzen, also Umformen','Durch Gießen, also Urformen','Durch Fräsen, also Trennen'],r:0,e:'Flachstahl ist ein gewalztes Halbzeug.'},
+ {q:'Die Senkung Ø18 × 11 nimmt den Kopf einer Zylinderschraube M10 auf. Mit welchem Werkzeug entsteht sie?',o:['Kegelsenker 90°','Flachsenker mit Führungszapfen','Reibahle'],r:1,e:'Für Zylinderschrauben braucht man eine zylindrische Senkung mit ebenem Grund (DIN 974-1).'},
+ {q:'Die Nut 12H8 liegt in der Grundfläche A. Wann darf sie frühestens gefräst werden?',o:['Vor dem Sägen','Nach dem Schlichten der Grundfläche A','Erst nach dem Reiben'],r:1,e:'Die Nuttiefe 5 mm wird von der fertigen Fläche A aus gemessen.'}];
+let qp=0;
+function zeigeQuiz(){const box=document.getElementById('quizbox');box.innerHTML='';
+ Q.forEach((f,qi)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<b>Frage ${qi+1}:</b> ${f.q}`;
+  const e=document.createElement('p');e.className='hint';let done=false;
+  f.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+   b.onclick=()=>{if(done)return;if(i===f.r){b.classList.add('ok');done=true;qp++;e.textContent=f.e;document.getElementById('qerg').textContent=`Richtig gelöst: ${qp} von ${Q.length}`;}else{b.classList.add('falsch');if(NIVEAU<3)e.textContent='Noch nicht. '+(NIVEAU===1?f.e.split('.')[0]+'.':'Versuche es noch einmal.');}};
+   d.appendChild(b);});d.appendChild(e);box.appendChild(d);});}
+zeigeQuiz();
+
+// ================= Hilfen =================
+const HILFEN=[
+ ['Arbeitsauftrag 1',['Suche im Tabellenbuch nach „Fräsen“ oder „Fertigungsverfahren“. Dort sind die Verfahren mit Bild dargestellt.','Ebene Flächen entstehen durch Fräsen, runde Löcher durch Bohren. Die Senkung für den Schraubenkopf entsteht durch Senken.','Beispiel: Grundfläche A: Stirnfräsen (Planfräsen).']],
+ ['Arbeitsauftrag 2',['Beginne mit dem Rohteil. Entgraten kannst du zwischendurch oder am Ende einplanen.','Zuerst grob (schruppen), dann fein (schlichten). Die Bezugsfläche A kommt vor allen anderen Feinbearbeitungen.','Mehrere Lösungen sind richtig. Prüfe deinen Plan im Teil „Arbeitsauftrag 2 b“ und spiele ihn als Animation ab.']],
+ ['Zusatzaufgabe 1',['Achte auf die Bohrung Ø20H7 und darauf, ob jedes Formelement der Zeichnung vorkommt.','Ein Fehler steckt in Zeile 20.','Vergleiche Jonas’ Plan mit deinem geprüften Arbeitsplan.']]];
+const anz=NIVEAU===1?3:(NIVEAU===2?2:0);
+const hb=document.getElementById('hilfenbox');
+if(anz===0)hb.innerHTML='<div class="card"><p>Auf Niveau 3 arbeitest du ohne Tipps. Wenn du fertig bist: Hilf als Expertin oder Experte anderen, ohne die Lösung zu verraten. Dann die Zusatzaufgaben.</p></div>';
+else hb.innerHTML=HILFEN.map(([a,t],i)=>`<details class="aa"><summary>${a}</summary>${t.slice(0,anz).map((x,j)=>`<button class="btn alt" onclick="document.getElementById('t${i}_${j}').classList.add('zeigen')">Tipp ${j+1}</button><div class="tipp" id="t${i}_${j}">${x}</div>`).join('')}</details>`).join('');
+
+
+window.baueST=baueST;window.baueLeiste=baueLeiste;window.gehe=gehe;})();
+</script>
+<script>
+(function(){
+const NIVEAU=2;
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function txt(p,x,y,s,o){const e=el('text',Object.assign({x,y,'font-size':20,fill:'#222'},o||{}),p);e.textContent=s;return e;}
+function pfeil(p,x1,y1,x2,y2,c,w){const a=Math.atan2(y2-y1,x2-x1),L=16;
+ el('line',{x1,y1,x2:x2-Math.cos(a)*L*0.8,y2:y2-Math.sin(a)*L*0.8,stroke:c,'stroke-width':w||5},p);
+ el('path',{d:`M${x2},${y2} L${x2-L*Math.cos(a-0.45)},${y2-L*Math.sin(a-0.45)} L${x2-L*Math.cos(a+0.45)},${y2-L*Math.sin(a+0.45)} Z`,fill:c},p);}
+
+// ================= Animation Gleich-/Gegenlauf =================
+const sv=document.getElementById('fsv');
+const C={x:430,y:190},R=95,Z=6,YF=C.y+R,TIEF=30,YU=YF-TIEF,YT=345;
+const A0=Math.atan2(YU-C.y,Math.sqrt(R*R-(YU-C.y)**2)); // Eintrittswinkel oben (rad)
+const A1=Math.PI/2;
+const XE=C.x+Math.sqrt(R*R-(YU-C.y)**2);
+let dir=-1, spiel=true, fokus=0, laeuft=true, tempo=0.75;
+let phi=0, sp=0, lead=0, X0=C.x-30, ruck=0, last=0;
+const OMEGA=2*Math.PI*0.15, V=40, S=26; let ziel=0, fxNow=0, anl=0;
+const ROT='#c62828',OR='#ff8c00',BL='#1565c0',G='#1E5B34';
+function wink(a){a%=2*Math.PI;if(a<0)a+=2*Math.PI;return a;}
+function eingriff(){const z=[];for(let k=0;k<Z;k++){const a=wink(phi+k*2*Math.PI/Z);if(a>=A0&&a<=A1)z.push({k,a,h:(A1-a)/(A1-A0)});}return z;}
+function schritt(dt){
+ phi+=dir*OMEGA*dt;
+ sp+=V*dt;
+ const z=eingriff();
+ const fx=z.reduce((s,t)=>s+dir*(-Math.sin(t.a))*t.h,0); // <0: Kraft nach links = in Vorschubrichtung
+ const s=spiel?S:0;
+ fxNow=fx;
+ anl=lead===0?anl+dt:0;
+ if(fx<-0.12&&s>0){if(ziel<s-0.5&&lead===0&&anl>1.4){ruck=1.0;ziel=s;}}
+ if(ziel>0&&lead<ziel){lead=Math.min(ziel,lead+V*5*dt);}
+ else if(ruck<=0){ziel=0;lead=Math.max(0,lead-V*0.6*dt);}
+ ruck=Math.max(0,ruck-dt);
+ if(X0-sp-lead<C.x-1300){sp=0;lead=0;}
+}
+function zeichne(){
+ const besch=document.getElementById('fbesch').checked;
+ const f=n=>fokus===0||fokus===n;
+ sv.innerHTML='';
+ const xw=X0-sp-lead; // linke Kante Werkstück
+ const shake=ruck>0?Math.sin(ruck*80)*6:0;
+ // Tisch
+ el('rect',{x:xw-60,y:YT,width:1500,height:34,fill:'#8d99a6',stroke:'#444','stroke-width':2},sv);
+ for(let i=0;i<30;i++)el('rect',{x:xw-40+i*50,y:YT+8,width:24,height:18,fill:'#6f7b88'},sv);
+ // Werkstück
+ const w=1300;
+ const d=`M${xw},${YT} L${xw},${YF} L${C.x},${YF} A${R},${R} 0 0 0 ${XE},${YU} L${xw+w},${YU} L${xw+w},${YT} Z`;
+ el('path',{d,fill:'#cfd8e3',stroke:'#333','stroke-width':2.5},sv);
+ if(besch)txt(sv,860,YT-14,'Werkstück',{fill:'#444'});
+ // Spindel und Mutter
+ const ys=470;
+ el('rect',{x:20,y:ys-14,width:960,height:28,fill:'#b0b8c0',stroke:'#444','stroke-width':2},sv);
+ const off=(sp*1.2)%24;
+ for(let x=20-24+off;x<980;x+=24){if(x>20)el('line',{x1:x,y1:ys-14,x2:x+12,y2:ys+14,stroke:'#666','stroke-width':3},sv);}
+ const mx=xw+240;
+ el('rect',{x:mx,y:YT+34,width:70,height:ys-YT-34-14,fill:'#8d99a6',stroke:'#444','stroke-width':2},sv);
+ el('rect',{x:mx-10,y:ys-24,width:90,height:48,fill:'#e0b44c',stroke:'#444','stroke-width':2,rx:4},sv);
+ if(besch){txt(sv,mx+90,ys-30,'Mutter (am Tisch)',{'font-size':17,fill:'#444'});txt(sv,24,ys+42,'Gewindespindel (dreht, treibt den Tisch an)',{'font-size':17,fill:'#444'});}
+ // Fräser
+ const g=el('g',{transform:`translate(${shake},0)`},sv);
+ el('circle',{cx:C.x,cy:C.y,r:R-14,fill:'#9aa5b1',stroke:'#333','stroke-width':2.5},g);
+ el('circle',{cx:C.x,cy:C.y,r:26,fill:'#fff',stroke:'#333','stroke-width':2.5},g);
+ const z=eingriff();
+ for(let k=0;k<Z;k++){const a=phi+k*2*Math.PI/Z, inE=z.some(t=>t.k===k);
+  const p=(r,da)=>[C.x+Math.cos(a+da)*r,C.y+Math.sin(a+da)*r];
+  const lo=dir<0?p(R,-0.13):p(R-5,-0.13), hi=dir<0?p(R-5,0.13):p(R,0.13); // Schneide vorn in Drehrichtung
+  const pts=[p(R-16,-0.24),lo,hi,p(R-16,0.24)];
+  el('path',{d:'M'+pts.map(q=>q.join(',')).join(' L')+'Z',fill:inE&&f(2)?OR:'#555',stroke:'#222','stroke-width':1.5},g);
+ }
+ if(besch)txt(sv,C.x-R-150,C.y+6,'Walzenfräser',{'font-weight':'bold'});
+ // 1 Bewegung
+ if(f(1)){
+  const r=R+26,a1=-2.4,a2=-0.9,cw=dir>0;
+  const sa=cw?a1:a2, ea=cw?a2:a1;
+  const P=a=>[C.x+Math.cos(a)*r,C.y+Math.sin(a)*r];
+  el('path',{d:`M${P(sa).join(',')} A${r},${r} 0 0 ${cw?1:0} ${P(ea).join(',')}`,fill:'none',stroke:BL,'stroke-width':5},sv);
+  const e=P(ea),e2=P(ea+(cw?-0.15:0.15));pfeil(sv,e2[0],e2[1],e[0],e[1],BL,5);
+  if(besch)txt(sv,C.x+R+24,C.y-R+4,'Drehrichtung',{fill:BL,'font-weight':'bold'});
+  pfeil(sv,960,YU-60,840,YU-60,G,7);
+  if(besch)txt(sv,800,YU-80,'Vorschub (Tisch)',{fill:G,'font-weight':'bold'});
+  // Schneidenbewegung im Eingriff
+  const yb=YF-8, xb=C.x+30;
+  if(dir>0)pfeil(sv,xb+40,yb-30,xb-30,yb-30,BL,4);else pfeil(sv,xb-30,yb-30,xb+40,yb-30,BL,4);
+ }
+ // 2 Spandicke
+ if(f(2)){
+  const h=z.length?z[0].h:0;
+  el('rect',{x:30,y:30,width:190,height:120,rx:10,fill:'#fff8ef',stroke:OR,'stroke-width':2},sv);
+  txt(sv,42,56,'Spandicke am Zahn',{'font-size':17,'font-weight':'bold',fill:'#8a4b00'});
+  el('rect',{x:60,y:70,width:30,height:70,fill:'#eee',stroke:'#999'},sv);
+  el('rect',{x:60,y:140-70*h,width:30,height:70*h,fill:OR},sv);
+  txt(sv,100,100,dir>0?'Eintritt: dick':'Eintritt: null',{'font-size':17,fill:'#8a4b00'});
+  txt(sv,100,124,dir>0?'Austritt: null':'Austritt: dick',{'font-size':17,fill:'#8a4b00'});
+  // Eintrittsstelle markieren
+  const ex=dir>0?XE:C.x, ey=dir>0?YU:YF;
+  el('circle',{cx:ex,cy:ey,r:9,fill:'none',stroke:OR,'stroke-width':4},sv);
+  if(besch)txt(sv,ex+14,ey+(dir>0?-12:30),'Schneide tritt ein',{'font-size':17,fill:'#8a4b00'});
+ }
+ // 3 Kraft
+ if(f(3)&&z.length){
+  const t=z[0];const cx=C.x+Math.cos(t.a)*R, cy=C.y+Math.sin(t.a)*R;
+  const fx=dir*(-Math.sin(t.a)), fy=dir*Math.cos(t.a), L=60+60*t.h;
+  pfeil(sv,cx,cy,cx+fx*L,cy+fy*L,ROT,6);
+  if(besch)txt(sv,cx+fx*L+(fx<0?-150:10),cy+fy*L+(fy<0?-6:22),'Schnittkraft',{fill:ROT,'font-weight':'bold'});
+  // Wirkung auf Werkstück
+  if(dir>0){pfeil(sv,640,YT-60,560,YT-60,ROT,4);if(besch)txt(sv,600,YT-72,'zieht in Vorschubrichtung',{'font-size':17,fill:ROT,'text-anchor':'middle'});}
+  else{pfeil(sv,560,YT-60,640,YT-60,ROT,4);pfeil(sv,700,YT-40,700,YT-90,ROT,4);if(besch){txt(sv,600,YT-72,'gegen den Vorschub',{'font-size':17,fill:ROT,'text-anchor':'middle'});txt(sv,712,YT-74,'hebt an',{'font-size':17,fill:ROT});}}
+ }
+ // 4 Spindelspiel (Lupe)
+ if(f(4)){
+  const bx=560,by=486;
+  el('rect',{x:bx,y:by,width:430,height:110,rx:10,fill:'#fff',stroke:'#444','stroke-width':2},sv);
+  txt(sv,bx+10,by+20,'Lupe: Gewindespindel und Mutter',{'font-size':16,'font-weight':'bold'});
+  const vor=spiel&&lead>S*0.5;
+  txt(sv,bx+10,by+40,!spiel?'Kein Spiel: Mutter sitzt fest.':(vor?'Mutter an der anderen Flanke: Tisch ist vorgesprungen!':'Spindel schiebt die Mutter (treibende Flanke liegt an)'),{'font-size':15,fill:vor?ROT:(spiel?'#333':G),'font-weight':vor?'bold':'normal'});
+  const yz=by+104, z1=bx+90, z2=bx+250, hz=52; // Spindelzähne
+  [z1,z2].forEach(x=>el('path',{d:`M${x},${yz} L${x+50},${yz-hz} L${x+100},${yz} Z`,fill:'#b0b8c0',stroke:'#444','stroke-width':2},sv));
+  // Mutterzahn: rechts = an der treibenden Flanke (z2 links), links = vorgesprungen (an z1 rechts)
+  const breite=spiel?44:0, k=spiel?Math.min(lead/S,1):0;
+  const tipR=z2+50-30, tip=tipR-k*breite;
+  el('path',{d:`M${tip-30},${yz-hz} L${tip},${yz} L${tip+30},${yz-hz} Z`,fill:'#e0b44c',stroke:'#444','stroke-width':2},sv);
+  if(spiel){
+   // Spalt markieren
+   const gx1=vor?tip+15:z1+75, gx2=vor?z2+25:tip-15, gy=yz-hz/2;
+   el('line',{x1:gx1,y1:gy,x2:gx2,y2:gy,stroke:ROT,'stroke-width':3},sv);
+   txt(sv,(gx1+gx2)/2,gy-8,'Spiel',{'font-size':14,fill:ROT,'text-anchor':'middle','font-weight':'bold'});
+   if(dir>0&&fxNow<-0.12)pfeil(sv,tip+40,yz-hz-6,tip-20,yz-hz-6,ROT,4);
+  }
+  txt(sv,bx+420,by+20,'Spiel stark vergrößert',{'font-size':12,fill:'#777','text-anchor':'end'});
+ }
+ if(ruck>0){el('rect',{x:300,y:300-30,width:0,height:0},sv);
+  el('rect',{x:190,y:YT+44,width:540,height:40,rx:8,fill:ROT,opacity:.9},sv);
+  txt(sv,460,YT+71,'Ruck! Der Tisch springt um das Spiel nach vorn.',{'font-size':19,fill:'#fff','text-anchor':'middle','font-weight':'bold'});}
+ // Titel
+ el('rect',{x:240,y:6,width:520,height:40,rx:10,fill:'#E8F0EA'},sv);
+ txt(sv,500,34,besch||NIVEAU<3?(dir>0?'Gleichlauffräsen':'Gegenlauffräsen')+' · '+(spiel?'UF 3 mit Spindelspiel':'CNC spielfrei'):'Welche Fräsrichtung ist das?',{'font-size':22,'font-weight':'bold',fill:G,'text-anchor':'middle'});
+ erklaere();
+}
+const TX={
+ 1:{1:'<b>Gleichlauf:</b> Unten am Fräser bewegt sich die Schneide in die gleiche Richtung wie der Tisch.',
+   '-1':'<b>Gegenlauf:</b> Unten am Fräser bewegt sich die Schneide gegen die Bewegung des Tisches.'},
+ 2:{1:'<b>Spandicke:</b> Die Schneide tritt oben ein. Der Span beginnt dick und endet bei null. Die Schneide schneidet sofort. Das gibt eine gute Oberfläche und wenig Verschleiß.',
+   '-1':'<b>Spandicke:</b> Die Schneide tritt unten auf der fertigen Fläche ein. Der Span beginnt bei null. Die Schneide rutscht erst und reibt. Das erhöht den Verschleiß.'},
+ 3:{1:'<b>Kraft:</b> Die Schnittkraft zieht das Werkstück in Vorschubrichtung und drückt es auf den Tisch.',
+   '-1':'<b>Kraft:</b> Die Schnittkraft wirkt gegen den Vorschub und hebt das Werkstück an. Es muss deshalb fest gespannt sein.'},
+ 4:{'1s':'<b>Spindelspiel:</b> Zwischen Spindel und Mutter ist Spiel. Im Gleichlauf zieht die Kraft den Tisch über dieses Spiel nach vorn. Achte auf die Lupe unten rechts.',
+   '-1s':'<b>Spindelspiel:</b> Die Kraft drückt den Tisch gegen den Vorschub. Die Mutter bleibt an der treibenden Flanke. Das Spiel bleibt geschlossen, der Tisch läuft ruhig.',
+   '1c':'<b>Spielfreie Spindel:</b> Die Kraft zieht in Vorschubrichtung, aber es gibt kein Spiel. Der Tisch kann nicht springen. Gleichlauf ist hier möglich.',
+   '-1c':'<b>Spielfreie Spindel:</b> Kein Spiel vorhanden. Der Tisch läuft ruhig.'}};
+let altT='';
+const KETTE=['Die Schneide tritt oben dick ein. Die Schnittkraft zieht das Werkstück und den Tisch nach links, also in Vorschubrichtung.',
+ 'Die Kraft zieht stärker, als die Spindel den Tisch schiebt. Die Mutter hebt von der treibenden Flanke ab.',
+ 'Nichts hält den Tisch mehr fest. Er springt um das Spiel nach vorn.',
+ 'Der Fräser bekommt plötzlich einen viel zu dicken Span. Er hakt ein, der Tisch ruckt. Schneiden oder Fräser können brechen.',
+ 'Die Spindel holt das Spiel langsam wieder auf. Dann beginnt alles von vorn. So entsteht das Rattern.'];
+function phase(){if(ruck>0.6||(ziel>0&&lead<ziel))return 2;if(ruck>0)return 3;if(lead>0.5)return 4;return anl<0.7?0:1;}
+function erklaere(){const besch=document.getElementById('fbesch').checked;let h;
+ const k4=TX[4][dir+(spiel?'s':'c')];
+ h='<p>'+[TX[1][dir],TX[2][dir],TX[3][dir]].join(' ')+'</p><p>'+k4+'</p>';
+ if(dir>0&&spiel){const ph=phase();h+='<p><b>Warum ruckelt es? Schritt für Schritt:</b></p><ol class="kette">'+KETTE.map((t,i)=>`<li${i===ph?' class="jetzt"':''}>${t}</li>`).join('')+'</ol>';}
+ if(!besch&&NIVEAU===3)h='Beobachte Drehrichtung, Spandicke, Kraft und Tisch. Wie heißt die Fräsrichtung? Schalte die Beschriftung ein, um dich zu prüfen.';
+ if(h!==altT){document.getElementById('atext').innerHTML=h;altT=h;}}
+function setR(d){dir=d;document.getElementById('rGl').classList.toggle('sel',d>0);document.getElementById('rGeg').classList.toggle('sel',d<0);lead=0;}
+function setM(s){spiel=s;document.getElementById('mUF').classList.toggle('sel',s);document.getElementById('mCNC').classList.toggle('sel',!s);lead=0;}
+document.getElementById('rGl').onclick=()=>setR(1);document.getElementById('rGeg').onclick=()=>setR(-1);
+document.getElementById('mUF').onclick=()=>setM(true);document.getElementById('mCNC').onclick=()=>setM(false);
+setR(-1);setM(true);
+document.getElementById('fplay').onclick=e=>{laeuft=!laeuft;e.target.textContent=laeuft?'⏸ Pause':'▶ Start';};
+document.getElementById('ftempo').oninput=e=>tempo=+e.target.value;
+if(NIVEAU===3)document.getElementById('fbesch').checked=false;
+function loop(ts){const dt=last?Math.min((ts-last)/1000,0.05):0;last=ts;if(laeuft)schritt(dt*tempo);zeichne();requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+// ================= MC-Bausteine =================
+function mc(box,fragen,ergEl,mitErkl){let pkt=0,fertig=0;box.innerHTML='';
+ fragen.forEach((q,i)=>{const d=document.createElement('div');d.className='card';d.style.boxShadow='none';d.style.border='1px solid #ddd';
+  d.innerHTML=`<p><b>${i+1}.</b> ${q.f}</p>`;const ops=q.o.map((o,j)=>({o,j})).sort(()=>Math.random()-.5);
+  ops.forEach(({o,j})=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{
+   if(d.dataset.done)return;d.dataset.done=1;fertig++;
+   if(j===0){b.classList.add('ok');pkt++;}else{b.classList.add('falsch');[...d.querySelectorAll('.opt')].find(x=>x.textContent===q.o[0]).classList.add('ok');}
+   if(q.e){const p=document.createElement('p');p.className='fb gut';p.style.color='#333';p.textContent=q.e;d.appendChild(p);}
+   ergEl.textContent=`${pkt} von ${fertig} richtig`+(fertig===fragen.length?(pkt===fragen.length?' · Sehr gut!':' · Schau dir die falschen Antworten noch einmal an.'):'');};d.appendChild(b);});
+  box.appendChild(d);});}
+mc(document.getElementById('pruefbox'),[
+ {f:'Stelle „UF 3“ und „Gleichlauf“ ein. Was passiert?',o:['Der Tisch springt um das Spiel nach vorn, der Fräser hakt ein.','Das Werkstück wird vom Tisch angehoben.','Nichts, der Tisch läuft ruhig.'],e:'Die Schnittkraft zieht in Vorschubrichtung. Das Spiel lässt den Tisch vorspringen.'},
+ {f:'Stelle „UF 3“ und „Gegenlauf“ ein. Warum springt der Tisch nicht?',o:['Die Kraft wirkt gegen den Vorschub und drückt die Mutter an die treibende Flanke.','Der Span ist im Gegenlauf dünner.','Der Fräser dreht im Gegenlauf langsamer.']},
+ {f:'Welchen Nachteil hat der Gegenlauf?',o:['Die Schneide reibt beim Eintritt, der Verschleiß ist höher und das Werkstück wird angehoben.','Der Tisch springt bei Spiel.','Der Span beginnt mit der größten Dicke.']},
+ {f:'Stelle „CNC-Maschine“ und „Gleichlauf“ ein. Warum ist Gleichlauf dort möglich?',o:['Die Spindel ist spielfrei, der Tisch kann nicht vorspringen.','Die Schnittkraft ist an CNC-Maschinen kleiner.','Der Fräser dreht andersherum.']},
+ {f:'Welche Fräsrichtung legst du für den Lagerbock auf der UF 3 fest?',o:['Gegenlauf','Gleichlauf','Beide sind gleich gut.'],e:'Die UF 3 hat Spiel in der Tischspindel. Deshalb wird im Gegenlauf gefräst.'}
+],document.getElementById('perg'));
+
+// ================= Spannmittel zuordnen =================
+const SP=['Maschinenschraubstock mit Parallelunterlagen','Aufsteckfräserdorn','Spannzangenfutter','Bohrfutter','Reduzierhülse (Morsekegel)','Spannpratzen auf dem Tisch','Dreibackenfutter'];
+const ZU=[
+ {t:'Rohteil Lagerbock beim Fräsen der Flächen',r:0,w:'Das kleine Werkstück wird im Schraubstock gespannt. Parallelunterlagen heben es an, damit es eben liegt und der Fräser die Backen nicht trifft.'},
+ {t:'Messerkopf Ø63 (Planfräsen)',r:1,w:'Der Messerkopf hat eine Bohrung und wird auf einen Aufsteckfräserdorn gesteckt.'},
+ {t:'Schaftfräser mit Zylinderschaft (Absätze, Nut)',r:2,w:'Zylinderschäfte werden in einer Spannzange gespannt. Sie spannt rundum und rundlaufgenau.'},
+ {t:'Spiralbohrer Ø11 mit Zylinderschaft',r:3,w:'Bohrer mit Zylinderschaft werden im Bohrfutter gespannt.'},
+ {t:'Maschinenreibahle Ø20H7 mit Morsekegelschaft',r:4,w:'Ein Morsekegelschaft sitzt mit einer Reduzierhülse in der Spindel. Der Kegel zentriert und überträgt das Drehmoment.'}];
+const zb=document.getElementById('zuord');
+function zaufbau(){zb.innerHTML='';document.getElementById('zfb').innerHTML='';
+ ZU.forEach((z,i)=>{const d=document.createElement('div');d.className='zrow';d.innerHTML=`<span>${z.t}</span>`;
+  const s=document.createElement('select');s.id='z'+i;s.innerHTML='<option value="-1">bitte wählen</option>'+SP.map((x,j)=>`<option value="${j}">${x}</option>`).join('');d.appendChild(s);zb.appendChild(d);});}
+zaufbau();
+document.getElementById('zreset').onclick=zaufbau;
+document.getElementById('zpruef').onclick=()=>{let ok=0;const fb=[];
+ ZU.forEach((z,i)=>{const v=+document.getElementById('z'+i).value,row=zb.children[i];const r=v===z.r;row.className='zrow '+(r?'ok':'falsch');if(r)ok++;
+  else if(NIVEAU<3)fb.push(`<p class="fb">${z.t}: ${NIVEAU===1?z.w:'Achte auf die Art des Schafts oder der Aufnahme.'}</p>`);});
+ document.getElementById('zfb').innerHTML=`<p class="erg">${ok} von ${ZU.length} richtig</p>`+(ok===ZU.length?'<p class="fb gut">Alles richtig. Übertrage die Spannmittel in deinen Arbeitsplan.</p>'+ZU.map(z=>`<p class="fb gut" style="color:#333">${z.w}</p>`).join(''):fb.join(''));};
+
+// ================= Training =================
+mc(document.getElementById('fquizbox'),[
+ {f:'Beim Umfangsfräsen erzeugen die Schneiden … die Fläche.',o:['am Umfang des Fräsers','an der Stirnseite des Fräsers','an Umfang und Stirn gleichzeitig']},
+ {f:'Ein Messerkopf fräst eine große ebene Fläche. Wie heißt das Verfahren?',o:['Stirnfräsen (Planfräsen)','Umfangsfräsen','Profilfräsen']},
+ {f:'Ein Absatz mit Wand und Boden entsteht in einem Schnitt. Wie heißt das Verfahren?',o:['Stirn-Umfangsfräsen','Stirnfräsen','Umfangsfräsen']},
+ {f:'Wie liegt die Fräserachse beim Umfangsfräsen zur bearbeiteten Fläche?',o:['parallel','senkrecht','unter 45°']},
+ {f:'Wie dick ist der Span beim Gleichlauf, wenn die Schneide eintritt?',o:['am dicksten','null','überall gleich']},
+ {f:'Wie wirkt die Schnittkraft beim Gegenlauf auf das Werkstück?',o:['gegen den Vorschub und nach oben (hebt an)','in Vorschubrichtung und nach unten','nur senkrecht nach unten']},
+ {f:'Warum fräst man an Maschinen mit Spindelspiel im Gegenlauf?',o:['Die Kraft hält die Mutter an der treibenden Flanke. Der Tisch springt nicht.','Im Gegenlauf ist die Oberfläche besser.','Im Gegenlauf ist der Verschleiß kleiner.']},
+ {f:'Welcher Vorteil gehört zum Gleichlauf?',o:['bessere Oberfläche und längere Standzeit','kein Einfluss von Spindelspiel','Werkstück wird angehoben']},
+ {f:'Das Rohteil hat eine harte Walzhaut (Zunder). Welche Fräsrichtung schont beim Schruppen die Schneiden?',o:['Gegenlauf, weil die Schneide unter der harten Schicht eintritt','Gleichlauf, weil die Schneide oben eintritt','Die Fräsrichtung spielt keine Rolle.']},
+ {f:'Worauf wird ein Messerkopf gespannt?',o:['Aufsteckfräserdorn','Spannzangenfutter','Bohrfutter']},
+ {f:'Womit spannt man einen Schaftfräser mit Zylinderschaft rundlaufgenau?',o:['Spannzangenfutter','Reduzierhülse','Spannpratzen']},
+ {f:'Wozu dienen Parallelunterlagen im Maschinenschraubstock?',o:['Das Werkstück liegt eben und hoch genug. Der Fräser trifft die Backen nicht.','Sie verhindern das Spindelspiel.','Sie ersetzen die Spannbacken.']}
+],document.getElementById('fqerg'));
+
+// ================= Hilfen =================
+const HILFEN=[
+ ['Arbeitsauftrag 3',['Sieh dir an, welche Schneiden die Fläche erzeugen: am Umfang, an der Stirn oder beide.','Im Tabellenbuch stehen die Fräsverfahren beim Fräsen. Achte auf die Lage der Fräserachse zur Fläche.','Messerkopf auf der Fläche: Stirnfräsen. Walzenfräser: Umfangsfräsen.']],
+ ['Arbeitsauftrag 4',['Gib dem Kollegen zuerst recht, wo er recht hat.','Stelle in der Animation UF 3 und Gleichlauf ein. Lies die Schritte unter „Warum ruckelt es?“ und schau in die Lupe.','Satzanfang: „Du hast recht, die Oberfläche wird im Gleichlauf besser. An der UF 3 …“']],
+ ['Arbeitsauftrag 5 (Spannmittel)',['Unterscheide: Was hält das Werkstück, was hält das Werkzeug?','Achte beim Werkzeug auf den Schaft: Zylinderschaft, Morsekegel oder eine Bohrung.','Werkstück: Schraubstock mit Parallelunterlagen. Messerkopf: Aufsteckfräserdorn.']],
+ ['Arbeitsauftrag 5 (Arbeitsplan ergänzen)',['Die Zeilen stehen schon in deinem Arbeitsplan aus Arbeitsauftrag 2.','Die Fräsrichtung ist für alle Fräsarbeiten auf der UF 3 gleich. Beim Bohren gibt es keine Fräsrichtung.','Zeile 30: Stirnfräsen, Gegenlauf, Schraubstock mit Parallelunterlagen, Messerkopf auf Aufsteckfräserdorn.']],
+ ['Arbeitsauftrag 6',['Beantworte die Fragen unter der Animation der Reihe nach.','Stelle zuerst „UF 3“ und „Gleichlauf“ ein, dann „CNC-Maschine“.','Für die UF 3 gilt Gegenlauf. Gleichlauf geht nur an spielfreien Maschinen.']]];
+const anz=NIVEAU===1?3:(NIVEAU===2?2:0);
+const hb=document.getElementById('fhilfenbox');
+if(anz===0)hb.innerHTML='<div class="card"><p>Auf Niveau 3 arbeitest du ohne Tipps. Wenn du fertig bist: Hilf als Expertin oder Experte anderen, ohne die Lösung zu verraten. Dann das Training in Arbeitsauftrag 5 Teil b und die Zusatzaufgaben.</p></div>';
+else hb.innerHTML=HILFEN.map(([a,t],i)=>`<details class="aa"><summary>${a}</summary>${t.slice(0,anz).map((x,j)=>`<button class="btn alt" onclick="document.getElementById('u${i}_${j}').classList.add('zeigen')">Tipp ${j+1}</button><div class="tipp" id="u${i}_${j}">${x}</div>`).join('')}</details>`).join('');
+
+// ================= Zusatz: Kugelgewindetrieb =================
+(function(){const z=document.getElementById('zsv');
+ el('rect',{x:40,y:130,width:920,height:40,fill:'#b0b8c0',stroke:'#444','stroke-width':2},z);
+ for(let x=60;x<950;x+=40)el('path',{d:`M${x},130 Q${x+20},150 ${x},170`,fill:'none',stroke:'#666','stroke-width':3},z);
+ [[340,'#e0b44c'],[520,'#d9a23a']].forEach(([x,c])=>{el('rect',{x,y:90,width:170,height:120,rx:8,fill:c,opacity:.85,stroke:'#444','stroke-width':2},z);
+  for(let i=0;i<5;i++){el('circle',{cx:x+25+i*30,cy:130,r:9,fill:'#ddd',stroke:'#333'},z);el('circle',{cx:x+25+i*30,cy:170,r:9,fill:'#ddd',stroke:'#333'},z);}});
+ pfeil(z,505,60,540,60,'#c62828',4);pfeil(z,525,60,490,60,'#c62828',4);
+ txt(z,440,48,'Mutterhälften gegeneinander verspannt',{'font-size':18,fill:'#c62828'});
+ txt(z,60,250,'Spindel',{'font-size':18});txt(z,345,250,'Kugeln laufen zwischen Spindel und Mutter: kein Spiel',{'font-size':18});})();
+
+})();
+</script>
+</body>
+</html>
