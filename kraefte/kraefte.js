@@ -16,32 +16,28 @@ const WORT=`<dl class="wort">
 </dl>`;
 const HILFEN={
 k2:[
- {name:"Übungsblatt 2, Arbeitsauftrag 2",tipps:[
-  "Stell dir vor, Lena und Tim ziehen in dieselbe Richtung. Und dann genau gegeneinander.",
-  "0° und 180°: Beträge addieren bzw. abziehen. 90°: Satz des Pythagoras. 60°: Kräfteparallelogramm zeichnen, die Pfeile sind 6 und 8 Kästchen lang.",
-  "90°: F<sub>ges</sub> = √((30 N)² + (40 N)²). 60°: Zeichne F<sub>1</sub> waagrecht und F<sub>2</sub> vom selben Anfangspunkt unter 60°. Ergänze die Parallelen und miss die Diagonale in Kästchen. Ein Kästchen sind 5 N."]},
- {name:"Übungsblatt 2, Arbeitsauftrag 3",tipps:[
-  "Beide Pfeile beginnen im selben Punkt. Der Winkel liegt zwischen den beiden Pfeilen.",
+ {name:"Übungsblatt 2, Arbeitsauftrag 1",tipps:[
+  "Beide Pfeile beginnen im selben Punkt. Du musst nur noch ergänzen.",
   "Zeichne durch die Spitze jedes Pfeils eine Parallele zum anderen Pfeil. Die Diagonale vom Anfangspunkt zum Schnittpunkt ist F<sub>ges</sub>.",
-  "a) F<sub>1</sub> = 6 Kästchen waagrecht, F<sub>2</sub> = 8 Kästchen unter 60°. Miss die Diagonale in Kästchen und teile durch 2. Den Winkel gegen F<sub>1</sub> misst du mit dem Geodreieck."]},
- {name:"Übungsblatt 2, Arbeitsauftrag 4",tipps:[
-  "Die beiden Kräfte stehen senkrecht aufeinander. Welcher Satz hilft im rechtwinkligen Dreieck?",
-  "Betrag mit dem Satz des Pythagoras. Richtung mit tan α = Gegenkathete / Ankathete.",
-  "F<sub>ges</sub> = √((120 N)² + (50 N)²) und tan α = 50 N / 120 N."]},
+  "Miss die Diagonale in Kästchen und teile durch 2, denn 1 Kästchen sind 0,5 N. Den Winkel gegen F<sub>1</sub> misst du mit dem Geodreieck."]},
+ {name:"Übungsblatt 2, Arbeitsauftrag 2",tipps:[
+  "Stell dir vor, Lena und Tim ziehen fast in dieselbe Richtung. Und dann fast gegeneinander.",
+  "Wähle einen Maßstab, der gut aufs Blatt passt, zum Beispiel 1 cm ≙ 10 N. Dann ist Lenas Pfeil 3 cm lang und Tims Pfeil 4 cm.",
+  "Zeichne für jeden Winkel ein eigenes Parallelogramm. Miss die Diagonale in cm und rechne mit deinem Maßstab in N um."]},
+ {name:"Übungsblatt 2, Arbeitsauftrag 3",tipps:[
+  "Die beiden Kräfte stehen senkrecht aufeinander. Zeichne die Kraft der Mutter waagrecht und den Wind senkrecht dazu.",
+  "Ein guter Maßstab ist 1 cm ≙ 20 N. Ergänze das Parallelogramm, hier ist es ein Rechteck.",
+  "Miss die Diagonale und den Winkel. Zur Kontrolle: F<sub>ges</sub> = √((120 N)² + (50 N)²)."]},
  {name:"Übungsblatt 2, Zusatzaufgabe 1",tipps:[
   "Kräfte in genau entgegengesetzter Richtung kann man einfach abziehen.",
   "Osten und Westen ergeben zusammen 1,0 N nach Osten. Jetzt bleiben zwei Kräfte im rechten Winkel.",
   "F<sub>ges</sub> = √((1,0 N)² + (3,0 N)²), tan α = 3,0 N / 1,0 N."]}],
 k3:[
  {name:"Übungsblatt 3, Arbeitsauftrag 1",tipps:[
-  "Den Winkel β misst du zwischen der Schnur und der Waagrechten, nicht gegen die Senkrechte.",
-  "Jede Schnurhälfte trägt senkrecht die halbe Last. Deshalb gilt F<sub>S</sub> = F<sub>G</sub> / (2 · sin β) mit F<sub>G</sub> = 1,96 N.",
-  "Beispiel β = 30°: F<sub>S</sub> = 1,96 N / (2 · 0,5) = 1,96 N. Im Diagramm: β nach rechts, F<sub>S</sub> nach oben, dann die Punkte mit einer glatten Kurve verbinden."]},
- {name:"Übungsblatt 3, Arbeitsauftrag 2",tipps:[
   "Zeichne die Skizze: Bis zur Straßenmitte sind es 6,0 m, das Seil hängt dort 0,20 m durch.",
   "tan β = Durchhang / halbe Breite. Danach F<sub>S</sub> = F<sub>G</sub> / (2 · sin β).",
   "tan β = 0,20 m / 6,0 m, also β = 1,91°. F<sub>G</sub> = 6,0 kg · 9,81 m/s²."]},
- {name:"Übungsblatt 3, Arbeitsauftrag 3",tipps:[
+ {name:"Übungsblatt 3, Arbeitsauftrag 2",tipps:[
   "Die Last hängt still. Die beiden Seilkräfte ergeben zusammen genau die Gegenkraft zu F<sub>G</sub>.",
   "a) Beide Seile gleich geneigt: F<sub>S</sub> = F<sub>G</sub> / (2 · sin β). b) Die Seile stehen senkrecht aufeinander wie bei Ikarus: F<sub>1</sub> = F<sub>G</sub> · sin 60°, F<sub>2</sub> = F<sub>G</sub> · sin 30°.",
   "a) F<sub>G</sub> = 117,72 N, F<sub>S</sub> = 117,72 N / (2 · sin 40°). b) F<sub>G</sub> = 49,05 N. c) F<sub>S</sub> = F<sub>G</sub> gilt, wenn 2 · sin β = 1 ist."]},
@@ -51,13 +47,13 @@ k3:[
   "β = 2,86°, sin 2,86° ≈ 0,05. Also F<sub>S</sub> ≈ 300 N / 0,1."]}],
 k4:[
  {name:"Übungsblatt 4, Arbeitsauftrag 1",tipps:[
-  "Der Kraftmesser muss genau parallel zum Brett ziehen, sonst misst du zu viel.",
-  "Berechnen: F<sub>H</sub> = F<sub>G</sub> · sin α mit F<sub>G</sub> = 4,9 N.",
-  "α = 30°: F<sub>H</sub> = 4,9 N · 0,5 = 2,45 N. Im Diagramm: α nach rechts, F<sub>H</sub> nach oben."]},
- {name:"Übungsblatt 4, Arbeitsauftrag 2",tipps:[
   "Zerlege F<sub>G</sub> in einen Teil parallel zur Rampe und einen Teil senkrecht zur Rampe.",
   "F<sub>G</sub> = m · g, F<sub>H</sub> = F<sub>G</sub> · sin α, F<sub>N</sub> = F<sub>G</sub> · cos α.",
-  "a) F<sub>G</sub> = 15 kg · 9,81 m/s² = 147,15 N, F<sub>H</sub> = 147,15 N · sin 6°. c) F<sub>G</sub> = 1 200 kg · 9,81 m/s²."]}],
+  "a) F<sub>G</sub> = 15 kg · 9,81 m/s² = 147,15 N, F<sub>H</sub> = 147,15 N · sin 6°. c) F<sub>G</sub> = 1 200 kg · 9,81 m/s²."]},
+ {name:"Übungsblatt 4, Arbeitsauftrag 2",tipps:[
+  "Zeichne zuerst die Rampe mit 20° und den Pfeil F<sub>G</sub> senkrecht nach unten.",
+  "Ein guter Maßstab ist 1 cm ≙ 5 N, dann ist F<sub>G</sub> 6 cm lang. Zeichne vom Anfangspunkt eine Linie parallel zur Rampe und eine senkrecht zur Rampe.",
+  "Ziehe von der Spitze von F<sub>G</sub> Parallelen zu diesen Linien. So entsteht ein Rechteck. Seine Seiten sind F<sub>H</sub> und F<sub>N</sub>."]}],
 k5:[
  {name:"Übungsblatt 4, Arbeitsauftrag 3",tipps:[
   "Es ist dieselbe Rechnung wie beim flachen Seil mit der Last in der Mitte.",
@@ -169,6 +165,50 @@ function animRing(host){
     const wg=Math.atan2(-R.y,R.x)/RAD;
     w.innerHTML=`<div>Winkel zwischen F<sub>1</sub> und F<sub>2</sub>: ${fmt(th,0)}°</div><div>Winkel von F<sub>ges</sub> gegen F<sub>1</sub>: ${fmt(wg)}°</div>
       <div class="ges">F<sub>ges</sub> = ${fmt(Rb)} N (Summe der Beträge: 7,00 N)</div>`;
+  }));
+}
+
+/* ================= Animation Kapitel 2: Kräfte in einer Richtung (Schlitten) ================= */
+function animGerade(host){
+  const K=makeCanvas(host,800,390),ctx=K.ctx;
+  const reg=el('<div class="reg"></div>');host.appendChild(reg);
+  let F1=40,F2=30,gegen=false,x=0;
+  regler(reg,"Lena zieht mit:",0,60,5,40,v=>{F1=v;return v+" N"});
+  regler(reg,"Tim zieht mit:",0,60,5,30,v=>{F2=v;return v+" N"});
+  const ct=el('<div class="ctrl"></div>');host.appendChild(ct);
+  const bG=knopf(ct,"Gleiche Richtung",()=>{gegen=false;upd()}),bE=knopf(ct,"Entgegengesetzt",()=>{gegen=true;upd()});
+  function upd(){bG.classList.toggle("aus",gegen);bE.classList.toggle("aus",!gegen)}upd();
+  const w=el('<div class="werte"></div>');host.appendChild(w);
+  const S=4,Y=320;
+  function mensch(cx,y,dir){ctx.save();ctx.strokeStyle="#333";ctx.lineWidth=5;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(cx,y-92,13,0,7);ctx.fillStyle="#f1c9a5";ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx,y-78);ctx.lineTo(cx+dir*8,y-35);ctx.lineTo(cx-dir*6,y);ctx.moveTo(cx+dir*8,y-35);ctx.lineTo(cx+dir*24,y);
+    ctx.moveTo(cx+dir*3,y-64);ctx.lineTo(cx-dir*18,y-52);ctx.stroke();ctx.restore()}
+  stopper.push(loop(dt=>{
+    const Fg=gegen?F1-F2:F1+F2;x+=Fg*dt*0.9;if(x>120)x=-120;if(x<-120)x=120;
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,800,390);ctx.fillStyle="#eef4fa";ctx.fillRect(0,Y+10,800,80);
+    text(ctx,"Schnee",14,Y+30,"#7b8ea3",15,"left",false);
+    const sx=(gegen?400:280)+x*0.5;
+    // Schlitten
+    ctx.fillStyle="#b07a45";ctx.fillRect(sx-45,Y-22,90,14);ctx.strokeStyle="#6b4f2a";ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(sx-55,Y+4);ctx.lineTo(sx+48,Y+4);ctx.quadraticCurveTo(sx+62,Y+4,sx+60,Y-10);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(sx-35,Y-8);ctx.lineTo(sx-35,Y+4);ctx.moveTo(sx+35,Y-8);ctx.lineTo(sx+35,Y+4);ctx.stroke();
+    teddy(ctx,sx,Y-70,0.55);
+    // Seile und Personen
+    const xL=sx+170,xT=gegen?sx-170:sx+235;
+    ctx.strokeStyle="#777";ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(sx+50,Y-12);ctx.lineTo(xL-18,Y-52);ctx.stroke();
+    ctx.beginPath();gegen?(ctx.moveTo(sx-50,Y-12),ctx.lineTo(xT+18,Y-52)):(ctx.moveTo(sx+50,Y-12),ctx.lineTo(xT-18,Y-52));ctx.stroke();
+    mensch(xL,Y,1);mensch(xT,Y,gegen?-1:1);text(ctx,"Lena",xL,Y+24,"#333",16,"center");text(ctx,"Tim",xT,Y+24,"#333",16,"center");
+    // Pfeile oben: aneinandergehängt
+    const O=400,yA=48,yB=88,yC=128;
+    pfeil(ctx,O,yA,O+F1*S,yA);kraftLabel(ctx,"F1",F1+" N",O+F1*S+8,yA,"left",17);
+    const a2=gegen?O+F1*S:O+F1*S,e2=gegen?a2-F2*S:a2+F2*S;
+    pfeil(ctx,a2,yB,e2,yB);kraftLabel(ctx,"F2",F2+" N",gegen?e2-8:e2+8,yB,gegen?"right":"left",17);
+    ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle="#999";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a2,yA);ctx.lineTo(a2,yB);ctx.moveTo(O,yA);ctx.lineTo(O,yC);ctx.moveTo(e2,yB);ctx.lineTo(e2,yC);ctx.stroke();ctx.restore();
+    if(Math.abs(Fg)>0.01){pfeil(ctx,O,yC,O+Fg*S,yC,KR2,7);kraftLabel(ctx,"Fges",Math.abs(Fg)+" N",Fg>0?O+Fg*S+8:O+Fg*S-8,yC,Fg>0?"left":"right",17)}
+    else text(ctx,"Fges = 0 N: Gleichgewicht",O+8,yC,KR2,17,"left");
+    w.innerHTML=gegen?`<div class="ges">Entgegengesetzt: F<sub>ges</sub> = ${F1} N − ${F2} N = ${Math.abs(Fg)} N ${Fg>0?"in Lenas Richtung":Fg<0?"in Tims Richtung":"(keine Bewegung)"}</div>`
+      :`<div class="ges">Gleiche Richtung: F<sub>ges</sub> = ${F1} N + ${F2} N = ${Fg} N</div>`;
   }));
 }
 

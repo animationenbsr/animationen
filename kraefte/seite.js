@@ -2,7 +2,8 @@
 /* Seitenaufbau einer Kapitel-App: Niveauwahl, dann drei Kacheln */
 const KAP={
  k2:{titel:"Kapitel 2",name:"Kräfte addieren",blatt:"Übungsblatt 2",
-  anim:[{h:"Animation: Ring mit drei Kraftmessern",sub:"Wie im Versuch: Zwei Kraftmesser ziehen mit 4 N und 3 N am Ring. Der dritte hält dagegen. Verändere den Winkel.",f:h=>animRing(h)}],
+  anim:[{h:"Animation: Kräfte in einer Richtung",sub:"Lena und Tim ziehen einen Schlitten. Ziehen sie in die gleiche Richtung, addiert man die Beträge. Ziehen sie gegeneinander, subtrahiert man sie. Die Gesamtkraft zeigt dann in Richtung der größeren Kraft.",f:h=>animGerade(h)},
+        {h:"Animation: Ring mit drei Kraftmessern",sub:"Wie im Versuch: Zwei Kraftmesser ziehen mit 4 N und 3 N am Ring. Der dritte hält dagegen. Verändere den Winkel.",f:h=>animRing(h)}],
   zusatz:{h:"Zusatzaufgabe 2",sub:"Übungsblatt 2: Konstruiere die Gesamtkraft. Ziehe die Spitze von F<sub>ges</sub> an die richtige Stelle.",f:h=>aufgabeAddieren(h)}},
  k3:{titel:"Kapitel 3",name:"Kräfte zerlegen",blatt:"Übungsblatt 3",
   anim:[{h:"Animation: Ikarus in den Seilen",sub:"Verändere die Neigung der Seile. Was zeigen die Kraftmesser?",f:h=>animIkarus(h)},
@@ -36,7 +37,7 @@ function menue(){
   stop();nivlink.style.display="";nivlink.textContent="Niveau "+N;
   main.innerHTML=`<p class="sub">Die Aufträge stehen auf ${KP.blatt}. Wähle einen Teil.</p><div class="kacheln"></div>`;
   const g=main.querySelector(".kacheln");
-  [["animation","Animation",KP.anim.map(a=>a.h.replace("Animation: ","")).join(" und ")],
+  [["animation","Animation",KP.anim.map(a=>a.h.replace("Animation: ","")).join(", ")],
    ["tipps","Tipps",N===3?"Expertenfrage":"Tipps zu den Arbeitsaufträgen"],
    ["zusatz",KP.zusatz.h,"Selbst zeichnen, sofort kontrolliert"]].forEach(([id,t,s])=>{
     const b=el(`<button class="kachel"><b>${t}</b>${s}</button>`);b.onclick=()=>{location.hash=id};g.appendChild(b)});
