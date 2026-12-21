@@ -34,15 +34,15 @@ k2:[
   "F<sub>ges</sub> = √((1,0 N)² + (3,0 N)²), tan α = 3,0 N / 1,0 N."]}],
 k3:[
  {name:"Übungsblatt 3, Arbeitsauftrag 1",tipps:[
-  "Zeichne die Skizze: Bis zur Straßenmitte sind es 6,0 m, das Seil hängt dort 0,20 m durch.",
-  "tan β = Durchhang / halbe Breite. Danach F<sub>S</sub> = F<sub>G</sub> / (2 · sin β).",
-  "tan β = 0,20 m / 6,0 m, also β = 1,91°. F<sub>G</sub> = 6,0 kg · 9,81 m/s²."]},
+  "Zeichne zuerst die Straße: halbe Breite 6 cm, Durchhang 1 cm. Den Winkel β misst du gegen die Waagrechte.",
+  "Ikarus-Trick: Die beiden Seilkräfte ergeben zusammen die Gegenkraft zu F<sub>G</sub>. Zeichne die Gegenkraft senkrecht nach oben, zum Beispiel 1 cm ≙ 20 N.",
+  "Ziehe von der Spitze der Gegenkraft Parallelen zu beiden Seilen. Die Seiten des Parallelogramms entlang der Seile sind die Seilkräfte. Messen und mit dem Maßstab umrechnen."]},
  {name:"Übungsblatt 3, Arbeitsauftrag 2",tipps:[
-  "Die Last hängt still. Die beiden Seilkräfte ergeben zusammen genau die Gegenkraft zu F<sub>G</sub>.",
-  "a) Beide Seile gleich geneigt: F<sub>S</sub> = F<sub>G</sub> / (2 · sin β). b) Die Seile stehen senkrecht aufeinander wie bei Ikarus: F<sub>1</sub> = F<sub>G</sub> · sin 60°, F<sub>2</sub> = F<sub>G</sub> · sin 30°.",
-  "a) F<sub>G</sub> = 117,72 N, F<sub>S</sub> = 117,72 N / (2 · sin 40°). b) F<sub>G</sub> = 49,05 N. c) F<sub>S</sub> = F<sub>G</sub> gilt, wenn 2 · sin β = 1 ist."]},
+  "Berechne zuerst F<sub>G</sub> = m · g und zeichne die Gegenkraft senkrecht nach oben.",
+  "Zeichne vom Aufhängepunkt Linien in beide Seilrichtungen. Ziehe von der Spitze der Gegenkraft Parallelen zu diesen Linien.",
+  "a) Gegenkraft 117,72 N, b) 49,05 N. c) Zeichne die Laterne mit verschiedenen Winkeln. Wann sind alle drei Pfeile gleich lang?"]},
  {name:"Übungsblatt 3, Zusatzaufgabe 1",tipps:[
-  "Die Person zieht in der Mitte quer zum Seil. Das ist dieselbe Rechnung wie bei einer Last in der Mitte.",
+  "Die Person zieht in der Mitte quer zum Seil. Das ist wie eine Last in der Mitte. Nutze deine Formel aus Arbeitsauftrag 1 d).",
   "tan β = 0,50 m / 10,0 m. Dann F<sub>S</sub> = 300 N / (2 · sin β).",
   "β = 2,86°, sin 2,86° ≈ 0,05. Also F<sub>S</sub> ≈ 300 N / 0,1."]}],
 k4:[
