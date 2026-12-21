@@ -33,21 +33,21 @@ function niveauwahl(){
   <a class="niv" href="?n=3"><b>Niveau 3</b><small>Für Profis: ohne Tipps, mit einer Expertenfrage</small></a>
   <p style="margin:12px 0 0">Du kannst dein Niveau jederzeit wechseln. Am Ende haben alle dasselbe Ergebnis.</p></div>`;
 }
-function menue(){
-  stop();nivlink.style.display="";nivlink.textContent="Niveau "+N;
-  main.innerHTML=`<p class="sub">Die Aufträge stehen auf ${KP.blatt}. Wähle einen Teil.</p><div class="kacheln"></div>`;
-  const g=main.querySelector(".kacheln");
-  [["animation","Animation",KP.anim.map(a=>a.h.replace("Animation: ","")).join(", ")],
-   ["tipps","Tipps",N===3?"Expertenfrage":"Tipps zu den Arbeitsaufträgen"],
-   ["zusatz",KP.zusatz.h,"Selbst zeichnen, sofort kontrolliert"]].forEach(([id,t,s])=>{
-    const b=el(`<button class="kachel"><b>${t}</b>${s}</button>`);b.onclick=()=>{location.hash=id};g.appendChild(b)});
+function teile(){
+  const t=KP.anim.map((x,i)=>({id:"animation-"+(i+1),art:"anim",titel:(KP.anim.length>1?"Animation "+(i+1):"Animation"),sub:x.h.replace("Animation: ",""),x}));
+  t.push({id:"tipps",art:"tipps",titel:"Tipps",sub:N===3?"Expertenfrage":"zu den Arbeitsaufträgen"});
+  t.push({id:"zusatz",art:"zusatz",titel:KP.zusatz.h,sub:"selbst zeichnen und prüfen"});
+  return t;
 }
 function teil(id){
   stop();nivlink.style.display="";nivlink.textContent="Niveau "+N;
-  main.innerHTML="";const z=el('<button class="zurueck">◂ Zurück zur Übersicht</button>');
-  z.onclick=()=>{history.pushState(null,"",url());route()};main.appendChild(z);
-  if(id==="animation")KP.anim.forEach(t=>{const c=el(`<div class="card"><h3>${t.h}</h3><p class="sub">${t.sub}</p></div>`);main.appendChild(c);t.f(c)});
-  else if(id==="zusatz"){const t=KP.zusatz,c=el(`<div class="card"><h3>${t.h}</h3><p class="sub">${t.sub}</p></div>`);main.appendChild(c);t.f(c)}
+  const T=teile(),akt=T.find(x=>x.id===id)||T[0];
+  main.innerHTML=`<p class="sub">Die Aufträge stehen auf ${KP.blatt}.</p><div class="kacheln oben"></div>`;
+  const g=main.querySelector(".kacheln");
+  T.forEach(x=>{const b=el(`<button class="kachel k-${x.art}${x===akt?" akt":""}"><b>${x.titel}</b>${x.sub}</button>`);
+    b.onclick=()=>{location.hash=x.id};g.appendChild(b)});
+  if(akt.art==="anim"){const c=el(`<div class="card"><h3>${akt.x.h}</h3><p class="sub">${akt.x.sub}</p></div>`);main.appendChild(c);akt.x.f(c)}
+  else if(akt.art==="zusatz"){const z=KP.zusatz,c=el(`<div class="card"><h3>${z.h}</h3><p class="sub">${z.sub}</p></div>`);main.appendChild(c);z.f(c)}
   else hilfen();
 }
 function hilfen(){
@@ -61,9 +61,7 @@ function hilfen(){
 }
 function route(){
   if(![1,2,3].includes(N))return niveauwahl();
-  const h=location.hash.slice(1);
-  if(["animation","tipps","zusatz"].includes(h))teil(h);else menue();
-  scrollTo(0,0);
+  teil(location.hash.slice(1));
 }
 nivlink.onclick=e=>{e.preventDefault();N=0;history.pushState(null,"",location.pathname);route()};
 addEventListener("hashchange",route);addEventListener("popstate",route);
