@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektromotor · Niveau 1</title>
+<style>
+:root{--g:#1E5B34;--hg:#E8F0EA;--or:#ff8c00;--r:#d62828;--s:#2a9d4b}
+*{box-sizing:border-box}body{margin:0;font:17px/1.45 Arial,Helvetica,sans-serif;color:#222;background:#f3f6f4}
+header{background:var(--g);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}header h1{font-size:19px;margin:0;flex:1}
+.badge{background:#fff;color:var(--g);border-radius:20px;padding:4px 12px;font-weight:bold;white-space:nowrap}
+main{max-width:1150px;margin:0 auto;padding:12px}section{display:none}section.on{display:block}
+h2{color:var(--g);font-size:22px;margin:8px 0}.card{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.kachel{background:#fff;border:2px solid var(--g);border-radius:14px;padding:16px;text-align:left;cursor:pointer;font:inherit;min-height:104px}.kachel b{display:block;color:var(--g);font-size:19px;margin-bottom:4px}
+.btn{min-height:46px;min-width:46px;border:2px solid var(--g);border-radius:10px;background:var(--g);color:#fff;font-size:17px;font-weight:bold;padding:8px 14px;cursor:pointer}
+.btn.alt{background:#fff;color:var(--g)}.btn.an{background:var(--or);border-color:var(--or);color:#fff}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.ctrl.gross .btn{flex:1 1 90px;min-height:64px;font-size:21px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}@media(max-width:760px){.zwei{grid-template-columns:1fr}}
+svg{width:100%;display:block;background:#fff;border-radius:10px;touch-action:manipulation}svg.m{max-height:62vh}
+.schritt{padding:9px 12px;border-left:6px solid #cfd8d2;margin:6px 0;border-radius:6px;background:#fafbfa;font-size:18px}.schritt.on{border-color:var(--or);background:#fff4e3;font-weight:bold}
+.wert{font-size:22px;font-weight:bold;color:var(--g)}.ok{color:#1b7a37;font-weight:bold}.nein{color:#b3261e;font-weight:bold}
+.tipp{border-left:5px solid var(--or);background:#fff8ef;padding:8px 10px;margin:6px 0;border-radius:6px}
+.opt{display:block;width:100%;text-align:left;min-height:46px;margin:6px 0;padding:8px 12px;border:2px solid #999;border-radius:10px;background:#fff;font:inherit;cursor:pointer}.opt.r{border-color:#2e7d32;background:#e8f5e9}.opt.f{border-color:#c62828;background:#ffebee}
+.leg{font-size:15px;color:#444}input{font-size:18px;min-height:44px;width:120px;padding:4px 8px}sub{font-size:.7em}
+</style></head><body>
+<header><button class="btn alt" id="home" aria-label="Zur Übersicht">☰</button><h1>Elektromotor</h1><span class="badge" id="badge"></span></header>
+<main>
+<section id="start" class="on"><h2>Warum dreht sich ein Elektromotor?</h2><p id="nt"></p><div class="kacheln" id="kacheln"></div></section>
+
+<section id="k1"><h2>Kapitel 1: Umpolen in vier Schritten</h2>
+<div class="zwei"><div class="card"><svg id="s1" class="m" viewBox="-1.25 -1.35 2.5 2.55"></svg><p class="leg">⊙ Strom kommt heraus, ⊗ Strom fließt hinein. <b style="color:var(--r)">N</b> Nordpol, <b style="color:var(--s)">S</b> Südpol. Gelb: Kommutator. Schwarz: Bürsten. „Ohne Umpolen“ fließt der Strom immer gleich.</p></div>
+<div><div class="ctrl"><button class="btn" id="k1p">▶ Start</button><button class="btn alt" id="k1s">Nächster Schritt</button></div>
+<div class="ctrl"><button class="btn an" id="k1m">mit Kommutator</button><button class="btn alt" id="k1o">ohne Umpolen</button></div><div id="k1t"></div></div></div></section>
+
+<section id="k2"><h2>Kapitel 2: So entsteht das Drehfeld</h2>
+<div class="zwei"><div class="card"><svg id="s2" class="m" viewBox="-1.45 -1.4 2.9 2.8"></svg></div>
+<div><div class="card"><svg id="g2" viewBox="0 0 600 250"></svg></div>
+<div class="ctrl"><button class="btn" id="k2p">▶ Start</button><button class="btn alt" data-t="0">①</button><button class="btn alt" data-t="1">②</button><button class="btn alt" data-t="2">③</button></div><div id="k2t"></div></div></div></section>
+
+<section id="a1a"><h2>Arbeitsauftrag 1a: Strom umpolen</h2><p>Du bist der Kommutator. Tippe im richtigen Moment auf „Umpolen“. Schaffe fünf Umdrehungen.</p>
+<div class="zwei"><div class="card"><svg id="s3" class="m" viewBox="-1.25 -1.35 2.5 2.55"></svg></div>
+<div><p class="wert" id="aZ"></p><div class="ctrl gross"><button class="btn" id="aU">Umpolen</button></div><div class="card" id="aT"></div><div class="ctrl"><button class="btn alt" id="aN">Neu starten</button></div></div></div></section>
+
+<section id="a1b"><h2>Arbeitsauftrag 1b: Drehfeld schalten</h2><p>Du bist das Drehstromnetz. Schalte die Spulen so, dass sich der Rotor rechts herum dreht. Tausche danach zwei Spulen.</p>
+<div class="zwei"><div class="card"><svg id="s4" class="m" viewBox="-1.45 -1.4 2.9 2.8"></svg></div>
+<div><p class="wert" id="bZ"></p><div class="ctrl gross"><button class="btn alt" data-s="0">U</button><button class="btn alt" data-s="1">V</button><button class="btn alt" data-s="2">W</button></div><div class="card" id="bT"></div><div class="ctrl"><button class="btn alt" id="bA">Netz einschalten</button><button class="btn alt" id="bN">Neu starten</button></div></div></div></section>
+
+<section id="hilfe"><h2>Hilfen</h2><div id="hl"></div></section>
+<section id="quiz"><h2>Zusatzaufgabe: Quiz</h2><div id="qz"></div></section>
+</main>
+<script>
+const NIVEAU=1,$=i=>document.getElementById(i),TAU=Math.PI*2,rad=d=>d*Math.PI/180;
+$("badge").textContent="Niveau "+NIVEAU+" "+"★".repeat(NIVEAU);
+$("nt").innerHTML={1:"Du arbeitest mit allen Hilfen. Das Ergebnis ist für alle gleich.",2:"Du arbeitest mit zwei Tipps je Arbeitsauftrag. Das Ergebnis ist für alle gleich.",3:"Du arbeitest ohne Tipps. Bist du fertig, hilfst du anderen mit Fragen, nicht mit Lösungen."}[NIVEAU]+' <a href="../">Niveau wechseln</a>';
+const T=[["k1","Kapitel 1: Umpolen in vier Schritten","Der Gleichstrommotor in Zeitlupe"],["k2","Kapitel 2: Drehfeld","Drei Spulen, drei Ströme, ein drehendes Feld"],["a1a","Arbeitsauftrag 1a: Strom umpolen","Du bist der Kommutator"],["a1b","Arbeitsauftrag 1b: Drehfeld schalten","Du bist das Drehstromnetz"],["hilfe","Hilfen",NIVEAU===3?"Expertenrolle":"Tipps zu den Arbeitsaufträgen"],["quiz","Zusatzaufgabe: Quiz","Fragen wie in der Prüfung"]];
+let akt="start";function zeig(i){akt=i;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===i));scrollTo(0,0);}
+T.forEach(([i,a,b])=>{const k=document.createElement("button");k.className="kachel";k.innerHTML="<b>"+a+"</b>"+b;k.onclick=()=>zeig(i);$("kacheln").append(k);});$("home").onclick=()=>zeig("start");
+/* ---------- Zeichnen ---------- */
+const NS="http://www.w3.org/2000/svg";
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.append(e);return e;}
+const P=(r,w)=>[r*Math.sin(w),-r*Math.cos(w)];
+function ring(p,r0,r1,a0,a1,a){const L=a1-a0>Math.PI?1:0,A=P(r1,a0),B=P(r1,a1),C=P(r0,a1),D=P(r0,a0);return el(p,"path",{d:`M${A}A${r1},${r1} 0 ${L} 1 ${B}L${C}A${r0},${r0} 0 ${L} 0 ${D}Z`,stroke:"#111","stroke-width":.012,...a});}
+function txt(p,x,y,s,g,c,a={}){return el(p,"text",{x,y:y+g*.36,"font-size":g,fill:c,"text-anchor":"middle","font-weight":"bold","font-family":"Arial",...a},s);}
+function symb(p,x,y,r){const g=el(p,"g",{transform:`translate(${x},${y})`});el(g,"circle",{r,fill:"#fff",stroke:"#111","stroke-width":.012});const o=el(g,"circle",{r:r*.3}),k=el(g,"path",{d:`M${-r*.68},${-r*.68}L${r*.68},${r*.68}M${-r*.68},${r*.68}L${r*.68},${-r*.68}`,stroke:"#111","stroke-width":.018});
+ return (i,q=1)=>{o.style.display=i>0?"":"none";k.style.display=i<0?"":"none";g.setAttribute("transform",`translate(${x},${y}) scale(${q})`);};}
+function DC(svg,komm){ // Gleichstrommotor, Winkel im Uhrzeigersinn
+ el(svg,"defs",{}).innerHTML='<marker id="pf'+svg.id+'" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f4e9e"/></marker>';
+ el(svg,"circle",{r:1.05,fill:"none",stroke:"#111","stroke-width":.115});el(svg,"circle",{r:1.05,fill:"none",stroke:"#c9ced2","stroke-width":.09});
+ ring(svg,.8,1,rad(218),rad(322),{fill:"#d62828"});ring(svg,.8,1,rad(38),rad(142),{fill:"#2a9d4b"});txt(svg,-.9,0,"N",.17,"#fff");txt(svg,.9,0,"S",.17,"#fff");
+ const R=el(svg,"g",{}),h=[];for(const s of[1,-1]){const a=P(.75,rad(-46)),b=P(.75,rad(46)),q=(x,y)=>`${x*s},${y*s}`;
+  el(R,"path",{d:`M${q(...a)}A.75,.75 0 0 1 ${q(...b)}L${q(.32,-.383)}L${q(.13,-.4)}L${q(.13,0)}L${q(-.13,0)}L${q(-.13,-.4)}L${q(-.32,-.383)}Z`,fill:"#dfe3e6",stroke:"#111","stroke-width":.012});}
+ el(R,"rect",{x:-.12,y:-.05,width:.24,height:.1,fill:"#dfe3e6"});
+ for(const s of[-1,1]){el(R,"path",{d:`M${.16*s},-.36L${.52*s},-.27L${.52*s},.27L${.16*s},.36Z`,fill:"#e08a3c",stroke:"#111","stroke-width":.01});for(const y of[-.14,.14]){const f=symb(R,.41*s,y,.095);h.push(i=>f(s<0?i:-i));}}
+ const kg=[];if(komm){kg.push(ring(R,.11,.24,rad(-78),rad(78),{fill:"#f2c14e"}),ring(R,.11,.24,rad(102),rad(258),{fill:"#f7e3ae"}));}
+ el(R,"circle",{r:.08,fill:"#fff",stroke:"#111","stroke-width":.012});
+ const N=[1,-1].map(s=>{const g=el(R,"g",{transform:`translate(0,${-.61*s})`});el(g,"circle",{r:.12,fill:"#fff",stroke:"#111","stroke-width":.012});return[s,g,txt(g,0,0,"",.17,"#111")];});
+ if(komm){for(const[s,t]of[[1,"+"],[-1,"−"]]){kg.push(el(svg,"rect",{x:-.075,y:s>0?-.425:.245,width:.15,height:.18,fill:"#333"}),txt(svg,0,-s*.335,t,.17,"#fff"));}}
+ const pf=el(svg,"path",{fill:"none",stroke:"#1f4e9e","stroke-width":.045,"marker-end":"url(#pf"+svg.id+")"});
+ return(th,I,om,k=true)=>{kg.forEach(e=>e.style.display=k?"":"none");const d=th*180/Math.PI;R.setAttribute("transform",`rotate(${d})`);h.forEach(f=>f(I));N.forEach(([s,g,t])=>{const p=I?(s*I>0?"N":"S"):"–";t.textContent=p;t.setAttribute("fill",p==="N"?"#d62828":p==="S"?"#2a9d4b":"#555");t.setAttribute("transform",`rotate(${-d})`);});
+  if(Math.abs(om)<.12)pf.style.display="none";else{pf.style.display="";const w=rad(22)*Math.sign(om),A=P(1.2,-w),B=P(1.2,w);pf.setAttribute("d",`M${A}A1.2,1.2 0 0 ${om>0?1:0} ${B}`);}};}
+function DS(svg){ // Drehstrommotor, 2-polig
+ const F=["#c98f5a","#8f8f8f","#e4e4e4"];el(svg,"circle",{r:1.1,fill:"#dfe3e6",stroke:"#111","stroke-width":.014});el(svg,"circle",{r:.62,fill:"#fff",stroke:"#111","stroke-width":.012});
+ const S=[],H=[];"UVW".split("").forEach((n,k)=>[1,2].forEach(h=>{const w=rad(k*120+(h===1?90:270)),[x,y]=P(.83,w),[a,b]=P(1.28,w);const c=el(svg,"circle",{cx:x,cy:y,r:.17,fill:F[k],stroke:"#111","stroke-width":.014});H.push([k,c]);const f=symb(svg,x,y,.125);S.push(i=>f(h===1?-i[k]:i[k],.55+.45*Math.abs(i[k])));txt(svg,a,b,n+h,.15,"#222");}));
+ const f=el(svg,"path",{d:"M-.06,.56L-.06,-.38L-.16,-.38L0,-.6L.16,-.38L.06,-.38L.06,.56Z",fill:"#1f4e9e",opacity:.28}),R=el(svg,"g",{});
+ el(R,"path",{d:"M-.14,0L-.14,-.36A.386,.386 0 0 1 .14,-.36L.14,0Z",fill:"#d62828",stroke:"#111","stroke-width":.01});el(R,"path",{d:"M-.14,0L-.14,.36A.386,.386 0 0 0 .14,.36L.14,0Z",fill:"#2a9d4b",stroke:"#111","stroke-width":.01});const a=txt(R,0,-.22,"N",.16,"#fff"),b=txt(R,0,.22,"S",.16,"#fff");el(R,"circle",{r:.05,fill:"#fff",stroke:"#111","stroke-width":.012});
+ return(th,i)=>{S.forEach(q=>q(i));H.forEach(([k,c])=>c.setAttribute("stroke-width",i[k]>.9?.045:.014));let x=0,y=0;i.forEach((v,k)=>{x+=v*Math.sin(rad(120*k));y+=v*Math.cos(rad(120*k));});const an=Math.hypot(x,y)>.05;f.style.display=an?"":"none";f.setAttribute("transform",`rotate(${Math.atan2(x,y)*180/Math.PI})`);R.setAttribute("transform",`rotate(${th*180/Math.PI})`);
+  a.setAttribute("transform",`rotate(${-th*180/Math.PI},0,-.22)`);b.setAttribute("transform",`rotate(${-th*180/Math.PI},0,.22)`);};}
+/* Bewegung: Drehmoment ~ I·cos(th), Dämpfung */
+const MA=4.2,DA=1.25;
+/* ---------- Kapitel 1 ---------- */
+const d1=DC($("s1"),true),K1={th:rad(28),om:0,an:false,komm:true,ziel:null};
+const TXT=["<b>① Anziehen:</b> Der Strom macht den Rotor zum Elektromagneten. Sein Nordpol wird vom Südpol des Stators angezogen.","<b>② Stromlos:</b> Die Bürsten liegen über dem Spalt. Kein Strom fließt. Der Schwung dreht den Rotor weiter.","<b>③ Umpolen:</b> Die Bürsten berühren jetzt die andere Lamelle. Der Strom fließt andersherum. Gleiche Pole stoßen sich ab.","<b>④ Weiterdrehen:</b> Der Rotor hat eine halbe Umdrehung geschafft. Alles beginnt von vorn."],
+ TXO=["<b>① Anziehen:</b> Der Nordpol des Rotors wird vom Südpol des Stators angezogen.","<b>② Pendeln:</b> Der Strom bleibt gleich. Der Rotor schwingt über den Pol hinaus und wird zurückgezogen.","<b>③ Stehen:</b> Ungleiche Pole stehen sich gegenüber. Der Rotor bleibt stehen."];
+const mod=(a,n)=>((a%n)+n)%n;
+function strom1(){if(!K1.komm)return 1;const c=Math.cos(K1.th);return Math.abs(c)<.2?0:Math.sign(c);}
+function text1(){const L=K1.komm?TXT:TXO;let n;if(K1.komm){const h=mod(K1.th*180/Math.PI,360),p=h%180;n=p<76?(h>=180?3:0):p<104?1:2;}else n=K1.th<rad(80)&&K1.neu?0:(Math.abs(K1.om)>.15?1:2);
+ if(K1.n!==n||K1.L!==L){K1.n=n;K1.L=L;$("k1t").innerHTML=L.map((t,i)=>`<div class="schritt${i===n?" on":""}">${t}</div>`).join("");}}
+const lauf=v=>{K1.an=v;$("k1p").textContent=v?"❚❚ Pause":"▶ Start";};
+$("k1p").onclick=()=>{K1.ziel=null;lauf(!K1.an);};
+const W=[28,90,125,208];
+$("k1s").onclick=()=>{lauf(false);if(!K1.komm){modus(true);return;}const g=mod(K1.th*180/Math.PI,360),n=W.find(w=>w>g+2);K1.ziel=K1.th+rad((n==null?W[0]+360:n)-g);};
+function modus(k){K1.komm=k;K1.th=rad(28);K1.om=0;K1.ziel=null;K1.neu=true;$("k1m").className="btn "+(k?"an":"alt");$("k1o").className="btn "+(k?"alt":"an");lauf(false);}
+$("k1m").onclick=()=>modus(true);$("k1o").onclick=()=>{modus(false);lauf(true);};
+/* ---------- Kapitel 2 ---------- */
+const d2=DS($("s2")),K2={t:0,an:false,ziel:null};
+const TX2=["<b>① U hat den größten Strom.</b> Das Magnetfeld steht senkrecht auf der Spule U.","<b>② V hat den größten Strom.</b> Das Feld ist 120° weiter.","<b>③ W hat den größten Strom.</b> Das Feld ist wieder 120° weiter."];
+(()=>{const g=$("g2"),F=["#8d5524","#111","#888"];el(g,"line",{x1:30,x2:590,y1:120,y2:120,stroke:"#111"});F.forEach((c,k)=>{let d="";for(let i=0;i<=140;i++){const x=i/140;d+=(i?"L":"M")+(30+x*560)+","+(120-85*Math.cos(TAU*(x-k/3)));}el(g,"path",{d,fill:"none",stroke:c,"stroke-width":4});txt(g,[62,197,384][k],22,"UVW"[k],20,c);});
+ [0,1,2].forEach(n=>{el(g,"line",{x1:30+n*560/3,x2:30+n*560/3,y1:30,y2:212,stroke:"#1f4e9e","stroke-dasharray":"5 5"});txt(g,[36,217,403][n],228,"①②③"[n],22,"#1f4e9e");});txt(g,545,232,"Zeit t",17,"#222");K2.m=el(g,"line",{y1:28,y2:212,stroke:"#ff8c00","stroke-width":5});})();
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{K2.an=false;$("k2p").textContent="▶ Start";const z=+b.dataset.t/3;K2.ziel=K2.t+mod(z-K2.t,1);});
+$("k2p").onclick=()=>{K2.ziel=null;K2.an=!K2.an;$("k2p").textContent=K2.an?"❚❚ Pause":"▶ Start";};
+/* ---------- 1a ---------- */
+const d3=DC($("s3"),false),A={};
+function neuA(){Object.assign(A,{th:rad(15),om:0,I:1,max:0,fertig:false,t:0});}neuA();$("aN").onclick=neuA;$("aU").onclick=()=>{A.I=-A.I;A.t=0;};
+/* ---------- 1b ---------- */
+const d4=DS($("s4")),B4={};
+function neuB(){Object.assign(B4,{th:rad(-60),om:0,sp:-1,netz:false,ph:0,rechts:false,links:false,ref:rad(-60)});}neuB();$("bN").onclick=neuB;
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{B4.netz=false;B4.sp=+b.dataset.s;});
+$("bA").onclick=()=>{B4.netz=!B4.netz;B4.sp=-1;B4.ph=B4.th;};
+/* ---------- Takt ---------- */
+function dreh(o,I,dt,a=MA,d=DA){o.om+=(a*I*Math.cos(o.th)-d*o.om)*dt;o.th+=o.om*dt;}
+function takt(dt){
+ if(akt==="k1"){if(K1.ziel!=null){const r=K1.ziel-K1.th;K1.om=1.5;K1.th+=Math.min(r,1.1*dt);if(r<=.002){K1.th=K1.ziel;K1.ziel=null;K1.om=0;}}
+  else if(K1.an){dreh(K1,strom1(),dt,K1.komm?2.6:3,K1.komm?1.5:.8);if(K1.th>rad(80))K1.neu=false;}
+  d1(K1.th,strom1(),K1.an||K1.ziel!=null?K1.om:(K1.komm?1:0),K1.komm);text1();}
+ if(akt==="k2"){if(K2.ziel!=null){const r=K2.ziel-K2.t;K2.t+=Math.min(r,.25*dt);if(r<=1e-4)K2.ziel=null;}else if(K2.an)K2.t+=dt*.14;const i=[0,1,2].map(k=>Math.cos(TAU*(K2.t-k/3)));d2(TAU*K2.t,i);const x=30+mod(K2.t,1)*560;K2.m.setAttribute("x1",x);K2.m.setAttribute("x2",x);
+  const n=mod(Math.round(K2.t*3),3);if(K2.n!==n){K2.n=n;$("k2t").innerHTML=TX2.map((t,j)=>`<div class="schritt${j===n?" on":""}">${t}</div>`).join("")+'<p>Das Magnetfeld dreht sich, obwohl sich keine Spule bewegt. Es heißt <b>Drehfeld</b> und nimmt den Rotor mit. Hier ist der Rotor als Magnet gezeichnet. Der Käfigläufer im Lagermotor läuft etwas langsamer als das Drehfeld.</p>';}}
+ if(akt==="a1a"){dreh(A,A.I,dt);A.t+=dt;A.max=Math.max(A.max,(A.th-rad(15))/TAU);if(A.max>=5)A.fertig=true;d3(A.th,A.I,A.om);
+  $("aZ").textContent="Umdrehungen: "+Math.min(5,Math.floor(A.max))+" von 5";const w=A.I*Math.cos(A.th);let t;
+  if(A.fertig)t='<span class="ok">Geschafft!</span> Du hast nach jeder halben Umdrehung umgepolt. Im echten Motor machen das Kommutator und Bürsten. Halte deine Beobachtung in der Tabelle fest.';
+  else if(Math.abs(A.om)<.12&&Math.abs(Math.cos(A.th))<.15&&A.t>1)t='<span class="nein">Der Rotor steht.</span> Ungleiche Pole ziehen sich an und halten ihn fest. Tippe auf „Umpolen“.';
+  else if(NIVEAU===1&&w<.12&&A.om>0)t='<span class="ok">Jetzt umpolen!</span>';else if(A.om<-.2)t='Der Rotor dreht zurück. Du hast zu früh oder zu spät umgepolt.';
+  else t=["","Achte auf N und S. Tippe, wenn sich ungleiche Pole genau gegenüberstehen. Die Anwendung zeigt dir den Moment.","Achte auf N und S am Rotor und am Stator. Wann würde der Rotor stehen bleiben?","Finde den richtigen Moment selbst heraus."][NIVEAU];
+  if(A.txt!==t){A.txt=t;$("aT").innerHTML=t;}}
+ if(akt==="a1b"){let i=[0,0,0];if(B4.netz){B4.ph+=dt*2.2;i=i.map((_,k)=>Math.cos(B4.ph-k*TAU/3));}else if(B4.sp>=0)i[B4.sp]=1;let x=0,y=0;i.forEach((v,k)=>{x+=v*Math.sin(k*TAU/3);y+=v*Math.cos(k*TAU/3);});
+  B4.om+=((x*Math.cos(B4.th)-y*Math.sin(B4.th))*26-7*B4.om)*dt;B4.th+=B4.om*dt;d4(B4.th,i);
+  document.querySelectorAll("[data-s]").forEach((b,k)=>b.className="btn "+(i[k]>.8?"an":"alt"));$("bA").textContent=B4.netz?"Netz ausschalten":"Netz einschalten";
+  const u=(B4.th-B4.ref)/TAU;if(!B4.netz){if(u>=1.9&&!B4.rechts){B4.rechts=true;B4.ref=B4.th;}if(u<=-1.9&&!B4.links){B4.links=true;B4.ref=B4.th;}if(!B4.rechts&&u<-.2)B4.ref=B4.th;if(B4.rechts&&!B4.links&&u>.2)B4.ref=B4.th;}else B4.ref=B4.th;
+  $("bZ").innerHTML="Rechts herum: "+(B4.rechts?"✓":"noch offen")+"<br>Zwei Spulen getauscht: "+(B4.links?"✓":"noch offen");let t;
+  if(B4.netz)t="Das Netz schaltet die Spulen von selbst, weil die drei Ströme zeitlich versetzt sind. Im 2-poligen Motor am 50-Hz-Netz dreht das Feld 50-mal pro Sekunde.";
+  else if(B4.rechts&&B4.links)t='<span class="ok">Geschafft!</span> Vertauschst du zwei Spulen, ändert sich die Drehrichtung. Schalte jetzt das Netz ein. Halte danach deine Beobachtungen in der Tabelle fest.';
+  else if(B4.rechts)t="Gut. Tausche jetzt die Reihenfolge von zwei Spulen. Was macht der Rotor? Schaffe zwei Umdrehungen.";
+  else t=["","Beginne mit U. Schalte dann immer die nächste Spule rechts herum: U, V, W. Schaffe zwei Umdrehungen.","Der Pfeil zeigt das Magnetfeld der Spule. Finde die Reihenfolge für rechts herum. Schaffe zwei Umdrehungen.","Finde die Reihenfolge selbst heraus. Schaffe zwei Umdrehungen."][NIVEAU];
+  if(B4.txt!==t){B4.txt=t;$("bT").innerHTML=t;}}
+}
+let alt=0;function bild(t){let dt=Math.min(.1,(t-alt)/1000);alt=t;for(;dt>0;dt-=.01)takt(Math.min(dt,.01));requestAnimationFrame(bild);}
+modus(true);requestAnimationFrame(t=>{alt=t;bild(t);});
+/* ---------- Hilfen ---------- */
+const HI=[["Arbeitsauftrag 1",["Achte auf die Pole. Was passiert, wenn sich ein Nordpol und ein Südpol gegenüberstehen?","a) Pole um, sobald sich ungleiche Pole gegenüberstehen. b) Schalte immer die Spule, die rechts herum als nächste kommt.","Reihenfolge rechts herum: U, V, W, U. Für die Tabelle: Im Gleichstrommotor schaltet ein Bauteil auf der Welle. Im Drehstrommotor kommen die Ströme schon zeitlich versetzt aus dem Netz."]],
+["Arbeitsauftrag 2",["a) Pole treten immer paarweise auf. Wie viele Paare sind 4 Pole? b) Beginne mit den Teilen, die du von außen erkennst.","a) Rechne zuerst in 1/s und dann in 1/min um. b) Der Stator steht still und sitzt im Gehäuse. Der Rotor sitzt auf der Welle.","a) p = 2. Setze f = 50 Hz in die Formel ein und nimm das Ergebnis mal 60. b) Gekreuzte Linien zeigen die Wicklung. Die Kreise links und rechts auf der Welle sind Wälzkörper."]],
+["Arbeitsauftrag 3",["Beantworte drei Fragen: Was dreht den Rotor? Wer polt um? Was heißt das für die Bürsten?","Nutze diese Begriffe: Magnetfeld, Kommutator, Bürsten, Drehfeld, Verschleiß.","Satzanfänge: „In beiden Motoren …“, „Im Gleichstrommotor steht das Magnetfeld …“, „Deshalb muss der Kommutator …“, „Im Drehstrommotor erzeugen drei Spulen …“, „Darum braucht euer Motor …“"]]];
+$("hl").innerHTML=NIVEAU===3?'<div class="card"><p>Auf Niveau 3 arbeitest du ohne Tipps. Hängst du fest, öffne Niveau 2.</p><p><b>Expertenrolle:</b> Bist du fertig, hilf anderen. Stelle Fragen, verrate keine Lösung. Zum Beispiel: „Welche Pole stehen sich gerade gegenüber?“</p></div>':"<p>Öffne immer nur den nächsten Tipp.</p>";
+if(NIVEAU<3)HI.forEach(([n,t])=>{const c=document.createElement("div");c.className="card";c.innerHTML="<b style='display:block'>"+n+"</b>";t.slice(0,NIVEAU===1?3:2).forEach((x,i)=>{const b=document.createElement("button");b.className="btn alt";b.style.margin="6px 6px 0 0";b.textContent="Tipp "+(i+1);const p=document.createElement("div");p.className="tipp";p.hidden=true;p.innerHTML="<b>Tipp "+(i+1)+":</b> "+x;b.onclick=()=>p.hidden=!p.hidden;c.append(b,p);});$("hl").append(c);});
+/* ---------- Quiz ---------- */
+const Q=[["Welche Aufgabe hat der Kommutator?",["Er polt den Strom in der Rotorspule um.","Er kühlt den Motor.","Er macht aus Gleichstrom ein Drehfeld im Stator."],0,"Er polt nach jeder halben Umdrehung um. So dreht der Rotor immer weiter."],
+["Der Kommutator klemmt, der Strom fließt immer gleich. Was macht der Rotor?",["Er dreht schneller.","Er pendelt und bleibt stehen.","Er dreht sofort rückwärts weiter."],1,"Ungleiche Pole stehen sich gegenüber und halten den Rotor fest."],
+["Wie sind die drei Spulen im Stator angeordnet?",["um 90° versetzt","um 180° versetzt","um 120° versetzt"],2,"360° : 3 = 120°."],
+["Wie änderst du die Drehrichtung eines Drehstrommotors?",["Zwei Außenleiter tauschen.","Alle drei Außenleiter reihum weiterschieben.","Den Schutzleiter umklemmen."],0,"Getauschte Außenleiter drehen das Drehfeld um. Die Arbeit am Netz macht nur die Elektrofachkraft."],
+["Warum ist der Käfigläufermotor wartungsarm?",["Er hat keine Lager.","Er braucht keine Bürsten.","Er läuft ohne Strom."],1,"Ohne Bürsten gibt es dort keinen Verschleiß. Die Wälzlager bleiben ein Verschleißteil."]];
+Q.forEach(([f,o,r,e],n)=>{const c=document.createElement("div");c.className="card";c.innerHTML="<b>"+(n+1)+". "+f+"</b>";const z=document.createElement("p");o.forEach((x,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=x;b.onclick=()=>{b.classList.add(i===r?"r":"f");z.innerHTML=i===r?'<span class="ok">Richtig.</span> '+e:'<span class="nein">Noch nicht.</span> Versuche es noch einmal.';};c.append(b);});c.append(z);$("qz").append(c);});
+{const c=document.createElement("div");c.className="card";c.innerHTML='<b>6. Ein 6-poliger Motor läuft am 50-Hz-Netz. Wie groß ist die Drehfelddrehzahl n<sub>s</sub>?</b><p><input id="rq" inputmode="decimal" aria-label="Drehfelddrehzahl"> min⁻¹ <button class="btn" id="rb">Prüfen</button></p><p id="re"></p>';$("qz").append(c);
+$("rb").onclick=()=>{const v=parseFloat($("rq").value.replace(/[.\s]/g,"").replace(",","."));$("re").innerHTML=Math.abs(v-1000)<2?'<span class="ok">Richtig.</span> 6 Pole sind 3 Polpaare. 50 Hz : 3 = 16,67 1/s, mal 60 ergibt 1000 min⁻¹.':v===500?'<span class="nein">Noch nicht.</span> Hast du mit der Polzahl statt mit der Polpaarzahl gerechnet?':'<span class="nein">Noch nicht.</span> Bestimme zuerst die Polpaarzahl. Denke an die Umrechnung in 1/min.';};}
+</script></body></html>
